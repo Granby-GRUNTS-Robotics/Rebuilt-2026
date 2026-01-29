@@ -40,6 +40,9 @@ public final class Constants {
     public static final int LEFT_BACK_CANCODER_ID = 32;
     public static final int RIGHT_BACK_CANCODER_ID = 42;
   }
+  public static class Shooter { 
+    public static final int SHOOTER_MOTOR_ID_1 = 60;
+  }
   public static final int PIGEON_ID = 1;
 
   public static final double LEFT_FRONT_RADIAN_OFFSET  = 0; // (0.3388) * 2 * Math.PI; //Math.toRadians(233.086);  //Math.toRadians(18.457); //19.424 18.457 // 18.193 //52.383
