@@ -16,8 +16,8 @@ import com.revrobotics.spark.config.ClosedLoopConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.spark.SparkBase.PersistMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
@@ -30,18 +30,22 @@ import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 import com.ctre.phoenix6.hardware.CANcoder;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
 
 /** Add your docs here. ****/
 
 public class SwerveModule {
 
   private final SparkMax speedMotor;
-  private final SparkMax directionMotor;
+  private final TalonFX directionMotor;
   
 
   private final RelativeEncoder speedEncoder;
-  private final RelativeEncoder directionEncoder;
+  private final CANcoder directionEncoder;
+
   private final PIDController turningPidController;
     
   
@@ -53,11 +57,14 @@ public class SwerveModule {
   private final boolean encoderReversed;
   private final double encoderOffsetRad;
 
+  private final Rotation2d absoluteEncoderOffset;
+
   public SwerveModule(int driveMotorId, int turningMotorId, boolean driveMotorReversed, boolean turningMotorReversed, 
-                      int absoluteEncoderId, double absoluteEncoderOffset, boolean absoluteEncoderReversed)
+                      int absoluteEncoderId, Rotation2d absoluteEncoderOffset, boolean absoluteEncoderReversed)
   {
+    this.absoluteEncoderOffset = absoluteEncoderOffset;
     
-    encoderOffsetRad = absoluteEncoderOffset;
+    encoderOffsetRad = absoluteEncoderOffset.getRadians();
     encoderReversed = absoluteEncoderReversed;
     cancoderDirectionEncoder = new CANcoder(absoluteEncoderId);
 
@@ -65,10 +72,8 @@ public class SwerveModule {
     speedMotor = new SparkMax(driveMotorId, MotorType.kBrushless);
     SparkMaxConfig speedMotorConfig = new SparkMaxConfig();
     
-    directionMotor = new SparkMax(turningMotorId, MotorType.kBrushless);
-    SparkMaxConfig directionMotorConfig = new SparkMaxConfig();
-
-    
+    directionMotor = new TalonFX(turningMotorId);
+    TalonFXConfiguration directionMotorConfig = new TalonFXConfiguration();
 
 speedMotorConfig
     .inverted(driveMotorReversed)
@@ -83,7 +88,12 @@ speedMotorConfig.closedLoop
     speedMotor.configure(speedMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
 
-  directionMotorConfig
+          directionMotorConfig.Slot0.kP = 1.0;
+
+          directionMotor.getConfigurator().apply(directionMotorConfig);
+          directionMotor.setNeutralMode(NeutralModeValue.Brake);
+
+/*   directionMotorConfig
     .inverted(turningMotorReversed)
     .idleMode(IdleMode.kBrake);
   directionMotorConfig.encoder
@@ -94,6 +104,7 @@ speedMotorConfig.closedLoop
     .pid(Constants.kPTurning, 0, 0);
     
     directionMotor.configure(directionMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+*/
 
     /*speedEncoder = speedMotor.getEncoder();
     directionEncoder = directionMotor.getEncoder();
@@ -106,7 +117,9 @@ speedMotorConfig.closedLoop
     directionEncoder.setPositionConversionFactor(Constants.directionEncoderRotationToRadian);
     directionEncoder.setVelocityConversionFactor(Constants.directionEncoderRPMToRadsPS);*/
     speedEncoder = speedMotor.getEncoder();
-    directionEncoder = directionMotor.getEncoder();
+    //directionEncoder = directionMotor.getEncoder();
+    directionEncoder = new CANcoder(absoluteEncoderId);
+
     turningPidController = new PIDController(Constants.kPTurning, 0, 0);
     //turningPidController = new PIDController(Constants.kPTurning, 0, 0);
     turningPidController.enableContinuousInput(-Math.PI, Math.PI);
@@ -117,6 +130,12 @@ speedMotorConfig.closedLoop
     stop(); //Todd - seeing if this sets wheels straight at start up 8-22-23
   }
 
+  public Rotation2d getAngle() {
+    double rotations = cancoderDirectionEncoder.getAbsolutePosition().getValueAsDouble();
+
+    return Rotation2d.fromRotations(rotations).minus(absoluteEncoderOffset);
+  }
+
   public double getSpeedPosition()
   {
     return speedEncoder.getPosition();
@@ -124,7 +143,7 @@ speedMotorConfig.closedLoop
 
   public double getDirectionPosition()
   {
-    return directionEncoder.getPosition();//cancoderDirectionEncoder.getAbsolutePosition(); //directionEncoder.getPosition();
+    return directionEncoder.getPosition().getValueAsDouble();//cancoderDirectionEncoder.getAbsolutePosition(); //directionEncoder.getPosition();
   }
 
   public double getSpeedVelocity()
@@ -134,7 +153,7 @@ speedMotorConfig.closedLoop
 
   public double getDirectionVelocity()
   {
-    return directionEncoder.getVelocity();
+    return directionEncoder.getVelocity().getValueAsDouble();
   }
 
   public SwerveModulePosition getPosition() {

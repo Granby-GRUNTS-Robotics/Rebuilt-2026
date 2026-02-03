@@ -62,7 +62,7 @@ public class SwerveSubsystem extends SubsystemBase {
     Constants.LEFT_FRONT_SPEED_IS_REVERSED,                     //boolean for if the speed motor is set to reverse 
     Constants.LEFT_FRONT_DIRECTION_IS_REVERSED,                 //boolean for if the direction motor is set to reverse
     Constants.OperatorConstants.LEFT_FRONT_CANCODER_ID,         //can ID for cancoder
-    Constants.LEFT_FRONT_RADIAN_OFFSET,                         //to correct for encoder, so 0 is actually pointing ahead
+    Rotation2d.fromDegrees(0),                         //to correct for encoder, so 0 is actually pointing ahead
     Constants.LEFT_FRONT_CANCODER_IS_REVERSED
   );
 
@@ -72,7 +72,7 @@ public class SwerveSubsystem extends SubsystemBase {
     Constants.RIGHT_FRONT_SPEED_IS_REVERSED,                     //boolean for if the speed motor is set to reverse 
     Constants.RIGHT_FRONT_DIRECTION_IS_REVERSED,                 //boolean for if the direction motor is set to reverse
     Constants.OperatorConstants.RIGHT_FRONT_CANCODER_ID,         //can ID for cancoder
-    Constants.RIGHT_FRONT_RADIAN_OFFSET,                         //to correct for encoder, so 0 is actually pointing ahead
+    Rotation2d.fromDegrees(0),                         //to correct for encoder, so 0 is actually pointing ahead
     Constants.RIGHT_FRONT_CANCODER_IS_REVERSED
   );
 
@@ -82,7 +82,7 @@ public class SwerveSubsystem extends SubsystemBase {
     Constants.LEFT_BACK_SPEED_IS_REVERSED,                     //boolean for if the speed motor is set to reverse 
     Constants.LEFT_BACK_DIRECTION_IS_REVERSED,                 //boolean for if the direction motor is set to reverse
     Constants.OperatorConstants.LEFT_BACK_CANCODER_ID,         //can ID for cancoder
-    Constants.LEFT_BACK_RADIAN_OFFSET,                         //to correct for encoder, so 0 is actually pointing ahead
+    Rotation2d.fromDegrees(0),                         //to correct for encoder, so 0 is actually pointing ahead
     Constants.LEFT_BACK_CANCODER_IS_REVERSED
   );
 
@@ -92,7 +92,7 @@ public class SwerveSubsystem extends SubsystemBase {
     Constants.RIGHT_BACK_SPEED_IS_REVERSED,                     //boolean for if the speed motor is set to reverse 
     Constants.RIGHT_BACK_DIRECTION_IS_REVERSED,                 //boolean for if the direction motor is set to reverse
     Constants.OperatorConstants.RIGHT_BACK_CANCODER_ID,         //can ID for cancoder
-    Constants.RIGHT_BACK_RADIAN_OFFSET,                         //to correct for encoder, so 0 is actually pointing ahead
+    Rotation2d.fromDegrees(0),                         //to correct for encoder, so 0 is actually pointing ahead
     Constants.RIGHT_BACK_CANCODER_IS_REVERSED
   );
 

@@ -25,12 +25,17 @@ public final class Constants {
   public static class OperatorConstants {  
     public static final int kDriverControllerPort = 0;
 
+
+
+    public static final int RIGHT_FRONT_SPEED_MOTOR_ID = 10; //11; ///// come back to this one
+    public static final int RIGHT_FRONT_DIRECTION_MOTOR_ID = 11;
+
     public static final int LEFT_FRONT_SPEED_MOTOR_ID = 20;
     public static final int LEFT_FRONT_DIRECTION_MOTOR_ID = 21;
-    public static final int RIGHT_FRONT_SPEED_MOTOR_ID = 11; //11; ///// come back to this one
-    public static final int RIGHT_FRONT_DIRECTION_MOTOR_ID = 10;
-    public static final int LEFT_BACK_SPEED_MOTOR_ID = 30;
+
+    public static final int LEFT_BACK_SPEED_MOTOR_ID = 30; //30;
     public static final int LEFT_BACK_DIRECTION_MOTOR_ID = 31;
+
     public static final int RIGHT_BACK_SPEED_MOTOR_ID = 40;
     public static final int RIGHT_BACK_DIRECTIION_MOTOR_ID = 41;
   
@@ -42,6 +47,8 @@ public final class Constants {
   }
   public static class Shooter { 
     public static final int SHOOTER_MOTOR_ID_1 = 60;
+    public static final int SHOOTER_MOTOR_ID_2 = 61;
+
   }
   public static final int PIGEON_ID = 1;
 
@@ -144,8 +151,8 @@ public final class Constants {
     //public static final double limelight2CenterOffset = 0.42545; //meters, 16.75 inches
   }
   
-  public static final double kTrackWidth = Units.inchesToMeters(21.5); //From CAD: 21.5 // distance between left and right wheels
-  public static final double kWheelBase = Units.inchesToMeters(27); //From Cad: 26.93 //distance between front and back wheels
+  public static final double kTrackWidth = Units.inchesToMeters(23); //From CAD: 21.5 // distance between left and right wheels
+  public static final double kWheelBase = Units.inchesToMeters(23.25); //From Cad: 26.93 //distance between front and back wheels
 
   public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
     new Translation2d(kWheelBase / 2, kTrackWidth / 2),     // Front Left wheel position from center of robot
