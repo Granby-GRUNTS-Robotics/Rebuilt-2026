@@ -4,19 +4,11 @@
 
 package frc.robot.subsystems;
 
-import com.ctre.phoenix6.hardware.Pigeon2;
-
-import edu.wpi.first.math.VecBuilder;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.networktables.NetworkTable;
 import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
-import frc.robot.subsystems.SwerveSubsystem;
-//import frc.robot.LimelightHelpers;
-import edu.wpi.first.math.geometry.Pose3d;
 
 public class LimeLight extends SubsystemBase {
   NetworkTable table;
@@ -148,8 +140,8 @@ public class LimeLight extends SubsystemBase {
 
   public static double getDistanceFromAprilTag()
   {
-    double target_height = (54 /*apriltag height*/)-(Constants.Limelight.limelight3HeightInches);
-    double tangent_target_angle = (Math.toDegrees(Math.tan((Constants.Limelight.limelight3Degree))) + NetworkTableInstance.getDefault().getTable("limelight-threeg").getEntry("ty").getDouble(0));
+    double target_height = (54 /*apriltag height*/)-(Constants.Vision.HEIGHT_METERS);
+    double tangent_target_angle = (Math.toDegrees(Math.tan((Constants.Vision.limelight3Degree))) + NetworkTableInstance.getDefault().getTable("limelight-threeg").getEntry("ty").getDouble(0));
 
     return (target_height / tangent_target_angle);
   }

@@ -4,7 +4,7 @@
 
 package frc.robot;
 
-import frc.robot.Constants.OperatorConstants;
+import frc.robot.Constants;
 import frc.robot.commands.FaceTag;
 import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
@@ -37,7 +37,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
  // public static final LimeLight limeLight3  = new LimeLight(Constants.Limelight.limelightName3);
-  public static final LimeLight limeLight3g  = new LimeLight(Constants.Limelight.limelightName3g);
+  public static final LimeLight limeLight3g  = new LimeLight(Constants.Vision.limelightName3g);
   
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
@@ -65,7 +65,7 @@ public class RobotContainer {
   public static JoystickButton MoveClimber;
   public static JoystickButton AutoCenter;
 
-  public static final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(limeLight3g); 
+  public final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(); 
 
  // public static final AlgaeArm algaeArm = new AlgaeArm();
   //public static final AlgaeControl algaeControl = new AlgaeControl();
@@ -82,21 +82,21 @@ public class RobotContainer {
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
-      new CommandXboxController(OperatorConstants.kDriverControllerPort);
+      new CommandXboxController(Constants.kDriverControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
 
     swerveSubsystem.setDefaultCommand(new SwerveJoystickCmd(swerveSubsystem, xboxController, Constants.isFieldCentric));
 
-   BrakeClimber = new JoystickButton(BUTTON_JOYSTICK, 5);
-   MoveCoralArm = new JoystickButton(BUTTON_JOYSTICK, 7);
+    BrakeClimber = new JoystickButton(BUTTON_JOYSTICK, 5);
+    MoveCoralArm = new JoystickButton(BUTTON_JOYSTICK, 7);
 
     MoveElevator = new JoystickButton(BUTTON_JOYSTICK, 1);
     MoveClimber = new JoystickButton(BUTTON_JOYSTICK, 2);
 
 
-    Constants.isSlow = false;
+    Constants.isSlow = true;
 
 
     CameraServer.startAutomaticCapture(0);
@@ -193,8 +193,8 @@ public class RobotContainer {
    // xboxController.leftTrigger().toggleOnFalse(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_HOME_POSITION), algaeArm));
    
    
-    xboxController.leftBumper().whileTrue(new InstantCommand(() -> swerveSubsystem.slowModeToggle()));
-    xboxController.leftBumper().whileFalse(new InstantCommand(() -> swerveSubsystem.slowModeToggle()));
+    xboxController.leftBumper().whileTrue(new InstantCommand(() -> swerveSubsystem.toggleSlowMode()));
+    xboxController.leftBumper().whileFalse(new InstantCommand(() -> swerveSubsystem.toggleSlowMode()));
 
    // xboxController.leftBumper().whileTrue(new InstantCommand(() -> algaeControl.setSpeeds(Constants.Algae.intakeCurrentAlgaeControl), algaeControl)); // INTAKE
    // xboxController.leftBumper().whileFalse(new InstantCommand(() -> algaeControl.setSpeeds(2))); // INTAKE
@@ -204,7 +204,7 @@ public class RobotContainer {
 
               ///////////////// SLOW MODE TOGGLE \\\\\\\\\\\\\\\\\
 
-    xboxController.button(7).toggleOnTrue(new InstantCommand(() -> swerveSubsystem.slowModeToggle()));
+    xboxController.button(7).toggleOnTrue(new InstantCommand(() -> swerveSubsystem.toggleSlowMode()));
     xboxController.button(7).whileTrue(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)));
     xboxController.button(7).whileFalse(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)));
 

@@ -12,7 +12,7 @@ import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
-import frc.robot.Constants.Limelight;
+import frc.robot.Constants.Vision;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.SwerveSubsystem;
 
@@ -63,7 +63,7 @@ public class FaceTag extends Command {
     }
 
     chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(0, 0, 0.7 * -inverterAngle, swerve.getRotation2d().plus(new Rotation2d(dx * inverterAngle)));
-    SwerveModuleState[] moduleStates = Constants.kDriveKinematics.toSwerveModuleStates(chassisSpeeds);
+    SwerveModuleState[] moduleStates = Constants.DRIVE_KINEMATICS.toSwerveModuleStates(chassisSpeeds);
     swerve.setModuleStates(moduleStates);
       
   }

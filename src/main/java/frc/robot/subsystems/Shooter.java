@@ -22,8 +22,8 @@ import frc.robot.Constants;
 
 public class Shooter extends SubsystemBase {
   /** Creates a new Shooter. */
-  private final static SparkMax LeadShooterMotor = new SparkMax(Constants.Shooter.SHOOTER_MOTOR_ID_1, MotorType.kBrushless);
-  private final static SparkMax FollowShooterMotor = new SparkMax(Constants.Shooter.SHOOTER_MOTOR_ID_2, MotorType.kBrushless);     //Change Id once Motor is known
+  private final static SparkMax LeadShooterMotor = new SparkMax(Constants.Motors.SHOOTER_MOTOR_ID_1, MotorType.kBrushless);
+  private final static SparkMax FollowShooterMotor = new SparkMax(Constants.Motors.SHOOTER_MOTOR_ID_2, MotorType.kBrushless);     //Change Id once Motor is known
 
   private static final SparkClosedLoopController LEAD_SHOOT_CONTROLLER = LeadShooterMotor.getClosedLoopController();
   private static final SparkClosedLoopController FOLLOW_SHOOT_CONTROLLER = FollowShooterMotor.getClosedLoopController();  // not used. Follower mirrors lead

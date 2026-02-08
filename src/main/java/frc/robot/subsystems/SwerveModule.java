@@ -4,220 +4,182 @@
 
 package frc.robot.subsystems;
 
-///import com.ctre.phoenix.sensors.CANCoder;  // Mr Collen Not used in 2025 and not found in 2026 so I removed
-///import com.ctre.phoenix.sensors.CANCoderConfiguration; // Mr Collen Not used in 2025 and not found in 2026 so I removed
-//import com.ctre.phoenix.sensors.SensorTimeBase;  // Mr Collen Not used in 2025 and not found in 2026 so I removed
-///import com.revrobotics.AbsoluteEncoder;  // Mr Collen Not used in 2025 and not found in 2026 so I removed
-import com.revrobotics.spark.SparkMax;
-//import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
-import com.revrobotics.spark.FeedbackSensor;  // Mr Collen:  added this since line above not valide for 2026
-import com.revrobotics.spark.config.ClosedLoopConfig;
-
-import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.config.SparkMaxConfig;
 
-import edu.wpi.first.math.controller.PIDController;
+import com.ctre.phoenix6.hardware.CANcoder;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
+import com.ctre.phoenix6.controls.PositionDutyCycle;
+import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.signals.SensorDirectionValue;
+
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.wpilibj.RobotController;
-import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
-import com.ctre.phoenix6.hardware.CANcoder;
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.ctre.phoenix6.configs.CANcoderConfiguration;
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
-
-/** Add your docs here. ****/
 
 public class SwerveModule {
+    private final SparkMax driveMotor;
+    private final TalonFX turnMotor;
 
-  private final SparkMax speedMotor;
-  private final TalonFX directionMotor;
-  
+    private final RelativeEncoder driveEncoder;
+    private final CANcoder cancoder;
 
-  private final RelativeEncoder speedEncoder;
-  private final CANcoder directionEncoder;
+    private final double absoluteEncoderOffsetRotations; // MUST be rotations (0..1)
 
-  private final PIDController turningPidController;
-    
-  
+    public SwerveModule(
+            int driveMotorId,
+            int turningMotorId,
+            boolean driveMotorReversed,
+            boolean turningMotorReversed,
+            int absoluteEncoderId,
+            double absoluteEncoderOffsetRotations,
+            boolean absoluteEncoderReversed) {
 
-  private final CANcoder cancoderDirectionEncoder;  // CANCoder is an absolute encoder
-  final CANcoderConfiguration m_cancoderConfig = new CANcoderConfiguration();
+        this.absoluteEncoderOffsetRotations = absoluteEncoderOffsetRotations;
 
+        // --- CANcoder (absolute) ---
+        cancoder = new CANcoder(absoluteEncoderId);
 
-  private final boolean encoderReversed;
-  private final double encoderOffsetRad;
+        CANcoderConfiguration ccCfg = new CANcoderConfiguration();
+        ccCfg.MagnetSensor.MagnetOffset = this.absoluteEncoderOffsetRotations; // rotations (0..1), can be negative too
+        ccCfg.MagnetSensor.SensorDirection = absoluteEncoderReversed
+                ? SensorDirectionValue.Clockwise_Positive
+                : SensorDirectionValue.CounterClockwise_Positive;
+        cancoder.getConfigurator().apply(ccCfg);
 
-  private final Rotation2d absoluteEncoderOffset;
+        // --- Drive SparkMax ---
+        driveMotor = new SparkMax(driveMotorId, MotorType.kBrushless);
+        SparkMaxConfig driveCfg = new SparkMaxConfig();
 
-  public SwerveModule(int driveMotorId, int turningMotorId, boolean driveMotorReversed, boolean turningMotorReversed, 
-                      int absoluteEncoderId, Rotation2d absoluteEncoderOffset, boolean absoluteEncoderReversed)
-  {
-    this.absoluteEncoderOffset = absoluteEncoderOffset;
-    
-    encoderOffsetRad = absoluteEncoderOffset.getRadians();
-    encoderReversed = absoluteEncoderReversed;
-    cancoderDirectionEncoder = new CANcoder(absoluteEncoderId);
+        double wheelCircumference = Math.PI * Constants.WHEEL_DIAMETER;
+        double wheelRotationsPerMotorRotation = 1.0 / Constants.SPEED_GEAR_RATIO;
 
+        driveCfg.inverted(driveMotorReversed).idleMode(IdleMode.kBrake);
 
-    speedMotor = new SparkMax(driveMotorId, MotorType.kBrushless);
-    SparkMaxConfig speedMotorConfig = new SparkMaxConfig();
-    
-    directionMotor = new TalonFX(turningMotorId);
-    TalonFXConfiguration directionMotorConfig = new TalonFXConfiguration();
+        driveCfg.encoder
+                .positionConversionFactor(wheelCircumference * wheelRotationsPerMotorRotation)
+                .velocityConversionFactor((wheelCircumference * wheelRotationsPerMotorRotation) / 60.0);
 
-speedMotorConfig
-    .inverted(driveMotorReversed)
-    .idleMode(IdleMode.kBrake);
-speedMotorConfig.encoder
-    .positionConversionFactor(Constants.speedEncoderRotationToMeter)
-    .velocityConversionFactor(Constants.speedEncoderRPMToMPS);
-speedMotorConfig.closedLoop
-    .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-    .pid(1.0, 0.0, 0.0);
-    
-    speedMotor.configure(speedMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        driveMotor.configure(driveCfg, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        driveEncoder = driveMotor.getEncoder();
 
+        // --- Turn TalonFX ---
+        turnMotor = new TalonFX(turningMotorId);
+        TalonFXConfiguration turnCfg = new TalonFXConfiguration();
 
-          directionMotorConfig.Slot0.kP = 1.0;
+        turnCfg.Slot0.kP = Constants.kP_STEERING;
+        turnCfg.Slot0.kI = Constants.kI_STEERING;
+        turnCfg.Slot0.kD = Constants.kD_STEERING;
 
-          directionMotor.getConfigurator().apply(directionMotorConfig);
-          directionMotor.setNeutralMode(NeutralModeValue.Brake);
+        turnCfg.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        turnCfg.MotorOutput.Inverted = turningMotorReversed
+                ? InvertedValue.CounterClockwise_Positive
+                : InvertedValue.Clockwise_Positive;
 
-/*   directionMotorConfig
-    .inverted(turningMotorReversed)
-    .idleMode(IdleMode.kBrake);
-  directionMotorConfig.encoder
-    .positionConversionFactor(Constants.directionEncoderRotationToRadian)
-    .velocityConversionFactor(Constants.directionEncoderRPMToRadsPS);
-  directionMotorConfig.closedLoop
-    .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-    .pid(Constants.kPTurning, 0, 0);
-    
-    directionMotor.configure(directionMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-*/
+        // We will use the TalonFX rotor position for closed-loop,
+        // but sync it to absolute at startup.
+        turnMotor.getConfigurator().apply(turnCfg);
 
-    /*speedEncoder = speedMotor.getEncoder();
-    directionEncoder = directionMotor.getEncoder();
-
-    // Change neo drive motor encoder conversion factors
-    speedEncoder.setPositionConversionFactor(Constants.speedEncoderRotationToMeter);
-    speedEncoder.setVelocityConversionFactor(Constants.speedEncoderRPMToMPS);
-
-    // Change conversion factors for neo turning encoders - Should be radians
-    directionEncoder.setPositionConversionFactor(Constants.directionEncoderRotationToRadian);
-    directionEncoder.setVelocityConversionFactor(Constants.directionEncoderRPMToRadsPS);*/
-    speedEncoder = speedMotor.getEncoder();
-    //directionEncoder = directionMotor.getEncoder();
-    directionEncoder = new CANcoder(absoluteEncoderId);
-
-    turningPidController = new PIDController(Constants.kPTurning, 0, 0);
-    //turningPidController = new PIDController(Constants.kPTurning, 0, 0);
-    turningPidController.enableContinuousInput(-Math.PI, Math.PI);
-
-    resetEncoders();
-    //resetToAbsolute();  //Todd
-
-    stop(); //Todd - seeing if this sets wheels straight at start up 8-22-23
-  }
-
-  public Rotation2d getAngle() {
-    double rotations = cancoderDirectionEncoder.getAbsolutePosition().getValueAsDouble();
-
-    return Rotation2d.fromRotations(rotations).minus(absoluteEncoderOffset);
-  }
-
-  public double getSpeedPosition()
-  {
-    return speedEncoder.getPosition();
-  }
-
-  public double getDirectionPosition()
-  {
-    return directionEncoder.getPosition().getValueAsDouble();//cancoderDirectionEncoder.getAbsolutePosition(); //directionEncoder.getPosition();
-  }
-
-  public double getSpeedVelocity()
-  {
-    return speedEncoder.getVelocity();
-  }
-
-  public double getDirectionVelocity()
-  {
-    return directionEncoder.getVelocity().getValueAsDouble();
-  }
-
-  public SwerveModulePosition getPosition() {
-    return new SwerveModulePosition(
-      //speedEncoder.getPosition(), getAngle());
-      //speedEncoder.getPosition(), new Rotation2d(getDirectionPosition()));
-      getSpeedPosition(), new Rotation2d(getDirectionPosition()));
-  }
-
-  public double getAbsoluteEncoderRad()
-  {
-    //double angle = cancoderDirectionEncoder.getAbsolutePosition(); 
-    double angle = cancoderDirectionEncoder.getAbsolutePosition().getValueAsDouble(); 
-    //angle +=  .01;
-    //System.out.printf("from getAbsoluteEncoderRad to see if angle is degrees or roations*******: %.2f%n", angle);
-    //double angle = cancoderDirectionEncoder.getBusVoltage()/ RobotController.getVoltage5V(); 
-    //////Scott's change from This line to one below this line:       angle = Math.toRadians(angle);
-    angle = angle * 2 * Math.PI;
-    angle -= encoderOffsetRad;
-    return angle * (encoderReversed ? -1.0 : 1.0);
-  }
-
-  public void resetEncoders()
-  {
-    speedEncoder.setPosition(0);
-    directionEncoder.setPosition(getAbsoluteEncoderRad());
-    //directionEncoder.setPosition(getAbsoluteEncoderRad() - encoderOffsetRad);  //Todd: To reset I think we need the offset not just current position
-    //directionEncoder.setPosition(cancoderDirectionEncoder.getAbsolutePosition() - endocderJustAngleOffset);  //Todd: To reset I think we need the offset not just current position
-  }
-
-  public SwerveModuleState getState()
-  {
-    return new SwerveModuleState(getSpeedVelocity(), new Rotation2d(getDirectionPosition()));
-    //return new SwerveModuleState(getSpeedVelocity(), getAngle());   //Todd
-  }
-
-  public void setDesiredState(SwerveModuleState state)
-  {
-    SmartDashboard.putNumber("speed", state.speedMetersPerSecond);
-    if (Math.abs(state.speedMetersPerSecond) < 0.001)
-    {
-    //   stop();
-    //   return;
+        // IMPORTANT: Sync turning motor position to absolute encoder on boot
+        syncSteeringToAbsolute();
+        resetEncoders();
+        stop();
     }
 
-    state = SwerveModuleState.optimize(state, getState().angle);
+    // --- Drive ---
+    public double getSpeedPosition() {
+        return driveEncoder.getPosition(); // meters (because conversion factor)
+    }
 
-    // Scale motor down using robot max speed in Meters per second
-    speedMotor.set(state.speedMetersPerSecond / Constants.physicalMaxSpeedMPS);
+    public double getSpeedVelocity() {
+        return driveEncoder.getVelocity(); // m/s (because conversion factor)
+    }
+    public double getMotorPosition() {
+        return (turnMotor.getPosition().getValueAsDouble()) / Constants.DIRECTION_GEAR_RATIO;
+    }
+    // --- Turn ---
+    public double getDirectionPosition() {
+        // radians of module angle
+        double motorRot = turnMotor.getPosition().getValueAsDouble(); // motor rotations
+        double moduleRot = motorRot / Constants.DIRECTION_GEAR_RATIO; // module rotations
+        return moduleRot * 2.0 * Math.PI;
+    }
 
-    directionMotor.set(turningPidController.calculate(getDirectionPosition(), state.angle.getRadians()));
-    SmartDashboard.putString("Swerve[" + (cancoderDirectionEncoder.getDeviceID() / 10 ) + "] state", state.toString());
-  }
+    public Rotation2d getAbsoluteEncoderRotation() {
+        // module rotation (0..1) -> Rotation2d
+        return Rotation2d.fromRotations(cancoder.getAbsolutePosition().getValueAsDouble());
+    }
 
-  // Todd
-  public double getAbsoluteEncoderAngle()
-  {
-     double angleOnly = cancoderDirectionEncoder.getAbsolutePosition().getValueAsDouble();
-     return angleOnly;
-  }
- 
-  public void stop()
-  {
-    speedMotor.set(0);
-    directionMotor.set(0);
-  }
+    public double getAbsoluteEncoderAngle() {
+        return cancoder.getAbsolutePosition().getValueAsDouble(); // rotations (0..1)
+    }
+
+    public SwerveModulePosition getPosition() {
+        return new SwerveModulePosition(
+                getSpeedPosition(),
+                Rotation2d.fromRadians(getDirectionPosition()));
+    }
+
+    public SwerveModuleState getState() {
+        return new SwerveModuleState(
+                getSpeedVelocity(),
+                Rotation2d.fromRadians(getDirectionPosition()));
+    }
+
+    public void resetEncoders() {
+        driveEncoder.setPosition(0);
+        // do NOT zero the turning motor here; it is synced to absolute
+    }
+
+    /**
+     * Call this once on boot (or whenever you want to re-zero steering).
+     * Sets the TalonFX rotor position such that "current rotor position" matches the absolute wheel angle.
+     */
+    public void syncSteeringToAbsolute() {
+        double absModuleRot = cancoder.getAbsolutePosition().getValueAsDouble(); // 0..1 module rotations
+        double motorRot = absModuleRot * Constants.DIRECTION_GEAR_RATIO;         // motor rotations
+        turnMotor.setPosition(motorRot);
+    }
+
+public void setDesiredState(SwerveModuleState desiredState) {
+    // Only optimize when actually driving
+    if (Math.abs(desiredState.speedMetersPerSecond) > 0.05) { // tune threshold
+        desiredState = SwerveModuleState.optimize(desiredState, getState().angle);
+    }
+
+    // Drive
+    double speedPercent = desiredState.speedMetersPerSecond / Constants.MAX_SPEED_MPS;
+    driveMotor.set(speedPercent);
+
+    // Turn (wrap in module rotations)
+    double currentMotorRot = turnMotor.getPosition().getValueAsDouble();
+    double currentModuleRot = currentMotorRot / Constants.DIRECTION_GEAR_RATIO;
+
+    double desiredModuleRot = desiredState.angle.getRotations();
+
+    double error = desiredModuleRot - currentModuleRot;
+    error -= Math.round(error);
+
+    double targetModuleRot = currentModuleRot + error;
+    double targetMotorRot = targetModuleRot * Constants.DIRECTION_GEAR_RATIO;
+
+    turnMotor.setControl(new PositionDutyCycle(targetMotorRot));
+}
+
+
+
+    public void stop() {
+        driveMotor.set(0);
+        // leave turn motor holding position (brake)
+    }
 }

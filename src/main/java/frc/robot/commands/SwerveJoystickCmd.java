@@ -41,12 +41,12 @@ public class SwerveJoystickCmd extends Command {
     this.swerveSubsystem = swerveSubsystem;
     this.fieldOrientedFunction = Constants.isFieldCentric;
     this.xbox = xboxController;
-    this.xLimiter = new SlewRateLimiter(Constants.kTeleDriveMaxAccelerationUnitsPerSecond);
-    this.yLimiter = new SlewRateLimiter(Constants.kTeleDriveMaxAccelerationUnitsPerSecond * .6);
-    this.turnLimiter = new SlewRateLimiter(Constants.kTeleDriveMaxAngularAccelerationUnitsPerSecond);
+    this.xLimiter = new SlewRateLimiter(Constants.MAX_SPEED_MPS);
+    this.yLimiter = new SlewRateLimiter(Constants.MAX_ANGULAR_SPEED_PER_SEC * .6);
+    this.turnLimiter = new SlewRateLimiter(Constants.MAX_ANGULAR_SPEED_PER_SEC);
 
-    maxSpeedMPS = Constants.kTeleDriveMaxSpeedMetersPerSecond;
-    maxAngularRPS = Constants.kTeleDriveMaxAngularSpeedRadiansPerSecond;
+    maxSpeedMPS = Constants.TELEOP_MAX_SPEED_MPS;
+    maxAngularRPS = Constants.TELEOP_MAX_ANGULAR_SPEED_PER_SEC;
 
     addRequirements(swerveSubsystem);
   }
@@ -84,7 +84,7 @@ public class SwerveJoystickCmd extends Command {
     if (Math.abs(xSpeed) + Math.abs(ySpeed) > .01 )
     directionSpeed = (directionSpeed * 2 - swerveSubsystem.getZSpeed());
 
-    if (Constants.isSlow == false) //changed to false temp from true 1/28
+    if (Constants.isSlow == true) //changed to false temp from true 1/28
     {
       xSpeed /= 2.5;
       ySpeed /= 2.5;
@@ -122,7 +122,7 @@ public class SwerveJoystickCmd extends Command {
 
    //// ChassisSpeeds targetSpeeds = ChassisSpeeds.discretize(chassisSpeeds, -1);  // .02 Testing out discretize
 
-   SwerveModuleState[] moduleStates = Constants.kDriveKinematics.toSwerveModuleStates(chassisSpeeds);  // Testing out discretize
+   SwerveModuleState[] moduleStates = Constants.DRIVE_KINEMATICS.toSwerveModuleStates(chassisSpeeds);  // Testing out discretize
    //SwerveModuleState[] moduleStates = Constants.kDriveKinematics.toSwerveModuleStates(targetSpeeds);  // Testing out discretize 
 
     swerveSubsystem.setModuleStates(moduleStates);

@@ -69,13 +69,13 @@ public class FollowTag extends Command {
     ycomponent = Math.tan(dx) * distanceFromTag;
 
     chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(xcomponent / 3, ycomponent / 3, 0, swerve.getRotation2d());
-    SwerveModuleState[] moduleStates = Constants.kDriveKinematics.toSwerveModuleStates(chassisSpeeds);
+    SwerveModuleState[] moduleStates = Constants.DRIVE_KINEMATICS.toSwerveModuleStates(chassisSpeeds);
     swerve.setModuleStates(moduleStates);
   }
   else
   {
     chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(0, 0, 0, swerve.getRotation2d());
-    SwerveModuleState[] moduleStates = Constants.kDriveKinematics.toSwerveModuleStates(chassisSpeeds);
+    SwerveModuleState[] moduleStates = Constants.DRIVE_KINEMATICS.toSwerveModuleStates(chassisSpeeds);
     swerve.setModuleStates(moduleStates);
   }
 }
