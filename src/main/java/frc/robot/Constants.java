@@ -28,8 +28,11 @@ public final class Constants {
         public static final int RIGHT_BACK_DIRECTION = 41;
         
         // Shooter Motors
-        public static final int SHOOTER_MOTOR_ID_1 = 60;
+        public static final int SHOOTER_MOTOR_ID_1 = 60; //lead motor
         public static final int SHOOTER_MOTOR_ID_2 = 61;
+
+        // Climb Motors
+        public static final int TILT_MOTOR_ID = 51;
     }
 
     // CANcoder IDs
@@ -79,10 +82,10 @@ public final class Constants {
     // Steering PID Constants (adjust through tuning)
     public static final double kP_STEERING = 0.5;      // Start with 1.0, increase if too slow
     public static final double kI_STEERING = 0.0;
-    public static final double kD_STEERING = 0.0;      // Add damping to prevent overshoot
+    public static final double kD_STEERING = 0.0;     
 
     // Speed Limits
-    public static final double MAX_SPEED_MPS = 4.6;    // Measured top speed
+    public static final double MAX_SPEED_MPS = 4.6;    // top speed
     public static final double MAX_ANGULAR_SPEED_PER_SEC = 2 * Math.PI * 0.5; //2; // 2 full rotations per second
 
     // Teleop Speed Scaling
@@ -120,5 +123,13 @@ public final class Constants {
         // Pipeline IDs
         public static final int APRIL_TAG_PIPELINE = 0;
         public static final int RETRO_REFLECTIVE_PIPELINE = 1;
+    }
+
+    public static class Shooter {
+        public static final double wantedError = 0.05;
+
+        public static final double height = 162.0;
+
+        public static final double speed = 5; // RPM's apperently 
     }
 }

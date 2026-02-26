@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.0,
-        "y": 7.0
+        "x": 1.6368795180722886,
+        "y": 4.00221686746988
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.0,
-        "y": 7.0
+        "x": 2.6368795180722886,
+        "y": 4.00221686746988
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 4.0,
-        "y": 6.0
+        "x": 4.609216867469879,
+        "y": 4.00221686746988
       },
       "prevControl": {
-        "x": 3.0,
-        "y": 6.0
+        "x": 3.609216867469879,
+        "y": 4.00221686746988
       },
       "nextControl": null,
       "isLocked": false,

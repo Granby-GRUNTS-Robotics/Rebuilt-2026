@@ -5,10 +5,15 @@
 package frc.robot;
 
 import frc.robot.Constants;
-import frc.robot.commands.FaceTag;
+import frc.robot.commands.AprilTag.FaceTag;
+import frc.robot.commands.AprilTag.LimeRegAim;
 import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
+import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.LimeLight;
+import frc.robot.subsystems.Shooter;
+import frc.robot.commands.AprilTag.LimelightShootNote;
+
 import pabeles.concurrency.ConcurrencyOps.Reset;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -38,7 +43,9 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
  // public static final LimeLight limeLight3  = new LimeLight(Constants.Limelight.limelightName3);
   public static final LimeLight limeLight3g  = new LimeLight(Constants.Vision.limelightName3g);
-  
+
+  public static Shooter shooter = new Shooter();
+  public static ClimbTilt climbtilt = new ClimbTilt();
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
   private static final GenericHID hid = xboxController.getHID();
@@ -165,7 +172,17 @@ public class RobotContainer {
     xboxController.start().whileTrue(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)));
     xboxController.start().whileFalse(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)));
 
-    xboxController.a().whileTrue(new FaceTag(swerveSubsystem));
+    xboxController.a().toggleOnTrue(new LimelightShootNote(shooter, swerveSubsystem, limeLight3g, Constants.Shooter.speed));
+    xboxController.a().toggleOnFalse(new LimelightShootNote(shooter, swerveSubsystem, limeLight3g, 0));
+
+    xboxController.rightBumper().whileTrue(new RunCommand(() -> shooter.setShooterSpeed(5)));
+    xboxController.rightBumper().whileFalse(new RunCommand(() -> shooter.setShooterSpeed(0)));
+
+
+    xboxController.x().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(90)));
+    xboxController.y().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(180)));
+    xboxController.b().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(0)));
+
               ///////////////// NEW INPUTS: CORAL \\\\\\\\\\\\\\\\\
  
    // xboxController.a().toggleOnTrue(new CoralPickup(elevator, coralArm, coralControl));

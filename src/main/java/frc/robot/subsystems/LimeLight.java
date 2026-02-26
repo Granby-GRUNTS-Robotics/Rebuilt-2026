@@ -9,6 +9,8 @@ import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class LimeLight extends SubsystemBase {
   NetworkTable table;
@@ -29,10 +31,16 @@ public class LimeLight extends SubsystemBase {
   // a.k.a.: Where the camera is on the field: x, y, z and rotation.
   public double[] getCameraSpace() {
     pose = table.getEntry("camerapose_targetspace").getDoubleArray(new double[6]);
+    pose = table.getEntry("targetpose_robotspace").getDoubleArray(new double[3]);
     //System.out.println(pose);
     return pose;
   }
-
+  public double getDistanceFromHub() {
+    pose = table.getEntry("targetpose_robotspace").getDoubleArray(new double[2]);
+    //System.out.println(pose);
+    SmartDashboard.putNumber("DistanceFromHub", pose[2]);
+    return pose[2];
+  }
   //3D transform of the robot in the coordinate system of the primary in-view AprilTag (array (6)) 
   // a.k.a: the location of center of robot on field: x, y, z and rotation
   // In the limelight config you tell it where the camera is in relation to the center of the robot and it will use that to 
@@ -111,6 +119,7 @@ public class LimeLight extends SubsystemBase {
 
   @Override
   public void periodic() {
+    SmartDashboard.putNumber("limelight distance", getDistanceFromAprilTag());
 
   }
 
