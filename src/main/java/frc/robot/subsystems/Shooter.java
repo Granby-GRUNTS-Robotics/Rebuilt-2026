@@ -7,11 +7,7 @@ package frc.robot.subsystems;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
-import com.revrobotics.encoder.SplineEncoder;
-import com.revrobotics.encoder.config.DetachedEncoderConfig;
-import com.revrobotics.spark.SparkAbsoluteEncoder;
 import com.revrobotics.spark.SparkBase.ControlType;
-//import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -46,13 +42,10 @@ public class Shooter extends SubsystemBase {
       .i(0)
       .d(0);
 
-///// wait for matt before testing!!!
-    config.alternateEncoder
-    .velocityConversionFactor(1)
-    .positionConversionFactor(1);
+      //config.encoder
+     // .velocityConversionFactor(1)
+     // .positionConversionFactor(1);
         
-// conversion factor could be set to 0.1 right now, so what we believe is 530 is 5300rpm
-
       config2
       .smartCurrentLimit(40, 40)
       .follow(LeadShooterMotor);
