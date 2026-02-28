@@ -9,6 +9,7 @@ import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.util.Units;
+import pabeles.concurrency.IntOperatorTask.Max;
 
 public final class Constants {
     // Controller
@@ -27,6 +28,16 @@ public final class Constants {
         public static final int RIGHT_BACK_SPEED = 40;
         public static final int RIGHT_BACK_DIRECTION = 41;
         
+        // Intake Motors
+        public static final int INTAKE_MOTOR_ID_1 = 67; //lead motor
+
+         // Carousel Motors
+         public static final int CAROUSEL_MOTOR_ID_1 = 69; //lead motor
+
+         // Feeder Motors
+         public static final int FEEDER_MOTOR = 68; //lead motor
+
+
         // Shooter Motors
         public static final int SHOOTER_MOTOR_ID_1 = 60; //lead motor
         public static final int SHOOTER_MOTOR_ID_2 = 61;
@@ -131,5 +142,21 @@ public final class Constants {
         public static final double height = 162.0;
 
         public static final double speed = 5; // RPM's apperently 
+    }
+
+    public static class Intake {
+        public static final double speedFull = -1; // RPM's apperently 
+        public static final double speedSlow = -.4; // RPM's apperently 
+
+    }
+
+    public static class Carousel {
+        public static final double Carouselspeed = .50; // RPM's apperently 
+
+    }
+
+    public static class Feeder {
+        public static final double Feederspeed = .30; // RPM's apperently 
+
     }
 }

@@ -9,11 +9,14 @@ import frc.robot.commands.AprilTag.FaceTag;
 import frc.robot.commands.AprilTag.LimeRegAim;
 import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
+import frc.robot.subsystems.Carousel;
 import frc.robot.subsystems.ClimbTilt;
+import frc.robot.subsystems.Feeder;
+import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
 import frc.robot.commands.AprilTag.LimelightShootNote;
-
+import frc.robot.commands.Intake.IntakeCommand;
 import pabeles.concurrency.ConcurrencyOps.Reset;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -46,9 +49,13 @@ public class RobotContainer {
 
   public static Shooter shooter = new Shooter();
   public static ClimbTilt climbtilt = new ClimbTilt();
+  public static Intake intake = new Intake();
+  public static Carousel carousel = new Carousel();
+  public static Feeder feeder = new Feeder();
+
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
-  private static final GenericHID hid = xboxController.getHID();
+  public static final GenericHID hid = xboxController.getHID();
 
   // Joystick buttons
   public static final Joystick BUTTON_JOYSTICK = new Joystick(1);
@@ -182,6 +189,10 @@ public class RobotContainer {
     xboxController.x().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(90)));
     xboxController.y().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(180)));
     xboxController.b().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(0)));
+
+
+    xboxController.leftBumper().toggleOnTrue(new IntakeCommand(intake, Constants.Intake.speedFull));
+    xboxController.leftBumper().toggleOnFalse(new IntakeCommand(intake, 0));
 
               ///////////////// NEW INPUTS: CORAL \\\\\\\\\\\\\\\\\
  
