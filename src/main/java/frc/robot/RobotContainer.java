@@ -11,7 +11,9 @@ import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.Carousel;
 import frc.robot.subsystems.ClimbTilt;
+import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.Feeder;
+import frc.robot.subsystems.Foot;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
@@ -52,7 +54,9 @@ public class RobotContainer {
   public static Intake intake = new Intake();
   public static Carousel carousel = new Carousel();
   public static Feeder feeder = new Feeder();
+  public static Foot foot = new Foot(); // rip footer
 
+  public static Climber climber = new Climber();
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
   public static final GenericHID hid = xboxController.getHID();

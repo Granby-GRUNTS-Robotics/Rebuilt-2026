@@ -44,6 +44,11 @@ public final class Constants {
 
         // Climb Motors
         public static final int TILT_MOTOR_ID = 51;
+
+        public static final int CLIMB_MOTOR_ID_1 = 80;
+        public static final int CLIMB_MOTOR_ID_2 = 81;
+        public static final int FOOT_MOTOR = 0;
+
     }
 
     // CANcoder IDs
@@ -158,5 +163,20 @@ public final class Constants {
     public static class Feeder {
         public static final double Feederspeed = .30; // RPM's apperently 
 
+    }
+
+    public static class Climber {
+        public static final double HOME_POSITION = 0;
+        public static final double HALF_UP_POSITION = 5;
+
+        public static final double FULL_UP_POSITION = 10;
+        public static final double FULL_DOWN_POSITION = -10;
+
+        public static final double TILT_HOME = 0;
+        public static final double MID_TILT = 90;
+        public static final double FULL_TILT = 110;
+
+
+        
     }
 }
