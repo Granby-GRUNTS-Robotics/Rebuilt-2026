@@ -29,7 +29,7 @@ public class Carousel extends SubsystemBase {
     SparkMaxConfig config = new SparkMaxConfig();
 
     config
-      .inverted(true)
+      .inverted(false)
       .smartCurrentLimit(40, 40);
       
       config.closedLoop

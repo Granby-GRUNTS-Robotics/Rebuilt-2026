@@ -27,15 +27,14 @@ import frc.robot.subsystems.SwerveSubsystem;
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
 public class AimShooter extends SequentialCommandGroup {
   /** Creates a new AimShooter. */
-  public AimShooter(Intake intake, Shooter shooter, SwerveSubsystem swervesubsystem, Feeder feeder, Carousel carousel, LimeLight limelight3g) {
+  public AimShooter(Intake intake, Shooter shooter, Feeder feeder, Carousel carousel, LimeLight limelight3g) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
-      new FaceTag(swervesubsystem, limelight3g),
+    //  new FaceTag(swervesubsystem, limelight3g),
             
       new ParallelCommandGroup(
-        new LimeRegAim(shooter, limelight3g, Constants.Shooter.speed),
-        new IntakeSlowCommand(intake, Constants.Intake.speedSlow)
+    //    new LimeRegAim(shooter, limelight3g, Constants.Shooter.speed),
 
        // new SpinUpFeederDutyCycle(shooter, Constants.FeederConstants.feederSpeedDutyCycle, true)  
       ),
@@ -47,6 +46,7 @@ public class AimShooter extends SequentialCommandGroup {
       new InstantCommand(() -> RobotContainer.hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)),
       */
       new ParallelCommandGroup(
+        new IntakeSlowCommand(intake, Constants.Intake.speedSlow),
         new FeederSpinUp(feeder, Constants.Feeder.Feederspeed),
         new CarouselSpinUp(carousel, Constants.Carousel.Carouselspeed)
 

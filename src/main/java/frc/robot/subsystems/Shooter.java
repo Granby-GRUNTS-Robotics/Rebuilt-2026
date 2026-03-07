@@ -12,6 +12,7 @@ import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -27,29 +28,34 @@ public class Shooter extends SubsystemBase {
 
     private final RelativeEncoder leadEncoder = LeadShooterMotor.getEncoder(); // built-in NEO encoder
 
-  private double targetRPM = 0.0;
 
   public Shooter() {
     SparkMaxConfig config = new SparkMaxConfig();
     SparkMaxConfig config2 = new SparkMaxConfig();
 
       config
-      .inverted(true)
-      .smartCurrentLimit(40, 40);
-      
+      .idleMode(IdleMode.kCoast)
+      .inverted(false);
+
       config.closedLoop
-      .p(0.002)
+      .p(0.0008)
       .i(0)
       .d(0);
-
-      //config.encoder
-     // .velocityConversionFactor(1)
-     // .positionConversionFactor(1);
-        
+      
+      config.closedLoop.maxMotion
+      .cruiseVelocity(5000)
+      .maxAcceleration(10000)
+      .allowedProfileError(50);
+  
       config2
-      .smartCurrentLimit(40, 40)
+      .idleMode(IdleMode.kCoast)
+      .inverted(false)
       .follow(LeadShooterMotor);
 
+      config2.closedLoop
+      .p(0.0008)
+      .i(0)
+      .d(0);
 
     LeadShooterMotor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
     FollowShooterMotor.configure(config2, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
@@ -57,9 +63,15 @@ public class Shooter extends SubsystemBase {
   }
 
   public void setShooterSpeed(double speedInRPM) {
-    targetRPM = speedInRPM;
-    LEAD_SHOOT_CONTROLLER.setSetpoint(speedInRPM, ControlType.kVelocity);
-    //LEAD_SHOOT_CONTROLLER.setSetpoint(speedInRPM, ControlType.kMAXMotionVelocityControl);
+    //LEAD_SHOOT_CONTROLLER.setSetpoint(speedInRPM, ControlType.kVelocity);
+    LEAD_SHOOT_CONTROLLER.setSetpoint(speedInRPM, ControlType.kMAXMotionVelocityControl);
+
+    
+  }
+
+  public void setShooterDuty(double dooty) {
+    //LEAD_SHOOT_CONTROLLER.setSetpoint(speedInRPM, ControlType.kVelocity);
+    LEAD_SHOOT_CONTROLLER.setSetpoint(dooty, ControlType.kDutyCycle);
 
     
   }
@@ -69,23 +81,15 @@ public class Shooter extends SubsystemBase {
   }
 
 
-  public double shooterVelocityError() {
-      return getShooterVelocity() - targetRPM; // actual velocity of lead shooter minus supposed velocity of lead shooter
-  }
 
-  public boolean withinShooterError(double wantedError) {
-      return Math.abs(shooterVelocityError()) <= wantedError;
-  }
 
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
     SmartDashboard.putNumber("Lead Shooter Velocity", getShooterVelocity());
     SmartDashboard.putNumber("Follower Shooter Velocity", FOLLOW_SHOOT_CONTROLLER.getSetpoint());
-    SmartDashboard.putNumber("Shooter Error", shooterVelocityError());
 
     SmartDashboard.putNumber("Shooter Speed", LEAD_SHOOT_CONTROLLER.getSetpoint());
 
-    SmartDashboard.putBoolean("Within Shooter Error", withinShooterError(Constants.Shooter.wantedError));
   }
 }

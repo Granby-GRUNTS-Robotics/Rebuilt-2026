@@ -18,9 +18,12 @@ import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
 import frc.robot.commands.AprilTag.LimelightShootNote;
+import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Climber.Extend;
 import frc.robot.commands.Climber.PullUp;
 import frc.robot.commands.Intake.IntakeCommand;
+import frc.robot.commands.Shooter.AimShooter;
+import frc.robot.commands.Shooter.ShooterSpinupCommand;
 import pabeles.concurrency.ConcurrencyOps.Reset;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -185,6 +188,7 @@ public class RobotContainer {
     xboxController.start().whileTrue(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)));
     xboxController.start().whileFalse(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)));
 
+/* other things and stuff
     xboxController.a().toggleOnTrue(new LimelightShootNote(shooter, swerveSubsystem, limeLight3g, Constants.Shooter.speed));
     xboxController.a().toggleOnFalse(new LimelightShootNote(shooter, swerveSubsystem, limeLight3g, 0));
 
@@ -196,46 +200,27 @@ public class RobotContainer {
     xboxController.x().whileTrue(new PullUp(climbtilt, climber));
     //xboxController.x().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(90)));
     xboxController.b().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(0)));
-
+*/
 
     xboxController.leftBumper().toggleOnTrue(new IntakeCommand(intake, Constants.Intake.speedFull));
     xboxController.leftBumper().toggleOnFalse(new IntakeCommand(intake, 0));
 
-              ///////////////// NEW INPUTS: CORAL \\\\\\\\\\\\\\\\\
- 
-   // xboxController.a().toggleOnTrue(new CoralPickup(elevator, coralArm, coralControl));
-   // xboxController.b().toggleOnTrue(new CoralPositionOne(elevator, coralArm, coralControl));
-   // xboxController.x().toggleOnTrue(new CoralPositionTwo(elevator, coralArm, coralControl));
-   // xboxController.y().toggleOnTrue(new CoralPositionThree(elevator, coralArm, coralControl));
+    xboxController.rightBumper().toggleOnTrue(new CarouselSpinUp(carousel, Constants.Carousel.Carouselspeed));
+    xboxController.rightBumper().toggleOnFalse(new CarouselSpinUp(carousel, 0));
 
-  //  xboxController.rightTrigger().whileTrue(new RunCommand(() -> coralControl.placeCoral(), coralControl));
-
- //   xboxController.povUp().whileTrue(new RunCommand(() -> coralControl.manualCoralMovement(-0.1), coralControl));
-   // xboxController.povUp().whileFalse(new RunCommand(() -> coralControl.manualCoralMovement(0), coralControl));
-
-//    xboxController.povDown().whileTrue(new RunCommand(() -> coralControl.manualCoralMovement(0.1), coralControl));
-  //  xboxController.povDown().whileFalse(new RunCommand(() -> coralControl.manualCoralMovement(0), coralControl));
+    xboxController.x().toggleOnTrue(new LimeRegAim(shooter, limeLight3g, Constants.Shooter.speed));
+    xboxController.x().toggleOnFalse(new LimeRegAim(shooter, limeLight3g, 0));
 
 
-   // xboxController.povRight().toggleOnTrue(new CoralTroughShot(elevator, coralArm, coralControl));
+    xboxController.a().whileTrue(new AimShooter(intake, shooter, feeder, carousel, limeLight3g));
   
-   // xboxController.rightBumper().toggleOnTrue(new CoralTroughShot(elevator, coralArm, coralControl));
-   // xboxController.rightBumper().toggleOnTrue(new CoralMoveArm(coralArm, Constants.Coral.CORAL_ARM_POSITION_THREE));
-
-    ///////////////// NEW INPUTS: ALGAE \\\\\\\\\\\\\\\\\
     
-   // xboxController.leftTrigger().toggleOnTrue(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_LEVEL_THREE), algaeArm));
-   // xboxController.leftTrigger().toggleOnFalse(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_HOME_POSITION), algaeArm));
-   
-   
-    xboxController.leftBumper().whileTrue(new InstantCommand(() -> swerveSubsystem.toggleSlowMode()));
-    xboxController.leftBumper().whileFalse(new InstantCommand(() -> swerveSubsystem.toggleSlowMode()));
+    xboxController.b().whileTrue(new ShooterSpinupCommand(shooter, 0.9));
+    xboxController.b().whileFalse(new ShooterSpinupCommand(shooter, 0));
 
-   // xboxController.leftBumper().whileTrue(new InstantCommand(() -> algaeControl.setSpeeds(Constants.Algae.intakeCurrentAlgaeControl), algaeControl)); // INTAKE
-   // xboxController.leftBumper().whileFalse(new InstantCommand(() -> algaeControl.setSpeeds(2))); // INTAKE
 
-   // xboxController.leftStick().whileTrue(new InstantCommand(() -> algaeControl.setSpeeds(Constants.Algae.outtakeCurrentAlgaeControl), algaeControl)); // OUTTAKE
-   // xboxController.leftStick().whileFalse(new InstantCommand(() -> algaeControl.setSpeeds(0))); // OUTTAKE
+   // xboxController.y().toggleOnTrue(new InstantCommand(() -> shooter.setShooterSpeed(Constants.Shooter.speed)));
+   // xboxController.y().toggleOnFalse(new InstantCommand(() -> shooter.setShooterSpeed(0)));
 
               ///////////////// SLOW MODE TOGGLE \\\\\\\\\\\\\\\\\
 
@@ -248,33 +233,7 @@ public class RobotContainer {
                
    // xboxController.button(8).toggleOnTrue(new InstantCommand(() -> swerveSubsystem.robotCentricToggle()));
 
-              ///////////////// JOYSTICK BUTTONS \\\\\\\\\\\\\\\\\
-   
-   // FaceTag.whileTrue(new FollowTag(limeLight3g, swerveSubsystem));
 
-   // BrakeClimber.whileTrue(new RunCommand(() -> brake.ActivateBrake()));
-
-   // MoveClimber.whileTrue(new JoyClimb(swerveSubsystem, climber, algaeArm, BUTTON_JOYSTICK));
-
-   // MoveElevator.whileTrue(new JoyElevatorControl(elevator, BUTTON_JOYSTICK));
-
-   // MoveCoralArm.whileTrue(new JoyCoralArm(coralArm, BUTTON_JOYSTICK));
-
-
-   /*  
-
-    xboxController.leftTrigger().whileFalse(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)));
-
-   xboxController.povDown().toggleOnTrue(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_HOME_POSITION), algaeArm));
-   
-   xboxController.povDown().toggleOnTrue(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_LEVEL_THREE), algaeArm));
-
-    xboxController.povLeft().toggleOnTrue(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_LEVEL_ONE), algaeArm));
-
-    xboxController.povRight().toggleOnTrue(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_LEVEL_TWO), algaeArm));
-   
-    xboxController.povUp().toggleOnTrue(new RunCommand(() -> algaeArm.setAlgaeRotations(Constants.Algae.ARM_HOME_POSITION), algaeArm));
-    */
   }
 
   /**

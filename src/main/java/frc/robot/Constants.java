@@ -62,8 +62,8 @@ public final class Constants {
 
     public static final double LEFT_FRONT_OFFSET = 0.0380859375;//-0.3464; //-0.346435546875;    // Negative of raw reading
     public static final double RIGHT_FRONT_OFFSET = -0.0546875; //-0.4599; //0.408203125;       // Negative of raw reading  
-    public static final double LEFT_BACK_OFFSET = -0.2978515625; //0.4610; //0.086181640625;      // Negative of raw reading
-    public static final double RIGHT_BACK_OFFSET = 0.2841796875; //-0.0661; //-0.46875;           // Negative of raw reading
+    public static final double LEFT_BACK_OFFSET = -0.283935546875; //0.4610; //0.086181640625;      // Negative of raw reading
+    public static final double RIGHT_BACK_OFFSET = 0.296630859375; //-0.0661; //-0.46875;           // Negative of raw reading
     
 // Motor Inversions (set true/false based on actual hardware)
     public static final boolean LEFT_FRONT_SPEED_REVERSED = true;
@@ -146,22 +146,22 @@ public final class Constants {
 
         public static final double height = 162.0;
 
-        public static final double speed = 5; // RPM's apperently 
+        public static final double speed = 100; // RPM's apperently 
     }
 
     public static class Intake {
         public static final double speedFull = -1; // RPM's apperently 
-        public static final double speedSlow = -.4; // RPM's apperently 
+        public static final double speedSlow = -0.05; // RPM's apperently 
 
     }
 
     public static class Carousel {
-        public static final double Carouselspeed = .50; // RPM's apperently 
+        public static final double Carouselspeed = 0.6; // RPM's apperently 
 
     }
 
     public static class Feeder {
-        public static final double Feederspeed = .30; // RPM's apperently 
+        public static final double Feederspeed = 10; // RPM's apperently 
 
     }
 

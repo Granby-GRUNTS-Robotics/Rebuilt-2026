@@ -35,7 +35,8 @@ public class LimeRegAim extends Command {
     this.speed = speed;
     addRequirements(shooter);
     addRequirements(limelight);
-
+   
+    rpmMap.put(0.0, 0.0);
     rpmMap.put(0.25, 100.0);
     rpmMap.put(0.75, 200.0);
     rpmMap.put(1.0, 300.0);
@@ -64,9 +65,9 @@ public class LimeRegAim extends Command {
 //      double rpm = ;
       distance = limelight.getDistanceFromHub();//NetworkTableInstance.getDefault().getTable("limelight-threeg").getEntry("targetpose_robotspace").getDouble(1);
 
-      shooter.setShooterSpeed(rpmMap.get(distance));//distanceToRPM(distanceInMeters));
+      //shooter.setShooterSpeed(rpmMap.get(distance));//distanceToRPM(distanceInMeters));
       //shooter.setShooterSpeed(distance * 100);
-      //shooter.setShooterSpeed(120);
+      shooter.setShooterSpeed(2000);
     }
     else
     {
@@ -74,7 +75,7 @@ public class LimeRegAim extends Command {
       //distanceInMeters = 0;
       ty = 0;
       distance = 0.0;
-      shooter.setShooterSpeed(0.0);
+      //shooter.setShooterSpeed(0.0);
       //speed = (-0.658089 * ty) + 167.326; //REGRESS FROM 195(-0.780388 * ty) + 164.93; //Linear Regression Here: angle as a function of distance    (-0.546374 * ty) + 167.129     (-0.591869 * ty) + 168.344        -0.524928 * ty) + 171.346
     }
     
