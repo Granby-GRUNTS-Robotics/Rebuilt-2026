@@ -26,7 +26,7 @@ public class Foot extends SubsystemBase {
 
     private final RelativeEncoder footEncoder = FootMotor.getEncoder(); // built-in NEO encoder
 
-    static final DigitalInput SwitchFeet = new DigitalInput(0);
+    static final DigitalInput SwitchFeet = new DigitalInput(4);
 
     double wantedSpeed = 0.0;
 

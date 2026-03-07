@@ -7,6 +7,8 @@ package frc.robot.commands.Climber.Auto;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import frc.robot.Constants;
 import frc.robot.commands.Climber.Positions.Tilt;
+import frc.robot.subsystems.ClimbTilt;
+import frc.robot.subsystems.Climber;
 import frc.robot.commands.Climber.Positions.FullUp;
 
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more
@@ -16,15 +18,15 @@ public class AutoClimbExtend extends ParallelCommandGroup {
   /** Creates a new AutoClimb. */
     
 
-  public AutoClimbExtend() {
+  public AutoClimbExtend(ClimbTilt climbTilt, Climber climber) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
     
     
     new ParallelCommandGroup(
-        new Tilt(Constants.Climber.FULL_TILT),
-        new FullUp()
+        new Tilt(climbTilt, Constants.Climber.FULL_TILT),
+        new FullUp(climber)
       )
 
     );

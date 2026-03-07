@@ -12,8 +12,9 @@ public class Tilt extends Command {
   /** Creates a new Tilt. */
     ClimbTilt climber;
     double tiltPosition = 0.0;
-  public Tilt(double tiltPosition) {
+  public Tilt(ClimbTilt climber, double tiltPosition) {
     this.tiltPosition = tiltPosition;
+    this.climber = climber;
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(climber);
   }

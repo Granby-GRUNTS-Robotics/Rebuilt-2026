@@ -12,7 +12,8 @@ import frc.robot.subsystems.Climber;
 public class Home extends Command {
   /** Creates a new Home. */
   Climber climber;
-  public Home() {
+  public Home(Climber climber) {
+    this.climber = climber;
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(climber);
   }

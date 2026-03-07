@@ -18,6 +18,8 @@ import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
 import frc.robot.commands.AprilTag.LimelightShootNote;
+import frc.robot.commands.Climber.Extend;
+import frc.robot.commands.Climber.PullUp;
 import frc.robot.commands.Intake.IntakeCommand;
 import pabeles.concurrency.ConcurrencyOps.Reset;
 import com.pathplanner.lib.auto.AutoBuilder;
@@ -189,9 +191,10 @@ public class RobotContainer {
     xboxController.rightBumper().whileTrue(new RunCommand(() -> shooter.setShooterSpeed(5)));
     xboxController.rightBumper().whileFalse(new RunCommand(() -> shooter.setShooterSpeed(0)));
 
-
-    xboxController.x().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(90)));
-    xboxController.y().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(180)));
+//climber buttons
+    xboxController.y().whileTrue(new Extend(climbtilt, climber));
+    xboxController.x().whileTrue(new PullUp(climbtilt, climber));
+    //xboxController.x().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(90)));
     xboxController.b().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(0)));
 
 

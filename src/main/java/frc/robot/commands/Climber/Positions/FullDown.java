@@ -12,7 +12,8 @@ import frc.robot.subsystems.Climber;
 public class FullDown extends Command {
   /** Creates a new Home. */
   Climber climber;
-  public FullDown() {
+  public FullDown(Climber climber) {
+    this.climber = climber;
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(climber);
   }

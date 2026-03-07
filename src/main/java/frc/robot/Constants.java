@@ -29,13 +29,13 @@ public final class Constants {
         public static final int RIGHT_BACK_DIRECTION = 41;
         
         // Intake Motors
-        public static final int INTAKE_MOTOR_ID_1 = 67; //lead motor
+        public static final int INTAKE_MOTOR_ID_1 = 54; //lead motor
 
          // Carousel Motors
-         public static final int CAROUSEL_MOTOR_ID_1 = 69; //lead motor
+         public static final int CAROUSEL_MOTOR_ID_1 = 55; //lead motor
 
          // Feeder Motors
-         public static final int FEEDER_MOTOR = 68; //lead motor
+         public static final int FEEDER_MOTOR = 56; //lead motor
 
 
         // Shooter Motors
@@ -43,11 +43,11 @@ public final class Constants {
         public static final int SHOOTER_MOTOR_ID_2 = 61;
 
         // Climb Motors
-        public static final int TILT_MOTOR_ID = 51;
+        public static final int TILT_MOTOR_ID = 50;
 
-        public static final int CLIMB_MOTOR_ID_1 = 80;
-        public static final int CLIMB_MOTOR_ID_2 = 81;
-        public static final int FOOT_MOTOR = 0;
+        public static final int CLIMB_MOTOR_ID_1 = 51;
+        public static final int CLIMB_MOTOR_ID_2 = 52;
+        public static final int FOOT_MOTOR = 53;
 
     }
 
@@ -55,15 +55,15 @@ public final class Constants {
     public static class Encoders {
         public static final int LEFT_FRONT = 22;
         public static final int RIGHT_FRONT = 12;
-        public static final int LEFT_BACK = 32;
-        public static final int RIGHT_BACK = 42;
+        public static final int LEFT_BACK = 42;
+        public static final int RIGHT_BACK = 32;
     }
 
 
     public static final double LEFT_FRONT_OFFSET = 0.0380859375;//-0.3464; //-0.346435546875;    // Negative of raw reading
     public static final double RIGHT_FRONT_OFFSET = -0.0546875; //-0.4599; //0.408203125;       // Negative of raw reading  
-    public static final double LEFT_BACK_OFFSET = -0.453125; //0.4610; //0.086181640625;      // Negative of raw reading
-    public static final double RIGHT_BACK_OFFSET = 0.46533203125; //-0.0661; //-0.46875;           // Negative of raw reading
+    public static final double LEFT_BACK_OFFSET = -0.2978515625; //0.4610; //0.086181640625;      // Negative of raw reading
+    public static final double RIGHT_BACK_OFFSET = 0.2841796875; //-0.0661; //-0.46875;           // Negative of raw reading
     
 // Motor Inversions (set true/false based on actual hardware)
     public static final boolean LEFT_FRONT_SPEED_REVERSED = true;
@@ -83,8 +83,8 @@ public final class Constants {
 
     // Physical Dimensions
     public static final double WHEEL_DIAMETER = Units.inchesToMeters(3.86);
-    public static final double TRACK_WIDTH = Units.inchesToMeters(23.0);   // Left to right
-    public static final double WHEEL_BASE = Units.inchesToMeters(23.25);   // Front to back
+    public static final double TRACK_WIDTH = Units.inchesToMeters(21.875);   // Left to right
+    public static final double WHEEL_BASE = Units.inchesToMeters(22.375);   // Front to back
 
     // Gear Ratios (motor rotations per wheel/steering rotation)
     public static final double SPEED_GEAR_RATIO = 6.75;        // 6.75:1 reduction

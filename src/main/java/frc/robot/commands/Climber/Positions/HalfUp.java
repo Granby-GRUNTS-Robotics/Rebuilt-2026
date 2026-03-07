@@ -13,7 +13,8 @@ public class HalfUp extends Command {
   /** Creates a new Home. */
   Climber climber;
 
-  public HalfUp() {
+  public HalfUp(Climber climber) {
+    this.climber = climber;
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(climber);
   }
