@@ -6,7 +6,7 @@ package frc.robot.commands.Climber.Auto;
 
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import frc.robot.Constants;
-import frc.robot.commands.Climber.Positions.Tilt;
+import frc.robot.commands.Climber.Positions.FullTilt;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
 import frc.robot.commands.Climber.Positions.FullUp;
@@ -25,7 +25,7 @@ public class AutoClimbExtend extends ParallelCommandGroup {
     
     
     new ParallelCommandGroup(
-        new Tilt(climbTilt, Constants.Climber.FULL_TILT),
+        new FullTilt(climbTilt),
         new FullUp(climber)
       )
 

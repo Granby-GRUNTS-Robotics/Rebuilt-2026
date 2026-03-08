@@ -10,11 +10,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
-import com.revrobotics.encoder.SplineEncoder;
-import com.revrobotics.encoder.config.DetachedEncoderConfig;
-import com.revrobotics.spark.SparkAbsoluteEncoder;
 import com.revrobotics.spark.SparkBase.ControlType;
-//import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -35,11 +31,11 @@ public class ClimbTilt extends SubsystemBase {
     SparkMaxConfig tiltconfig = new SparkMaxConfig();
 
     tiltconfig
-      .inverted(false)
+      .inverted(true)
       .smartCurrentLimit(40, 40);
       
       tiltconfig.closedLoop
-      .p(0.02)
+      .p(0.04)
       .i(0)
       .d(0.1);
       
@@ -47,18 +43,13 @@ public class ClimbTilt extends SubsystemBase {
       .velocityConversionFactor(1)
       .positionConversionFactor(360.0 / 62.0);
 
-      tiltconfig.closedLoop.maxMotion
-      .cruiseVelocity(40000)
-      .maxAcceleration(80000)
-      .allowedProfileError(0.2);      
 
       ClimbTiltMotor.configure(tiltconfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
       
-      tiltEncoder.setPosition(0);
   }
 
   public void setTiltPosition(double wantedPosition) {
-    TILT_CONTROLLER.setSetpoint(wantedPosition, ControlType.kMAXMotionPositionControl);
+    TILT_CONTROLLER.setSetpoint(wantedPosition, ControlType.kPosition);
     SmartDashboard.putNumber("Climber Tilt Wanted Position", wantedPosition);
   }
 

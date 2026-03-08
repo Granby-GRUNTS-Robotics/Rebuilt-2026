@@ -24,7 +24,6 @@ public class Shooter extends SubsystemBase {
   private final static SparkMax FollowShooterMotor = new SparkMax(Constants.Motors.SHOOTER_MOTOR_ID_2, MotorType.kBrushless);     //Change Id once Motor is known
 
   private static final SparkClosedLoopController LEAD_SHOOT_CONTROLLER = LeadShooterMotor.getClosedLoopController();
-  private static final SparkClosedLoopController FOLLOW_SHOOT_CONTROLLER = FollowShooterMotor.getClosedLoopController();  // not used. Follower mirrors lead
 
     private final RelativeEncoder leadEncoder = LeadShooterMotor.getEncoder(); // built-in NEO encoder
 
@@ -87,9 +86,6 @@ public class Shooter extends SubsystemBase {
   public void periodic() {
     // This method will be called once per scheduler run
     SmartDashboard.putNumber("Lead Shooter Velocity", getShooterVelocity());
-    SmartDashboard.putNumber("Follower Shooter Velocity", FOLLOW_SHOOT_CONTROLLER.getSetpoint());
-
-    SmartDashboard.putNumber("Shooter Speed", LEAD_SHOOT_CONTROLLER.getSetpoint());
 
   }
 }

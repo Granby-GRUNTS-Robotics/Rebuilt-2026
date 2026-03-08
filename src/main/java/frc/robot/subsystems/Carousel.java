@@ -52,7 +52,6 @@ public class Carousel extends SubsystemBase {
   public void periodic() {
         SmartDashboard.putNumber("Carousel Velocity", getCarouselVelocity());
 
-        SmartDashboard.putNumber("Carousel Speed", CAROUSEL_CONTROLLER.getSetpoint());
 
     // This method will be called once per scheduler run
   }

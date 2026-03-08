@@ -23,7 +23,6 @@ public class Climber extends SubsystemBase {
   private final static SparkMax FollowClimbMotor = new SparkMax(Constants.Motors.CLIMB_MOTOR_ID_2, MotorType.kBrushless);     //Change Id once Motor is known
 
   private static final SparkClosedLoopController LEAD_CLIMB_CONTROLLER = LeadClimbMotor.getClosedLoopController();
-  private static final SparkClosedLoopController FOLLOW_CLIMB_CONTROLLER = FollowClimbMotor.getClosedLoopController();  // not used. Follower mirrors lead
 
     private final RelativeEncoder leadEncoder = LeadClimbMotor.getEncoder(); // built-in NEO encoder
 
@@ -44,11 +43,11 @@ public class Climber extends SubsystemBase {
     .velocityConversionFactor(1);
     // Set MAXMotion parameters
    config.closedLoop.maxMotion
-    .cruiseVelocity(5000)
+    .cruiseVelocity(2500)
     .maxAcceleration(12000)
-    .allowedProfileError(0.1);
+    .allowedProfileError(3.0);
     config.closedLoop
-    .pidf(0.2, 0.0, 0.1,0.000)
+    .pidf(0.02, 0.0, 0.1,0.000)
     .outputRange(kMinOutput, kMaxOutput);
 
     followerConfig
@@ -60,7 +59,6 @@ public class Climber extends SubsystemBase {
     LeadClimbMotor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
     FollowClimbMotor.configure(followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
 
-    leadEncoder.setPosition(0); // keep for testing
 
   }
 
@@ -81,7 +79,7 @@ public class Climber extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
-        SmartDashboard.putNumber("Climber Position", getCurrentClimbPosition());
+        SmartDashboard.putNumber("Climber Position", leadEncoder.getPosition());
 
   }
 }

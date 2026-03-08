@@ -4,51 +4,49 @@
 
 package frc.robot.commands.Shooter;
 
-import edu.wpi.first.wpilibj.GenericHID;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants;
-import frc.robot.RobotContainer;
-import frc.robot.commands.AprilTag.FaceTag;
-import frc.robot.commands.AprilTag.LimeRegAim;
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Feeder.FeederSpinUp;
 import frc.robot.commands.Intake.IntakeSlowCommand;
 import frc.robot.subsystems.Carousel;
 import frc.robot.subsystems.Feeder;
 import frc.robot.subsystems.Intake;
-import frc.robot.subsystems.LimeLight;
-import frc.robot.subsystems.Shooter;
-import frc.robot.subsystems.SwerveSubsystem;
 
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more
 // information, see:
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
-public class AimShooter extends SequentialCommandGroup {
+public class PrepShooter extends SequentialCommandGroup {
   /** Creates a new AimShooter. */
-  public AimShooter(Intake intake, Shooter shooter, Feeder feeder, Carousel carousel, LimeLight limelight3g) {
+  public PrepShooter(Intake intake, Feeder feeder, Carousel carousel) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
-    //  new FaceTag(swervesubsystem, limelight3g),
+    
             
+/*    ParallelCommandGroup  
+        new FaceTag(swervesubsystem, limelight3g),
+      
       new ParallelCommandGroup(
-    //    new LimeRegAim(shooter, limelight3g, Constants.Shooter.speed),
+        new LimeRegAim(shooter, limelight3g, Constants.Shooter.speed),
 
-       // new SpinUpFeederDutyCycle(shooter, Constants.FeederConstants.feederSpeedDutyCycle, true)  
+        new SpinUpFeederDutyCycle(shooter, Constants.FeederConstants.feederSpeedDutyCycle, true)  
       ),
 
-      // value 1 = vibrate 
-      // value 0 = stop vibrating
-      /* 
+       value 1 = vibrate 
+       value 0 = stop vibrating
+       
       new InstantCommand(() -> RobotContainer.hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)),
       new InstantCommand(() -> RobotContainer.hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)),
-      */
+
+*/
+
+      
       new ParallelCommandGroup(
         new IntakeSlowCommand(intake, Constants.Intake.speedSlow),
         new FeederSpinUp(feeder, Constants.Feeder.Feederspeed),
-        new CarouselSpinUp(carousel, Constants.Carousel.Carouselspeed)
+        new CarouselSpinUp(carousel, Constants.Carousel.carouselSpeed)
 
       )
     );

@@ -52,7 +52,6 @@ public class Intake extends SubsystemBase {
   public void periodic() {
         SmartDashboard.putNumber("Intake Velocity", getIntakeVelocity());
 
-        SmartDashboard.putNumber("Intake Speed", INTAKE_CONTROLLER.getSetpoint());
 
     // This method will be called once per scheduler run
   }

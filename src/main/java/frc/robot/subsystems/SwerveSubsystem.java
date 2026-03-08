@@ -10,8 +10,6 @@ import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 
-import com.ctre.phoenix6.BaseStatusSignal;
-
 import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -30,6 +28,7 @@ import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
 import frc.robot.Constants;
 
 public class SwerveSubsystem extends SubsystemBase {
@@ -239,6 +238,7 @@ public class SwerveSubsystem extends SubsystemBase {
         SmartDashboard.putNumber("BL Motor Position", backLeft.getMotorPosition() );
         SmartDashboard.putNumber("BR Motor Position", backRight.getMotorPosition() );
 
+        SmartDashboard.putBoolean("Slow Mode Enabled", isSlowMode());
 
         // Update pose estimator with wheel odometry
         poseEstimator.update(getRotation2d(), getModulePosition());

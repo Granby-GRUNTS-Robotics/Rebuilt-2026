@@ -9,7 +9,6 @@ import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.util.Units;
-import pabeles.concurrency.IntOperatorTask.Max;
 
 public final class Constants {
     // Controller
@@ -101,8 +100,8 @@ public final class Constants {
     public static final double kD_STEERING = 0.0;     
 
     // Speed Limits
-    public static final double MAX_SPEED_MPS = 4.6;    // top speed
-    public static final double MAX_ANGULAR_SPEED_PER_SEC = 2 * Math.PI * 0.5; //2; // 2 full rotations per second
+    public static final double MAX_SPEED_MPS = 4.6;    // top speed (m/s)
+    public static final double MAX_ANGULAR_SPEED_PER_SEC = 2 * Math.PI; //2; // 2 full rotations per second
 
     // Teleop Speed Scaling
     public static final double TELEOP_MAX_SPEED_MPS = MAX_SPEED_MPS / 1.5;
@@ -146,35 +145,37 @@ public final class Constants {
 
         public static final double height = 162.0;
 
-        public static final double speed = 100; // RPM's apperently 
+        public static final double hubShot = 0.55;  // 0.0 m
+        public static final double midShot = 0.90;  // 1.7 m
+        public static final double farShot = 1.0;  // 2.1 m
     }
 
     public static class Intake {
-        public static final double speedFull = -1; // RPM's apperently 
-        public static final double speedSlow = -0.05; // RPM's apperently 
+        public static final double speedFull = -1;  
+        public static final double speedSlow = -0.05;  
 
     }
 
     public static class Carousel {
-        public static final double Carouselspeed = 0.6; // RPM's apperently 
+        public static final double carouselSpeed = 0.60;  
+        public static final double carouselReverseSpeed = -0.30;
 
     }
 
     public static class Feeder {
-        public static final double Feederspeed = 10; // RPM's apperently 
+        public static final double Feederspeed = 0.55;  // 0.40 good // 0.50 good // 0.60 too fast
 
     }
 
     public static class Climber {
         public static final double HOME_POSITION = 0;
         public static final double HALF_UP_POSITION = 5;
-
-        public static final double FULL_UP_POSITION = 10;
-        public static final double FULL_DOWN_POSITION = -10;
+        public static final double FULL_UP_POSITION = 21.60;
+        public static final double FULL_DOWN_POSITION = -22.88;
 
         public static final double TILT_HOME = 0;
-        public static final double MID_TILT = 90;
-        public static final double FULL_TILT = 110;
+        public static final double MID_TILT = 29.86;
+        public static final double FULL_TILT = 93.04139709472656;
 
 
         

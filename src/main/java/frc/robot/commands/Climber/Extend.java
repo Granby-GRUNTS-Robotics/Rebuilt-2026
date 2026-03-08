@@ -7,7 +7,8 @@ package frc.robot.commands.Climber;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import frc.robot.Constants;
 import frc.robot.commands.Climber.Positions.FullUp;
-import frc.robot.commands.Climber.Positions.Tilt;
+import frc.robot.commands.Climber.Positions.MidTilt;
+import frc.robot.commands.Climber.Positions.FullTilt;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
 
@@ -20,8 +21,8 @@ public class Extend extends ParallelCommandGroup {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
-        new Tilt(climbTilt, Constants.Climber.MID_TILT), // tilt slightly back to prepare for the next bar
-        new FullUp(climber) // fully extends the climber up
+      new FullUp(climber), // fully extends the climber up
+      new MidTilt(climbTilt) // tilt slightly back to prepare for the next bar
       
       // PullUp command is ran manually after this completes
     );

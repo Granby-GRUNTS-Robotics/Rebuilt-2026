@@ -21,8 +21,9 @@ import frc.robot.commands.AprilTag.LimelightShootNote;
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Climber.Extend;
 import frc.robot.commands.Climber.PullUp;
+import frc.robot.commands.Climber.Positions.Home;
 import frc.robot.commands.Intake.IntakeCommand;
-import frc.robot.commands.Shooter.AimShooter;
+import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
 import pabeles.concurrency.ConcurrencyOps.Reset;
 import com.pathplanner.lib.auto.AutoBuilder;
@@ -50,8 +51,6 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  */
 
 public class RobotContainer {
-  // The robot's subsystems and commands are defined here...
- // public static final LimeLight limeLight3  = new LimeLight(Constants.Limelight.limelightName3);
   public static final LimeLight limeLight3g  = new LimeLight(Constants.Vision.limelightName3g);
 
   public static Shooter shooter = new Shooter();
@@ -62,6 +61,7 @@ public class RobotContainer {
   public static Foot foot = new Foot(); // rip footer
 
   public static Climber climber = new Climber();
+  
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
   public static final GenericHID hid = xboxController.getHID();
@@ -90,17 +90,6 @@ public class RobotContainer {
 
   public final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(); 
 
- // public static final AlgaeArm algaeArm = new AlgaeArm();
-  //public static final AlgaeControl algaeControl = new AlgaeControl();
-  //public static final Climber climber = new Climber();
-  //public static final CoralControl coralControl = new CoralControl();
-  //public static final CoralArm coralArm = new CoralArm();
-  //public static final CoralIntake coralIntakeControl = new CoralIntake(coralControl);
-  //public static final Elevator elevator = new Elevator();
-  //public static final Brake brake = new Brake();
-  //public static final FaceTag faceTag = new FaceTag(swerveSubsystem, limeLight3g);
-  //public static final JoyElevatorControl elevatorController = new JoyElevatorControl(elevator, BUTTON_JOYSTICK);
-  //public static final JoyCoralArm coralArmController = new JoyCoralArm(coralArm, BUTTON_JOYSTICK);
   private final SendableChooser<Command> autoChooser;
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
@@ -180,7 +169,6 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
                 
               ///////////////// ZERO GYRO \\\\\\\\\\\\\\\\\
 
@@ -188,51 +176,55 @@ public class RobotContainer {
     xboxController.start().whileTrue(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)));
     xboxController.start().whileFalse(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)));
 
-/* other things and stuff
-    xboxController.a().toggleOnTrue(new LimelightShootNote(shooter, swerveSubsystem, limeLight3g, Constants.Shooter.speed));
-    xboxController.a().toggleOnFalse(new LimelightShootNote(shooter, swerveSubsystem, limeLight3g, 0));
-
-    xboxController.rightBumper().whileTrue(new RunCommand(() -> shooter.setShooterSpeed(5)));
-    xboxController.rightBumper().whileFalse(new RunCommand(() -> shooter.setShooterSpeed(0)));
-
-//climber buttons
-    xboxController.y().whileTrue(new Extend(climbtilt, climber));
-    xboxController.x().whileTrue(new PullUp(climbtilt, climber));
-    //xboxController.x().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(90)));
-    xboxController.b().whileTrue(new InstantCommand(() -> climbtilt.setTiltPosition(0)));
-*/
-
-    xboxController.leftBumper().toggleOnTrue(new IntakeCommand(intake, Constants.Intake.speedFull));
-    xboxController.leftBumper().toggleOnFalse(new IntakeCommand(intake, 0));
-
-    xboxController.rightBumper().toggleOnTrue(new CarouselSpinUp(carousel, Constants.Carousel.Carouselspeed));
-    xboxController.rightBumper().toggleOnFalse(new CarouselSpinUp(carousel, 0));
-
-    xboxController.x().toggleOnTrue(new LimeRegAim(shooter, limeLight3g, Constants.Shooter.speed));
-    xboxController.x().toggleOnFalse(new LimeRegAim(shooter, limeLight3g, 0));
-
-
-    xboxController.a().whileTrue(new AimShooter(intake, shooter, feeder, carousel, limeLight3g));
-  
-    
-    xboxController.b().whileTrue(new ShooterSpinupCommand(shooter, 0.9));
-    xboxController.b().whileFalse(new ShooterSpinupCommand(shooter, 0));
-
-
-   // xboxController.y().toggleOnTrue(new InstantCommand(() -> shooter.setShooterSpeed(Constants.Shooter.speed)));
-   // xboxController.y().toggleOnFalse(new InstantCommand(() -> shooter.setShooterSpeed(0)));
 
               ///////////////// SLOW MODE TOGGLE \\\\\\\\\\\\\\\\\
 
     xboxController.button(7).toggleOnTrue(new InstantCommand(() -> swerveSubsystem.toggleSlowMode()));
     xboxController.button(7).whileTrue(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)));
     xboxController.button(7).whileFalse(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)));
+          
+
+/*            ///////////////// ROBOT CENTRIC TOGGLE \\\\\\\\\\\\\\\\\
+                         
+   // xboxController.start().toggleOnTrue(new InstantCommand(() -> swerveSubsystem.toggleFieldCentric()));
+
+*/       
 
 
-              ///////////////// ROBOT CENTRIC TOGGLE \\\\\\\\\\\\\\\\\
-               
-   // xboxController.button(8).toggleOnTrue(new InstantCommand(() -> swerveSubsystem.robotCentricToggle()));
+              ///////////////// SHOOTER COMMANDS \\\\\\\\\\\\\\\\\
+            
+    xboxController.leftTrigger().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.hubShot));
+    xboxController.leftTrigger().whileFalse(new ShooterSpinupCommand(shooter, 0));
 
+    xboxController.y().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.midShot));
+    xboxController.y().whileFalse(new ShooterSpinupCommand(shooter, 0));
+
+    xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.farShot));
+    xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, 0));
+
+    xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel));
+    
+
+              ///////////////// INTAKE COMMANDS \\\\\\\\\\\\\\\\\
+
+    xboxController.leftBumper().toggleOnTrue(new IntakeCommand(intake, Constants.Intake.speedFull));
+    xboxController.leftBumper().toggleOnFalse(new IntakeCommand(intake, 0));
+
+    // Reverse carousel (only if game pieces are stuck)
+    xboxController.b().whileTrue(new CarouselSpinUp(carousel, Constants.Carousel.carouselReverseSpeed));
+    xboxController.b().whileFalse(new CarouselSpinUp(carousel, 0));
+
+
+              ///////////////// CLIMBER CONTROLS \\\\\\\\\\\\\\\\\
+    
+    xboxController.povUp().onTrue(new Extend(climbtilt, climber));
+    xboxController.povDown().onTrue(new PullUp(climbtilt, climber));
+
+    xboxController.povLeft().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.MID_TILT)));
+    xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
+
+    xboxController.rightBumper().onTrue(new Home(climber));
+    xboxController.rightBumper().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.HOME_POSITION)));
 
   }
 

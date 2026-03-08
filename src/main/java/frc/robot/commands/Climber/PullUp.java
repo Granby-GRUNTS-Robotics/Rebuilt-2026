@@ -7,7 +7,7 @@ package frc.robot.commands.Climber;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants;
 import frc.robot.commands.Climber.Positions.FullDown;
-import frc.robot.commands.Climber.Positions.Tilt;
+import frc.robot.commands.Climber.Positions.FullTilt;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
 
@@ -21,7 +21,7 @@ public class PullUp extends SequentialCommandGroup {
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
       // ran after Extend
-        new Tilt(climbTilt, Constants.Climber.FULL_TILT), // tilts forward to grab the bar
+        new FullTilt(climbTilt), // tilts forward to grab the bar
         new FullDown(climber) // pulls robot up to the next bar
        
         // if bar was missed, extend is run again and then this command

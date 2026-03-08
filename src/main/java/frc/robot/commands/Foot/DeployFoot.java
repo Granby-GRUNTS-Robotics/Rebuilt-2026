@@ -13,8 +13,10 @@ public class DeployFoot extends Command {
   
   Foot foot;
   
-  public DeployFoot() {
+  public DeployFoot(Foot foot) {
     // Use addRequirements() here to declare subsystem dependencies.
+    this.foot = foot;
+    
     addRequirements(foot);
   }
 

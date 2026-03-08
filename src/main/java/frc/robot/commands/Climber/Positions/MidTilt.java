@@ -5,15 +5,14 @@
 package frc.robot.commands.Climber.Positions;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants;
 import frc.robot.subsystems.ClimbTilt;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class Tilt extends Command {
+public class MidTilt extends Command {
   /** Creates a new Tilt. */
     ClimbTilt climber;
-    double tiltPosition = 0.0;
-  public Tilt(ClimbTilt climber, double tiltPosition) {
-    this.tiltPosition = tiltPosition;
+  public MidTilt(ClimbTilt climber) {
     this.climber = climber;
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(climber);
@@ -27,7 +26,7 @@ public class Tilt extends Command {
   @Override
   public void execute() {
 
-    climber.setTiltPosition(tiltPosition);
+    climber.setTiltPosition(Constants.Climber.MID_TILT);
   }
 
   // Called once the command ends or is interrupted.
@@ -37,6 +36,6 @@ public class Tilt extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return false;
+    return (Math.abs(Constants.Climber.MID_TILT - climber.getTiltPosition()) <= 3);
   }
 }
