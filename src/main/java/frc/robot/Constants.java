@@ -170,8 +170,8 @@ public final class Constants {
     public static class Climber {
         public static final double HOME_POSITION = 0;
         public static final double HALF_UP_POSITION = 5;
-        public static final double FULL_UP_POSITION = 21.60;
-        public static final double FULL_DOWN_POSITION = -22.88;
+        public static final double FULL_UP_POSITION = 24.60;
+        public static final double FULL_DOWN_POSITION = -14.44; // orig. pos -22.88
 
         public static final double TILT_HOME = 0;
         public static final double MID_TILT = 29.86;

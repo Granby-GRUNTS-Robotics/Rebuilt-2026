@@ -54,58 +54,34 @@ public class RobotContainer {
   public static final LimeLight limeLight3g  = new LimeLight(Constants.Vision.limelightName3g);
 
   public static Shooter shooter = new Shooter();
+  public static Climber climber = new Climber();
   public static ClimbTilt climbtilt = new ClimbTilt();
   public static Intake intake = new Intake();
   public static Carousel carousel = new Carousel();
   public static Feeder feeder = new Feeder();
   public static Foot foot = new Foot(); // rip footer
 
-  public static Climber climber = new Climber();
   
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
   public static final GenericHID hid = xboxController.getHID();
 
-  // Joystick buttons
+  // Joystick
   public static final Joystick BUTTON_JOYSTICK = new Joystick(1);
-  /*
-  swerveSubsystem
-  public static JoystickButton IntakeAlgaeButton;
-  public static JoystickButton OuttakeAlgaeButton;
-
-  public static JoystickButton ArmLevelOne;
-  public static JoystickButton ArmLevelTwo;
-  public static JoystickButton ArmLevelThree;
-  
-  */
 
 
 // Create joystick buttons
-  public static JoystickButton MoveElevator;
-  public static JoystickButton MoveCoralArm;
-  public static JoystickButton FaceTag;
-  public static JoystickButton BrakeClimber;
-  public static JoystickButton MoveClimber;
-  public static JoystickButton AutoCenter;
+ // public static JoystickButton MoveElevator;
 
   public final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(); 
 
   private final SendableChooser<Command> autoChooser;
-
-  // Replace with CommandPS4Controller or CommandJoystick if needed
-  private final CommandXboxController m_driverController =
-      new CommandXboxController(Constants.kDriverControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
 
     swerveSubsystem.setDefaultCommand(new SwerveJoystickCmd(swerveSubsystem, xboxController, Constants.isFieldCentric));
 
-    BrakeClimber = new JoystickButton(BUTTON_JOYSTICK, 5);
-    MoveCoralArm = new JoystickButton(BUTTON_JOYSTICK, 7);
-
-    MoveElevator = new JoystickButton(BUTTON_JOYSTICK, 1);
-    MoveClimber = new JoystickButton(BUTTON_JOYSTICK, 2);
 
 
     Constants.isSlow = true;
@@ -114,31 +90,18 @@ public class RobotContainer {
     CameraServer.startAutomaticCapture(0);
 
 
-    //Face April Tag Button (Might be spagehhti)
-
-    FaceTag = new JoystickButton(BUTTON_JOYSTICK, 10);
-
        // Register Named Commands
       //NamedCommands.registerCommand("AutoZero",  swerveSubsystem.autoZero());
-
-    ///  NamedCommands.registerCommand("AutoPlaceCoralTwo", new AutoPlaceCoralOne(elevator, coralArm,  coralControl));
-    ///  NamedCommands.registerCommand("AutoPlaceCoralThree", new AutoPlaceCoralTwo(elevator, coralArm,  coralControl));
-    ///  NamedCommands.registerCommand("AutoPlaceCoralFour", new AutoPlaceCoralThreeAuto(elevator, coralArm,  coralControl));
-      
-    ///  NamedCommands.registerCommand("BackupCoral", new BackupCoralThree(coralControl));
-
-    ///  NamedCommands.registerCommand("PlaceCoral", new PlaceCoral(coralControl));
-
-    ///  NamedCommands.registerCommand("CoralPickup", new CoralPickup(elevator, coralArm,  coralControl));
-
-    // Configure the trigger bindings
-    configureBindings();
 
       // This Should populate with all Autos (*.aut%o files) in deploy/pathplanner/autos directory. No need to populate here.
       autoChooser = AutoBuilder.buildAutoChooser();
 
       // Default auto will be `Commands.none()`
     SmartDashboard.putData("Auto Chooser", autoChooser);
+
+  
+    // Configure the trigger bindings
+     configureBindings();
 
   }
   
@@ -202,7 +165,7 @@ public class RobotContainer {
     xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.farShot));
     xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, 0));
 
-    xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel));
+    xboxController.rightTrigger().onTrue(new PrepShooter(intake, feeder, carousel));
     
 
               ///////////////// INTAKE COMMANDS \\\\\\\\\\\\\\\\\
@@ -218,7 +181,7 @@ public class RobotContainer {
               ///////////////// CLIMBER CONTROLS \\\\\\\\\\\\\\\\\
     
     xboxController.povUp().onTrue(new Extend(climbtilt, climber));
-    xboxController.povDown().onTrue(new PullUp(climbtilt, climber));
+    xboxController.povDown().onTrue(new PullUp(climbtilt, climber, foot));
 
     xboxController.povLeft().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.MID_TILT)));
     xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
@@ -226,13 +189,9 @@ public class RobotContainer {
     xboxController.rightBumper().onTrue(new Home(climber));
     xboxController.rightBumper().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.HOME_POSITION)));
 
+
   }
 
-  /**
-   * Use this to pass the autonomous command to the main {@link Robot} class.
-   *
-   * @return the command to run in autonomous
-   */
 
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous

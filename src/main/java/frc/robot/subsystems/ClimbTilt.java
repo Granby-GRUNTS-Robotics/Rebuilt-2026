@@ -35,7 +35,7 @@ public class ClimbTilt extends SubsystemBase {
       .smartCurrentLimit(40, 40);
       
       tiltconfig.closedLoop
-      .p(0.04)
+      .p(0.08)
       .i(0)
       .d(0.1);
       
@@ -45,6 +45,8 @@ public class ClimbTilt extends SubsystemBase {
 
 
       ClimbTiltMotor.configure(tiltconfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+
+      tiltEncoder.setPosition(0);
       
   }
 

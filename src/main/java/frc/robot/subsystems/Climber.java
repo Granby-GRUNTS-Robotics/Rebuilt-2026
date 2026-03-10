@@ -5,8 +5,8 @@
 package frc.robot.subsystems;
 
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.spark.SparkBase.PersistMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -33,8 +33,7 @@ public class Climber extends SubsystemBase {
   /** Creates a new Climber. */
   public Climber() {
 
-    double kMinOutput = -1;
-    double kMaxOutput = 1;
+
    config
     .inverted(true)
     .idleMode(IdleMode.kBrake);
@@ -43,23 +42,22 @@ public class Climber extends SubsystemBase {
     .velocityConversionFactor(1);
     // Set MAXMotion parameters
    config.closedLoop.maxMotion
-    .cruiseVelocity(2500)
-    .maxAcceleration(12000)
+    .cruiseVelocity(2200)
+    .maxAcceleration(1800)
     .allowedProfileError(3.0);
-    config.closedLoop
-    .pidf(0.02, 0.0, 0.1,0.000)
-    .outputRange(kMinOutput, kMaxOutput);
-
+   /* config.closedLoop
+    .pidf(0.04, 0.0, 0.1,0.000);
+    //.outputRange(kMinOutput, kMaxOutput);
+  */
     followerConfig
     .idleMode(IdleMode.kBrake)
     .follow(LeadClimbMotor);
     
 
-    //ElevatorDirectionMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);  
     LeadClimbMotor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
     FollowClimbMotor.configure(followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
 
-
+    leadEncoder.setPosition(0);
   }
 
   public void setClimbPosition(double wantedPosition) {

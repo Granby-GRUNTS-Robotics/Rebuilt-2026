@@ -5,10 +5,8 @@
 package frc.robot.commands.Climber;
 
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
-import frc.robot.Constants;
 import frc.robot.commands.Climber.Positions.FullUp;
 import frc.robot.commands.Climber.Positions.MidTilt;
-import frc.robot.commands.Climber.Positions.FullTilt;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
 

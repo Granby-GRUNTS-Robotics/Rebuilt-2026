@@ -30,7 +30,7 @@ public class FullDown extends Command {
 
   // Called once the command ends or is interrupted.
   @Override
-  public void end(boolean interrupted) {  }
+  public void end(boolean interrupted) {climber.setClimbPosition(Constants.Climber.FULL_DOWN_POSITION);}
 
   // Returns true when the command should end.
   @Override

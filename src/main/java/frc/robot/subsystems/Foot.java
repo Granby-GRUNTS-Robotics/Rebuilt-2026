@@ -71,6 +71,7 @@ public class Foot extends SubsystemBase {
 
 
   public boolean footSwitchClicked() { return !SwitchFeet.get(); }
+  
   @Override
   public void periodic() {
         SmartDashboard.putNumber("Foot Position", getFootPosition());
