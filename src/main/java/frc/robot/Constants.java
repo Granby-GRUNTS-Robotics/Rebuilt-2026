@@ -145,7 +145,7 @@ public final class Constants {
 
         public static final double height = 162.0;
 
-        public static final double hubShot = 0.55;  // 0.0 m
+        public static final double hubShot = 0.60;  // 0.0 m
         public static final double midShot = 0.90;  // 1.7 m
         public static final double farShot = 1.0;  // 2.1 m
     }

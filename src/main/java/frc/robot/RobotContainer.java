@@ -23,6 +23,7 @@ import frc.robot.commands.Climber.Extend;
 import frc.robot.commands.Climber.PullUp;
 import frc.robot.commands.Climber.Positions.Home;
 import frc.robot.commands.Intake.IntakeCommand;
+import frc.robot.commands.Shooter.AutoShoot;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
 import pabeles.concurrency.ConcurrencyOps.Reset;
@@ -60,7 +61,6 @@ public class RobotContainer {
   public static Carousel carousel = new Carousel();
   public static Feeder feeder = new Feeder();
   public static Foot foot = new Foot(); // rip footer
-
   
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
@@ -91,10 +91,10 @@ public class RobotContainer {
 
 
        // Register Named Commands
-      //NamedCommands.registerCommand("AutoZero",  swerveSubsystem.autoZero());
+      NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, intake, feeder, carousel));
 
       // This Should populate with all Autos (*.aut%o files) in deploy/pathplanner/autos directory. No need to populate here.
-      autoChooser = AutoBuilder.buildAutoChooser();
+      autoChooser = AutoBuilder.buildAutoChooser("AutoShoot"); // Default auto will be `Commands.none()`
 
       // Default auto will be `Commands.none()`
     SmartDashboard.putData("Auto Chooser", autoChooser);
@@ -165,7 +165,7 @@ public class RobotContainer {
     xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.farShot));
     xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, 0));
 
-    xboxController.rightTrigger().onTrue(new PrepShooter(intake, feeder, carousel));
+    xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel));
     
 
               ///////////////// INTAKE COMMANDS \\\\\\\\\\\\\\\\\

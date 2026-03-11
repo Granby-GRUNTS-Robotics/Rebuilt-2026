@@ -40,12 +40,7 @@ public class Shooter extends SubsystemBase {
       .p(0.0008)
       .i(0)
       .d(0);
-      
-      config.closedLoop.maxMotion
-      .cruiseVelocity(5000)
-      .maxAcceleration(10000)
-      .allowedProfileError(50);
-  
+        
       config2
       .idleMode(IdleMode.kCoast)
       .inverted(false)
