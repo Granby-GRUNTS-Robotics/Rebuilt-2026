@@ -31,7 +31,7 @@ public class ClimbTilt extends SubsystemBase {
     SparkMaxConfig tiltconfig = new SparkMaxConfig();
 
     tiltconfig
-      .inverted(true)
+      .inverted(false)
       .smartCurrentLimit(40, 40);
       
       tiltconfig.closedLoop

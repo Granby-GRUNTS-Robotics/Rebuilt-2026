@@ -21,6 +21,7 @@ import frc.robot.commands.AprilTag.LimelightShootNote;
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Climber.Extend;
 import frc.robot.commands.Climber.PullUp;
+import frc.robot.commands.Climber.Auto.AutoClimbDecend;
 import frc.robot.commands.Climber.Positions.Home;
 import frc.robot.commands.Intake.IntakeCommand;
 import frc.robot.commands.Shooter.AutoShoot;
@@ -181,9 +182,13 @@ public class RobotContainer {
               ///////////////// CLIMBER CONTROLS \\\\\\\\\\\\\\\\\
     
     xboxController.povUp().onTrue(new Extend(climbtilt, climber));
-    xboxController.povDown().onTrue(new PullUp(climbtilt, climber, foot));
+    xboxController.povUp().onTrue(new InstantCommand(() -> Constants.isSlow = true));
 
-    xboxController.povLeft().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.MID_TILT)));
+    xboxController.povDown().onTrue(new PullUp(climbtilt, climber));
+
+    xboxController.povLeft().onTrue(new AutoClimbDecend(climbtilt, climber));
+    xboxController.povLeft().onTrue(new InstantCommand(() -> Constants.isSlow = false));
+
     xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
 
     xboxController.rightBumper().onTrue(new Home(climber));

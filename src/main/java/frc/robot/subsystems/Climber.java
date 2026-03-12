@@ -22,7 +22,7 @@ public class Climber extends SubsystemBase {
   private final static SparkMax LeadClimbMotor = new SparkMax(Constants.Motors.CLIMB_MOTOR_ID_1, MotorType.kBrushless);
   private final static SparkMax FollowClimbMotor = new SparkMax(Constants.Motors.CLIMB_MOTOR_ID_2, MotorType.kBrushless);     //Change Id once Motor is known
 
-  private static final SparkClosedLoopController LEAD_CLIMB_CONTROLLER = LeadClimbMotor.getClosedLoopController();
+  // private static final SparkClosedLoopController LEAD_CLIMB_CONTROLLER = LeadClimbMotor.getClosedLoopController();
 
     private final RelativeEncoder leadEncoder = LeadClimbMotor.getEncoder(); // built-in NEO encoder
 
@@ -35,7 +35,7 @@ public class Climber extends SubsystemBase {
 
 
    config
-    .inverted(true)
+    .inverted(false)
     .idleMode(IdleMode.kBrake);
    config.encoder
     .positionConversionFactor(1)

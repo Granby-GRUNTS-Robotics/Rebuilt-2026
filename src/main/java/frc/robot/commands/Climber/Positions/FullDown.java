@@ -35,6 +35,6 @@ public class FullDown extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return (Math.abs(Constants.Climber.FULL_DOWN_POSITION - climber.getCurrentClimbPosition()) <= 3);
+    return (Constants.Climber.FULL_DOWN_POSITION - climber.getCurrentClimbPosition()) <= 3;
   }
 } /////// auto: deploy tilt

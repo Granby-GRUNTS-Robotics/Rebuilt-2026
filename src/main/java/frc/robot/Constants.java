@@ -175,7 +175,7 @@ public final class Constants {
 
         public static final double TILT_HOME = 0;
         public static final double MID_TILT = 29.86;
-        public static final double FULL_TILT = 93.04139709472656;
+        public static final double FULL_TILT = 82.04139709472656;
 
 
         

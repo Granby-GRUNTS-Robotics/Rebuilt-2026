@@ -4,30 +4,29 @@
 
 package frc.robot.commands.Climber.Auto;
 
-import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
-import frc.robot.Constants;
-import frc.robot.commands.Climber.Positions.FullTilt;
+import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import frc.robot.commands.Climber.Positions.FullUp;
+import frc.robot.commands.Climber.Positions.Home;
+import frc.robot.commands.Climber.Positions.HomeTilt;
+import frc.robot.commands.Climber.Positions.MidTilt;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
-import frc.robot.commands.Climber.Positions.FullUp;
-
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more
 // information, see:
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
-public class AutoClimbExtend extends ParallelCommandGroup {
+public class AutoClimbDecend extends SequentialCommandGroup {
   /** Creates a new AutoClimb. */
     
 
-  public AutoClimbExtend(ClimbTilt climbTilt, Climber climber) {
+  public AutoClimbDecend(ClimbTilt climbTilt, Climber climber) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
     
-    
-    new ParallelCommandGroup(
-        new FullTilt(climbTilt),
-        new FullUp(climber)
-      )
+      new FullUp(climber), // fully extends the climber up
+      new HomeTilt(climbTilt),
+      new Home(climber)
+
 
     );
   }

@@ -13,6 +13,7 @@ public class FullUp extends Command {
   /** Creates a new Home. */
   Climber climber;
   public FullUp(Climber climber) {
+
     this.climber = climber;
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(climber);
@@ -35,6 +36,6 @@ public class FullUp extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return (Math.abs(Constants.Climber.FULL_UP_POSITION - climber.getCurrentClimbPosition()) <= 3);
+    return (Math.abs(Constants.Climber.FULL_UP_POSITION - climber.getCurrentClimbPosition()) <= 0.5);
   }
 }
