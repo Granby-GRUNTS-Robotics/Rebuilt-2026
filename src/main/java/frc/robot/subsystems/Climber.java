@@ -41,14 +41,18 @@ public class Climber extends SubsystemBase {
     .positionConversionFactor(1)
     .velocityConversionFactor(1);
     // Set MAXMotion parameters
-   config.closedLoop.maxMotion
+  /*  config.closedLoop.maxMotion
     .cruiseVelocity(2200)
     .maxAcceleration(1800)
     .allowedProfileError(3.0);
-   /* config.closedLoop
+    */
+    config.closedLoop
     .pidf(0.04, 0.0, 0.1,0.000);
     //.outputRange(kMinOutput, kMaxOutput);
-  */
+  
+
+
+
     followerConfig
     .idleMode(IdleMode.kBrake)
     .follow(LeadClimbMotor);
@@ -62,7 +66,7 @@ public class Climber extends SubsystemBase {
 
   public void setClimbPosition(double wantedPosition) {
     //ELEVATOR_DIRECTION_ENCODER.setPosition(pos);
-    climbPid.setSetpoint(wantedPosition, SparkMax.ControlType.kMAXMotionPositionControl);
+    climbPid.setSetpoint(wantedPosition, SparkMax.ControlType.kPosition);
   } 
 
   public void moveClimbPositionManual(double percent) {
@@ -81,3 +85,4 @@ public class Climber extends SubsystemBase {
 
   }
 }
+

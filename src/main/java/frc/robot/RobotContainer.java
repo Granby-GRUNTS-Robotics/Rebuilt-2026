@@ -20,6 +20,8 @@ import frc.robot.subsystems.Shooter;
 import frc.robot.commands.AprilTag.LimelightShootNote;
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Climber.Extend;
+import frc.robot.commands.Climber.JoyClimb;
+import frc.robot.commands.Climber.JoyTilt;
 import frc.robot.commands.Climber.PullUp;
 import frc.robot.commands.Climber.Auto.AutoClimbDecend;
 import frc.robot.commands.Climber.Positions.Home;
@@ -72,7 +74,8 @@ public class RobotContainer {
 
 
 // Create joystick buttons
- // public static JoystickButton MoveElevator;
+  public static JoystickButton JoyClimb;
+  public static JoystickButton JoyTilt;
 
   public final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(); 
 
@@ -83,6 +86,9 @@ public class RobotContainer {
 
     swerveSubsystem.setDefaultCommand(new SwerveJoystickCmd(swerveSubsystem, xboxController, Constants.isFieldCentric));
 
+    JoyTilt = new JoystickButton(BUTTON_JOYSTICK, 1);
+
+    JoyClimb = new JoystickButton(BUTTON_JOYSTICK, 2);
 
 
     Constants.isSlow = true;
@@ -186,14 +192,17 @@ public class RobotContainer {
 
     xboxController.povDown().onTrue(new PullUp(climbtilt, climber));
 
-    xboxController.povLeft().onTrue(new AutoClimbDecend(climbtilt, climber));
-    xboxController.povLeft().onTrue(new InstantCommand(() -> Constants.isSlow = false));
+   // xboxController.povLeft().onTrue(new AutoClimbDecend(climbtilt, climber));
+   // xboxController.povLeft().onTrue(new InstantCommand(() -> Constants.isSlow = false));
 
     xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
 
     xboxController.rightBumper().onTrue(new Home(climber));
     xboxController.rightBumper().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.HOME_POSITION)));
 
+    JoyClimb.whileTrue(new JoyClimb(climber, BUTTON_JOYSTICK));
+
+    JoyTilt.whileTrue(new JoyTilt(climbtilt, BUTTON_JOYSTICK));
 
   }
 

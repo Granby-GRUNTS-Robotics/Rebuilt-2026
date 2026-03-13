@@ -55,6 +55,10 @@ public class ClimbTilt extends SubsystemBase {
     SmartDashboard.putNumber("Climber Tilt Wanted Position", wantedPosition);
   }
 
+  public void manualTilt(double wantedPosition) {
+    TILT_CONTROLLER.setSetpoint(wantedPosition, ControlType.kDutyCycle);
+  }
+
   public double getTiltPosition(){
     return tiltEncoder.getPosition();
 
