@@ -26,9 +26,26 @@ public class JoyClimb extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    climber.moveClimbPositionManual(joystick.getY() * 1);
 
+  climber.moveClimbPositionManual(joystick.getY() * 1);
+
+  /* limit climber movement (not needed?)
+  if(climber.getCurrentClimbPosition() >= (Constants.Climber.HOME_POSITION - 8) && climber.getCurrentClimbPosition() <= (Constants.Climber.FULL_UP_POSITION + 8)) {
+    climber.moveClimbPositionManual(joystick.getY() * 1);
   }
+
+  else if(climber.getCurrentClimbPosition() <= (Constants.Climber.FULL_UP_POSITION + 8)) {
+
+      climber.setClimbPosition(Constants.Climber.FULL_UP_POSITION - 3);
+  }
+
+
+  else if(climber.getCurrentClimbPosition() >= (Constants.Climber.HOME_POSITION - 8)) {
+
+      climber.setClimbPosition(Constants.Climber.HOME_POSITION + 3);
+  } 
+  */  
+}
 
   // Called once the command ends or is interrupted.
   @Override

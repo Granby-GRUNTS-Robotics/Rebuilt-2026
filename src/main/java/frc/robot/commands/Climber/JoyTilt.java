@@ -30,11 +30,14 @@ public class JoyTilt extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() { 
-    if (climbTilt.getTiltPosition() >= Constants.Climber.TILT_HOME && climbTilt.getTiltPosition() <= Constants.Climber.FULL_TILT) {
+    if (climbTilt.getTiltPosition() >= Constants.Climber.TILT_HOME && climbTilt.getTiltPosition() <= (Constants.Climber.FULL_TILT + 5)) {
       climbTilt.manualTilt(joystick.getZ() * 1); 
     }
-    else { climbTilt.manualTilt(0); }
-  }
+    
+    else if (climbTilt.getTiltPosition() >= (Constants.Climber.FULL_TILT + 5)) {
+      climbTilt.setTiltPosition(Constants.Climber.FULL_TILT - 3);
+    }   
+} 
 
   // Called once the command ends or is interrupted.
   @Override

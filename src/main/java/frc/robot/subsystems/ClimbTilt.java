@@ -14,6 +14,7 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -32,10 +33,11 @@ public class ClimbTilt extends SubsystemBase {
 
     tiltconfig
       .inverted(false)
-      .smartCurrentLimit(40, 40);
-      
+      .smartCurrentLimit(40, 40)
+      .idleMode(IdleMode.kBrake);
+
       tiltconfig.closedLoop
-      .p(0.08)
+      .p(0.002)
       .i(0)
       .d(0.1);
       

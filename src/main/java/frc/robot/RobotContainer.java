@@ -86,9 +86,11 @@ public class RobotContainer {
 
     swerveSubsystem.setDefaultCommand(new SwerveJoystickCmd(swerveSubsystem, xboxController, Constants.isFieldCentric));
 
-    JoyTilt = new JoystickButton(BUTTON_JOYSTICK, 1);
 
-    JoyClimb = new JoystickButton(BUTTON_JOYSTICK, 2);
+    JoyClimb = new JoystickButton(BUTTON_JOYSTICK, 1);
+
+    JoyTilt = new JoystickButton(BUTTON_JOYSTICK, 2);
+
 
 
     Constants.isSlow = true;
@@ -197,8 +199,6 @@ public class RobotContainer {
 
     xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
 
-    xboxController.rightBumper().onTrue(new Home(climber));
-    xboxController.rightBumper().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.HOME_POSITION)));
 
     JoyClimb.whileTrue(new JoyClimb(climber, BUTTON_JOYSTICK));
 

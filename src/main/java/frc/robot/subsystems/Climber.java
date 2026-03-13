@@ -33,22 +33,24 @@ public class Climber extends SubsystemBase {
   /** Creates a new Climber. */
   public Climber() {
 
-
    config
     .inverted(false)
     .idleMode(IdleMode.kBrake);
    config.encoder
     .positionConversionFactor(1)
     .velocityConversionFactor(1);
-    // Set MAXMotion parameters
-  /*  config.closedLoop.maxMotion
+   config.closedLoop
+    .p(0.5)
+    .i(0)
+    .d(0.1);
+    
+  /*  //  MAXMotion parameters (unused)
+    config.closedLoop.maxMotion
     .cruiseVelocity(2200)
     .maxAcceleration(1800)
     .allowedProfileError(3.0);
     */
-    config.closedLoop
-    .pidf(0.04, 0.0, 0.1,0.000);
-    //.outputRange(kMinOutput, kMaxOutput);
+
   
 
 
