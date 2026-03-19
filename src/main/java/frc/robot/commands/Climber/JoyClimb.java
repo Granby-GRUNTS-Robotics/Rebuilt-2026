@@ -27,7 +27,7 @@ public class JoyClimb extends Command {
   @Override
   public void execute() {
 
-  climber.moveClimbPositionManual(joystick.getY() * 1);
+  climber.moveClimbPositionManual(joystick.getY() * 0.4);
 
   /* limit climber movement (not needed?)
   if(climber.getCurrentClimbPosition() >= (Constants.Climber.HOME_POSITION - 8) && climber.getCurrentClimbPosition() <= (Constants.Climber.FULL_UP_POSITION + 8)) {

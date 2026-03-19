@@ -6,7 +6,6 @@ package frc.robot.commands.Climber;
 
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.commands.Climber.Positions.FullDown;
-import frc.robot.commands.Climber.Positions.FullTilt;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
 

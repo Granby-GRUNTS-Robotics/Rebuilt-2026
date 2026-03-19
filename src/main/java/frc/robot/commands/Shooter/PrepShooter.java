@@ -9,7 +9,7 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants;
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Feeder.FeederSpinUp;
-import frc.robot.commands.Intake.IntakeSlowCommand;
+import frc.robot.commands.Intake.IntakeCommand;
 import frc.robot.subsystems.Carousel;
 import frc.robot.subsystems.Feeder;
 import frc.robot.subsystems.Intake;
@@ -44,8 +44,8 @@ public class PrepShooter extends SequentialCommandGroup {
 
       
       new ParallelCommandGroup(
-        new IntakeSlowCommand(intake, Constants.Intake.speedSlow),
-        new FeederSpinUp(feeder, Constants.Feeder.Feederspeed),
+        new IntakeCommand(intake, Constants.Intake.speedSlow),
+        new FeederSpinUp(feeder, Constants.Feeder.feederSpeed),
         new CarouselSpinUp(carousel, Constants.Carousel.carouselSpeed)
 
       )

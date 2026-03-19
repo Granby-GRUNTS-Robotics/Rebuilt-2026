@@ -7,13 +7,14 @@ package frc.robot;
 import frc.robot.Constants;
 import frc.robot.commands.AprilTag.FaceTag;
 import frc.robot.commands.AprilTag.LimeRegAim;
+import frc.robot.commands.MatchCountdown;
 import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.Carousel;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.Feeder;
-import frc.robot.subsystems.Foot;
+//import frc.robot.subsystems.Foot;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
@@ -25,10 +26,13 @@ import frc.robot.commands.Climber.JoyTilt;
 import frc.robot.commands.Climber.PullUp;
 import frc.robot.commands.Climber.Auto.AutoClimbDecend;
 import frc.robot.commands.Climber.Positions.Home;
+import frc.robot.commands.Feeder.FeederSpinUp;
 import frc.robot.commands.Intake.IntakeCommand;
 import frc.robot.commands.Shooter.AutoShoot;
+import frc.robot.commands.Shooter.AutoShooterSpinup;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
+import frc.robot.commands.Shooter.TimedShooterSpinup;
 import pabeles.concurrency.ConcurrencyOps.Reset;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -41,6 +45,8 @@ import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -55,6 +61,8 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  */
 
 public class RobotContainer {
+  public final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(); 
+
   public static final LimeLight limeLight3g  = new LimeLight(Constants.Vision.limelightName3g);
 
   public static Shooter shooter = new Shooter();
@@ -63,21 +71,20 @@ public class RobotContainer {
   public static Intake intake = new Intake();
   public static Carousel carousel = new Carousel();
   public static Feeder feeder = new Feeder();
-  public static Foot foot = new Foot(); // rip footer
+  //public static Foot foot = new Foot(); // rip footer
+
   
   // Xbox controller
   private final static CommandXboxController xboxController = new CommandXboxController(0);
-  public static final GenericHID hid = xboxController.getHID();
+  private static final GenericHID hid = xboxController.getHID();
 
   // Joystick
   public static final Joystick BUTTON_JOYSTICK = new Joystick(1);
 
+  // Create joystick buttons
+  private static JoystickButton JoyClimb;
+  private static JoystickButton JoyTilt;
 
-// Create joystick buttons
-  public static JoystickButton JoyClimb;
-  public static JoystickButton JoyTilt;
-
-  public final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(); 
 
   private final SendableChooser<Command> autoChooser;
 
@@ -92,18 +99,15 @@ public class RobotContainer {
     JoyTilt = new JoystickButton(BUTTON_JOYSTICK, 2);
 
 
-
-    Constants.isSlow = true;
-
-
     CameraServer.startAutomaticCapture(0);
 
 
        // Register Named Commands
       NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, intake, feeder, carousel));
+      NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
 
-      // This Should populate with all Autos (*.aut%o files) in deploy/pathplanner/autos directory. No need to populate here.
-      autoChooser = AutoBuilder.buildAutoChooser("AutoShoot"); // Default auto will be `Commands.none()`
+      // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
+      autoChooser = AutoBuilder.buildAutoChooser(); // Default auto will be `Commands.none()`
 
       // Default auto will be `Commands.none()`
     SmartDashboard.putData("Auto Chooser", autoChooser);
@@ -111,7 +115,8 @@ public class RobotContainer {
   
     // Configure the trigger bindings
      configureBindings();
-
+    // start countdown
+     new MatchCountdown(hid).schedule();
   }
   
   public static final class Buttons
@@ -144,7 +149,7 @@ public class RobotContainer {
                 
               ///////////////// ZERO GYRO \\\\\\\\\\\\\\\\\
 
-    xboxController.start().whileTrue(new InstantCommand(() -> swerveSubsystem.zeroGyro())); // 
+    xboxController.start().whileTrue(new InstantCommand(() -> swerveSubsystem.zeroGyro()));
     xboxController.start().whileTrue(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)));
     xboxController.start().whileFalse(new InstantCommand(() -> hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)));
 
@@ -175,32 +180,49 @@ public class RobotContainer {
     xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, 0));
 
     xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel));
-    
+   
+    // Reverse shooter speed (only ran if game pieces are stuck)
+    xboxController.rightBumper().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.reverseShooterSpeed));
+    xboxController.rightBumper().whileFalse(new ShooterSpinupCommand(shooter, 0));
+
+
+              ///////////////// FEEDER COMMANDS \\\\\\\\\\\\\\\\\
+   
+    // Reverse feeder speed (only ran if game pieces are stuck)
+    xboxController.rightBumper().whileTrue(new FeederSpinUp(feeder, Constants.Feeder.feederReverseSpeed));
+    xboxController.rightBumper().whileFalse(new FeederSpinUp(feeder, 0));
+
 
               ///////////////// INTAKE COMMANDS \\\\\\\\\\\\\\\\\
 
-    xboxController.leftBumper().toggleOnTrue(new IntakeCommand(intake, Constants.Intake.speedFull));
-    xboxController.leftBumper().toggleOnFalse(new IntakeCommand(intake, 0));
+    xboxController.leftBumper().whileTrue(new IntakeCommand(intake, Constants.Intake.speedFull));
+    xboxController.leftBumper().whileFalse(new IntakeCommand(intake, 0));
 
-    // Reverse carousel (only if game pieces are stuck)
-    xboxController.b().whileTrue(new CarouselSpinUp(carousel, Constants.Carousel.carouselReverseSpeed));
-    xboxController.b().whileFalse(new CarouselSpinUp(carousel, 0));
+    // Reverse intake speed (only ran if game pieces are stuck)
+    xboxController.b().whileTrue(new IntakeCommand(intake, Constants.Intake.speedReverse));
+    xboxController.b().whileFalse(new IntakeCommand(intake, 0));
 
+              ///////////////// CAROUSEL COMMANDS \\\\\\\\\\\\\\\\\
 
-              ///////////////// CLIMBER CONTROLS \\\\\\\\\\\\\\\\\
+    // Reverse carousel (only ran  if game pieces are stuck)
+    xboxController.rightBumper().whileTrue(new CarouselSpinUp(carousel, Constants.Carousel.carouselReverseSpeed));
+    xboxController.rightBumper().whileFalse(new CarouselSpinUp(carousel, 0));
+
+/*            ///////////////// CLIMBER CONTROLS \\\\\\\\\\\\\\\\\
     
-    xboxController.povUp().onTrue(new Extend(climbtilt, climber));
-    xboxController.povUp().onTrue(new InstantCommand(() -> Constants.isSlow = true));
+   // xboxController.povUp().onTrue(new Extend(climbtilt, climber));
+   // xboxController.povUp().onTrue(new InstantCommand(() -> Constants.isSlow = true));
 
-    xboxController.povDown().onTrue(new PullUp(climbtilt, climber));
+   //  xboxController.povDown().onTrue(new PullUp(climbtilt, climber));
 
    // xboxController.povLeft().onTrue(new AutoClimbDecend(climbtilt, climber));
    // xboxController.povLeft().onTrue(new InstantCommand(() -> Constants.isSlow = false));
 
-    xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
-
+ //   xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
+*/
 
     JoyClimb.whileTrue(new JoyClimb(climber, BUTTON_JOYSTICK));
+    JoyClimb.onTrue(new InstantCommand(() -> Constants.isSlow = true));
 
     JoyTilt.whileTrue(new JoyTilt(climbtilt, BUTTON_JOYSTICK));
 

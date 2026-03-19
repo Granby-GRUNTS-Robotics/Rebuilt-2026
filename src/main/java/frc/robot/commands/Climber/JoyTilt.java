@@ -6,7 +6,7 @@ package frc.robot.commands.Climber;
 
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.Constants;
+//import frc.robot.Constants;
 import frc.robot.subsystems.ClimbTilt;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
@@ -30,13 +30,13 @@ public class JoyTilt extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() { 
-    if (climbTilt.getTiltPosition() >= Constants.Climber.TILT_HOME && climbTilt.getTiltPosition() <= (Constants.Climber.FULL_TILT + 5)) {
-      climbTilt.manualTilt(joystick.getZ() * 1); 
-    }
+  //  if (climbTilt.getTiltPosition() >= Constants.Climber.TILT_HOME && climbTilt.getTiltPosition() <= (Constants.Climber.FULL_TILT + 5)) {
+      climbTilt.manualTilt(joystick.getZ() * 0.15); 
+ //   }
     
-    else if (climbTilt.getTiltPosition() >= (Constants.Climber.FULL_TILT + 5)) {
-      climbTilt.setTiltPosition(Constants.Climber.FULL_TILT - 3);
-    }   
+   // else if (climbTilt.getTiltPosition() >= (Constants.Climber.FULL_TILT + 5)) {
+   //   climbTilt.setTiltPosition(Constants.Climber.FULL_TILT - 3);
+   // }   
 } 
 
   // Called once the command ends or is interrupted.

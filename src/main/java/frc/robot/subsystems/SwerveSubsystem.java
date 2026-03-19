@@ -276,6 +276,10 @@ public class SwerveSubsystem extends SubsystemBase {
         setModuleStates(targetStates);
     }
 
+    public void shootingDirectionLock() {
+
+    }
+
     private String getFormattedPose() {
         var pose = getCurrentPose();
         return String.format("(%.2f, %.2f) %.2f°", 

@@ -46,7 +46,7 @@ public final class Constants {
 
         public static final int CLIMB_MOTOR_ID_1 = 51;
         public static final int CLIMB_MOTOR_ID_2 = 52;
-        public static final int FOOT_MOTOR = 53;
+        //public static final int FOOT_MOTOR = 53;
 
     }
 
@@ -145,6 +145,9 @@ public final class Constants {
 
         public static final double height = 162.0;
 
+        public static final double reverseShooterSpeed = -0.30;  // 0.0 m
+
+
         public static final double hubShot = 0.60;  // 0.0 m
         public static final double midShot = 0.90;  // 1.7 m
         public static final double farShot = 1.0;  // 2.1 m
@@ -152,6 +155,8 @@ public final class Constants {
 
     public static class Intake {
         public static final double speedFull = -1;  
+        public static final double speedReverse = 0.6;  
+
         public static final double speedSlow = -0.05;  
 
     }
@@ -163,8 +168,8 @@ public final class Constants {
     }
 
     public static class Feeder {
-        public static final double Feederspeed = 0.55;  // 0.40 good // 0.50 good // 0.60 too fast
-
+        public static final double feederSpeed = 0.55;  // 0.40 good // 0.50 good // 0.60 too fast
+        public static final double feederReverseSpeed = -0.30;
     }
 
     public static class Climber {
