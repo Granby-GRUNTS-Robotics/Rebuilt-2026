@@ -27,6 +27,8 @@ import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 import frc.robot.Constants;
@@ -275,10 +277,20 @@ public class SwerveSubsystem extends SubsystemBase {
         SwerveModuleState[] targetStates = kinematics.toSwerveModuleStates(targetSpeeds);
         setModuleStates(targetStates);
     }
-
+    // dig in
     public void shootingDirectionLock() {
+        setModuleStates(new SwerveModuleState[] {
+            new SwerveModuleState(0.01, Rotation2d.fromDegrees(45)), // front left swerve wheel
+            new SwerveModuleState(0.01, Rotation2d.fromDegrees(-45)), // front right swerve wheel
+            new SwerveModuleState(0.01, Rotation2d.fromDegrees(-45)), // back left swerve wheel
+            new SwerveModuleState(0.01, Rotation2d.fromDegrees(45)) // back right swerve wheel
+
+        });
+        System.out.println("!!!!!!!!!!! - - - DIRECTION LOCK METHOD REACHED - - - !!!!!!!!!!!");
 
     }
+
+
 
     private String getFormattedPose() {
         var pose = getCurrentPose();

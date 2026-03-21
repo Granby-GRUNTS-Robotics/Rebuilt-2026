@@ -148,8 +148,8 @@ public final class Constants {
         public static final double reverseShooterSpeed = -0.30;  // 0.0 m
 
 
-        public static final double hubShot = 0.60;  // 0.0 m
-        public static final double midShot = 0.90;  // 1.7 m
+        public static final double hubShot = 0.50; // 0.65 too far // 0.70 too far // 0.60 works   /*  0.0 m  */
+        public static final double midShot = 0.60;  // 1.7 m
         public static final double farShot = 1.0;  // 2.1 m
     }
 

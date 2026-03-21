@@ -58,75 +58,82 @@ public class SwerveJoystickCmd extends Command {
     rev = false;
   }
 
-  // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    double ySpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftX(), 0.1);
-    double xSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftY(), 0.1);
-    double directionSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getRightX(), 0.1); // todd 8-22-23 * maxAngularRPS;
-
-        if (Math.abs(ySpeed) > .1 || Math.abs(xSpeed) > .1)  // If joystick is being used set this boolean to true so it will stop certain commands from running
-        {
-          rev = true;
-        }
-        else{
-          rev = false;
-        }
-
-    //                                1         3.33
-    xSpeed = xLimiter.calculate(xSpeed) * maxSpeedMPS;
-    ySpeed = yLimiter.calculate(ySpeed)  * maxSpeedMPS;
-    directionSpeed = turnLimiter.calculate(directionSpeed) * maxAngularRPS; // Todd 8-22-23
+    // Set driving joystick deadzones
+      double ySpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftX(), 0.1);
+      double xSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftY(), 0.1);
+      double directionSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getRightX(), 0.1);
+      
+    // Set joystick locking deadzone
+    double lockDeadband = 0.15;
+    boolean driverTryingToMove = Math.abs(xSpeed) > lockDeadband || Math.abs(ySpeed) > lockDeadband || Math.abs(directionSpeed) > lockDeadband;  
     
-    //if (Math.abs(swerveSubsystem.getZSpeed()) > .1)
-    if (Math.abs(xSpeed) + Math.abs(ySpeed) > .01 )
-    directionSpeed = (directionSpeed * 2 - swerveSubsystem.getZSpeed());
+    boolean shouldLockForShooting = xbox.leftTrigger(0.3).getAsBoolean();
 
-    if (Constants.isSlow == true) //changed to false temp from true 1/28
-    {
-      xSpeed /= 2.5;
-      ySpeed /= 2.5;
-      directionSpeed /= 2.5;
-      red = 0.0;
-      green = 0.7;
-      blue = 0.0;
-    }
-    else
-    {
-      xSpeed *= 1.5; //2;  // trying to speed up driving so I added this
-      ySpeed *= 1.5; //*= 2;  // trying to speed up driving so I added this
-      red = 0.7;
-      green = 0.0;
-      blue = 0.0;
-    }
+    boolean shootingLockActive = shouldLockForShooting && !driverTryingToMove;
 
-    ChassisSpeeds chassisSpeeds;
+    SmartDashboard.putNumber("Lock Check X", xSpeed);
+    SmartDashboard.putNumber("Lock Check Y", ySpeed);
+    SmartDashboard.putNumber("Lock Check Turn", directionSpeed);
+    SmartDashboard.putBoolean("Driver Trying To Move", driverTryingToMove);
+    SmartDashboard.putBoolean("Shoot Lock Requested", shouldLockForShooting);
+    SmartDashboard.putBoolean("Shooting Lock Active", shootingLockActive);
 
-    SmartDashboard.putBoolean("Field Centric Enabled", Constants.isFieldCentric);
-     SmartDashboard.putBoolean("Slow Mode Enabled", Constants.isSlow);
+      if (driverTryingToMove) {
+          rev = true;
+      }
+      else {
+          rev = false;
+      }
+  
+      if (shouldLockForShooting && !driverTryingToMove) {
+          swerveSubsystem.shootingDirectionLock();
+          return;
+      }
+  
+      xSpeed = xLimiter.calculate(xSpeed) * maxSpeedMPS;
+      ySpeed = yLimiter.calculate(ySpeed) * maxSpeedMPS;
+      directionSpeed = turnLimiter.calculate(directionSpeed) * maxAngularRPS;
+  
+      if (Math.abs(xSpeed) + Math.abs(ySpeed) > .01)
+          directionSpeed = (directionSpeed * 2 - swerveSubsystem.getZSpeed());
+  
+      if (Constants.isSlow == true) {
+          xSpeed /= 2.5;
+          ySpeed /= 2.5;
+          directionSpeed /= 2.5;
+          red = 0.0;
+          green = 0.7;
+          blue = 0.0;
+      } 
+      else {
+          xSpeed *= 1.5;
+          ySpeed *= 1.5;
+          red = 0.7;
+          green = 0.0;
+          blue = 0.0;
+      }
+  
+      ChassisSpeeds chassisSpeeds;
 
-    if (Constants.isFieldCentric)
-    {
-     chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(xSpeed, ySpeed, directionSpeed, swerveSubsystem.getRotation2d()); 
- 
-      SmartDashboard.putNumber("xSpeed", xSpeed);
-      SmartDashboard.putNumber("ySpeed", ySpeed);
-      SmartDashboard.putNumber("directionSpeed", directionSpeed);
-    }
-    else
-    {
-      chassisSpeeds = new ChassisSpeeds(xSpeed, ySpeed, directionSpeed);
-    }
+      SmartDashboard.putBoolean("Field Centric Enabled", Constants.isFieldCentric);
+      SmartDashboard.putBoolean("Slow Mode Enabled", Constants.isSlow);
 
-   //// ChassisSpeeds targetSpeeds = ChassisSpeeds.discretize(chassisSpeeds, -1);  // .02 Testing out discretize
-
-   SwerveModuleState[] moduleStates = Constants.DRIVE_KINEMATICS.toSwerveModuleStates(chassisSpeeds);  // Testing out discretize
-   //SwerveModuleState[] moduleStates = Constants.kDriveKinematics.toSwerveModuleStates(targetSpeeds);  // Testing out discretize 
-
-    swerveSubsystem.setModuleStates(moduleStates);
-
-    //LEDs.setLEDColor(Math.abs(xbox.getLeftY()), Math.abs(xbox.getRightX()), Math.abs(xbox.getLeftX()) / 1.5);
-    //LEDs.setLEDColor(red, green, blue);
+      if (Constants.isFieldCentric) {
+          chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(xSpeed, ySpeed, directionSpeed, swerveSubsystem.getRotation2d());
+  
+          SmartDashboard.putNumber("xSpeed", xSpeed);
+          SmartDashboard.putNumber("ySpeed", ySpeed);
+          SmartDashboard.putNumber("directionSpeed", directionSpeed);
+      }
+      else {
+          chassisSpeeds = new ChassisSpeeds(xSpeed, ySpeed, directionSpeed);
+      }
+  
+      SwerveModuleState[] moduleStates = Constants.DRIVE_KINEMATICS.toSwerveModuleStates(chassisSpeeds);
+  
+      swerveSubsystem.setModuleStates(moduleStates);
   }
 
   // Called once the command ends or is interrupted.

@@ -139,7 +139,7 @@ public class SwerveModule {
 
     public void resetEncoders() {
         driveEncoder.setPosition(0);
-        // do NOT zero the turning motor here; it is synced to absolute
+        // do not zero the turning motor here, synced to absolute
     }
 
     /**
@@ -152,31 +152,28 @@ public class SwerveModule {
         turnMotor.setPosition(motorRot);
     }
 
-    public void setDesiredState(SwerveModuleState desiredState) {
-        Rotation2d currentAngle = getState().angle;
-    
-        if (Math.abs(desiredState.speedMetersPerSecond) < 0.05) {
-            desiredState = new SwerveModuleState(0, currentAngle);
-        } else {
-            desiredState = SwerveModuleState.optimize(desiredState, currentAngle);
-        }
-    
-        double speedPercent = desiredState.speedMetersPerSecond / Constants.MAX_SPEED_MPS;
-        driveMotor.set(speedPercent);
-    
-        double currentMotorRot = turnMotor.getPosition().getValueAsDouble();
-        double currentModuleRot = currentMotorRot / Constants.DIRECTION_GEAR_RATIO;
-    
-        double desiredModuleRot = desiredState.angle.getRotations();
-    
-        double error = desiredModuleRot - currentModuleRot;
-        error -= Math.round(error);
-    
-        double targetModuleRot = currentModuleRot + error;
-        double targetMotorRot = targetModuleRot * Constants.DIRECTION_GEAR_RATIO;
-    
-        turnMotor.setControl(new PositionDutyCycle(targetMotorRot));
-    }
+public void setDesiredState(SwerveModuleState desiredState) {
+    Rotation2d currentAngle = getState().angle;
+
+    // Always optimize the angle request
+    desiredState = SwerveModuleState.optimize(desiredState, currentAngle);
+
+    double speedPercent = desiredState.speedMetersPerSecond / Constants.MAX_SPEED_MPS;
+    driveMotor.set(speedPercent);
+
+    double currentMotorRot = turnMotor.getPosition().getValueAsDouble();
+    double currentModuleRot = currentMotorRot / Constants.DIRECTION_GEAR_RATIO;
+
+    double desiredModuleRot = desiredState.angle.getRotations();
+
+    double error = desiredModuleRot - currentModuleRot;
+    error -= Math.round(error);
+
+    double targetModuleRot = currentModuleRot + error;
+    double targetMotorRot = targetModuleRot * Constants.DIRECTION_GEAR_RATIO;
+
+    turnMotor.setControl(new PositionDutyCycle(targetMotorRot));
+}
 
 
 

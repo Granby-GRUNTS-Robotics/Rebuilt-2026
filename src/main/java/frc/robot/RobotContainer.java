@@ -27,6 +27,7 @@ import frc.robot.commands.Climber.PullUp;
 import frc.robot.commands.Climber.Auto.AutoClimbDecend;
 import frc.robot.commands.Climber.Positions.Home;
 import frc.robot.commands.Feeder.FeederSpinUp;
+import frc.robot.commands.Intake.TimedIntake;
 import frc.robot.commands.Intake.IntakeCommand;
 import frc.robot.commands.Shooter.AutoShoot;
 import frc.robot.commands.Shooter.AutoShooterSpinup;
@@ -103,13 +104,13 @@ public class RobotContainer {
 
 
        // Register Named Commands
-      NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, intake, feeder, carousel));
+      NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, swerveSubsystem, intake, feeder, carousel));
       NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
+      NamedCommands.registerCommand("TimedIntake", new TimedIntake(intake));
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
       autoChooser = AutoBuilder.buildAutoChooser(); // Default auto will be `Commands.none()`
 
-      // Default auto will be `Commands.none()`
     SmartDashboard.putData("Auto Chooser", autoChooser);
 
   
@@ -170,20 +171,21 @@ public class RobotContainer {
 
               ///////////////// SHOOTER COMMANDS \\\\\\\\\\\\\\\\\
             
-    xboxController.leftTrigger().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.hubShot));
-    xboxController.leftTrigger().whileFalse(new ShooterSpinupCommand(shooter, 0));
+    xboxController.leftTrigger().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.hubShot));
+    xboxController.leftTrigger().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
 
-    xboxController.y().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.midShot));
-    xboxController.y().whileFalse(new ShooterSpinupCommand(shooter, 0));
+    xboxController.y().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.midShot));
+    xboxController.y().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
 
-    xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.farShot));
-    xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, 0));
+    xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.farShot));
+    xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
 
     xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel));
    
+
     // Reverse shooter speed (only ran if game pieces are stuck)
-    xboxController.rightBumper().whileTrue(new ShooterSpinupCommand(shooter, Constants.Shooter.reverseShooterSpeed));
-    xboxController.rightBumper().whileFalse(new ShooterSpinupCommand(shooter, 0));
+    xboxController.rightBumper().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.reverseShooterSpeed));
+    xboxController.rightBumper().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
 
 
               ///////////////// FEEDER COMMANDS \\\\\\\\\\\\\\\\\
@@ -233,4 +235,6 @@ public class RobotContainer {
     // An example command will be run in autonomous
     return autoChooser.getSelected();
   }
+
+
 }

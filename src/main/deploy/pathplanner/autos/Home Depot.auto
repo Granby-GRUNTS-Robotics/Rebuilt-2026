@@ -7,7 +7,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "backward"
+            "pathName": "Start Pos to Shoot"
           }
         },
         {
@@ -19,19 +19,32 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Back to Depot"
+            "pathName": "Hub to Depot"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Depot Pickup"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TimedIntake"
+                }
+              }
+            ]
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Depot pickup"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Copy of Depot pickup"
+            "pathName": "Depot to Hub"
           }
         },
         {
