@@ -155,9 +155,9 @@ public final class Constants {
 
     public static class Intake {
         public static final double speedFull = -1;  
-        public static final double speedReverse = 0.6;  
+        public static final double speedReverse = 0.75;  
 
-        public static final double speedSlow = -0.05;  
+        public static final double speedSlow = -0.2;   // keeps balls from going down intake when shooting
 
     }
 

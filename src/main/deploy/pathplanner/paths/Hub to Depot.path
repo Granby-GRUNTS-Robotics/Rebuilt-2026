@@ -3,33 +3,47 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.508573466476462,
-        "y": 4.00221686746988
+        "x": 3.6038674698795177,
+        "y": 3.958506024096385
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.693437945791726,
-        "y": 4.6495863052781745
+        "x": 2.852383281099912,
+        "y": 3.785742241591628
       },
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Startpos go Backwards"
     },
     {
       "anchor": {
-        "x": 0.5714978601997143,
-        "y": 5.011868758915835
+        "x": 0.8063734939759035,
+        "y": 4.974783132530121
       },
       "prevControl": {
-        "x": 1.6454065620542078,
-        "y": 4.869543509272468
+        "x": 0.4891320166597932,
+        "y": 5.222191259563215
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "PreAcrossDepot"
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [],
+  "constraintZones": [
+    {
+      "name": "Pre Pickup",
+      "minWaypointRelativePos": 0.7354838709677399,
+      "maxWaypointRelativePos": 1.0,
+      "constraints": {
+        "maxVelocity": 0.65,
+        "maxAcceleration": 0.65,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {

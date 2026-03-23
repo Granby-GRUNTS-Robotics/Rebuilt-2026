@@ -3,33 +3,47 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.67,
-        "y": 4.00221686746988
+        "x": 3.6038674698795177,
+        "y": 3.958506024096385
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.669999999999999,
-        "y": 4.00221686746988
+        "x": 2.556880532114192,
+        "y": 4.851709984015949
       },
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Startpos go Backwards"
     },
     {
       "anchor": {
-        "x": 3.508573466476462,
-        "y": 4.001
+        "x": 1.1796148359486442,
+        "y": 5.943452211126962
       },
       "prevControl": {
-        "x": 2.508573466476462,
-        "y": 4.001
+        "x": 3.249800285306705,
+        "y": 4.222610556348074
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "HubStraightInStart"
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [],
+  "constraintZones": [
+    {
+      "name": "PrePickup",
+      "minWaypointRelativePos": 0.8453747467927111,
+      "maxWaypointRelativePos": 1.0,
+      "constraints": {
+        "maxVelocity": 0.45,
+        "maxAcceleration": 0.45,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
@@ -42,7 +56,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 180.0
   },
   "reversed": false,
   "folder": null,

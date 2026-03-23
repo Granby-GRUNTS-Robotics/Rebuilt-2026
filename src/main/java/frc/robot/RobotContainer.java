@@ -12,25 +12,28 @@ import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.Carousel;
 import frc.robot.subsystems.ClimbTilt;
-import frc.robot.subsystems.Climber;
+//import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.Feeder;
 //import frc.robot.subsystems.Foot;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
-import frc.robot.commands.AprilTag.LimelightShootNote;
+//import frc.robot.commands.AprilTag.LimelightShootNote;
 import frc.robot.commands.Carousel.CarouselSpinUp;
+/*
 import frc.robot.commands.Climber.Extend;
 import frc.robot.commands.Climber.JoyClimb;
 import frc.robot.commands.Climber.JoyTilt;
 import frc.robot.commands.Climber.PullUp;
 import frc.robot.commands.Climber.Auto.AutoClimbDecend;
 import frc.robot.commands.Climber.Positions.Home;
+*/
 import frc.robot.commands.Feeder.FeederSpinUp;
 import frc.robot.commands.Intake.TimedIntake;
 import frc.robot.commands.Intake.IntakeCommand;
 import frc.robot.commands.Shooter.AutoShoot;
 import frc.robot.commands.Shooter.AutoShooterSpinup;
+import frc.robot.commands.Shooter.MidshotShooterSpinup;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
 import frc.robot.commands.Shooter.TimedShooterSpinup;
@@ -67,7 +70,7 @@ public class RobotContainer {
   public static final LimeLight limeLight3g  = new LimeLight(Constants.Vision.limelightName3g);
 
   public static Shooter shooter = new Shooter();
-  public static Climber climber = new Climber();
+//  public static Climber climber = new Climber();
   public static ClimbTilt climbtilt = new ClimbTilt();
   public static Intake intake = new Intake();
   public static Carousel carousel = new Carousel();
@@ -83,8 +86,8 @@ public class RobotContainer {
   public static final Joystick BUTTON_JOYSTICK = new Joystick(1);
 
   // Create joystick buttons
-  private static JoystickButton JoyClimb;
-  private static JoystickButton JoyTilt;
+ // private static JoystickButton JoyClimb;
+//  private static JoystickButton JoyTilt;
 
 
   private final SendableChooser<Command> autoChooser;
@@ -95,9 +98,9 @@ public class RobotContainer {
     swerveSubsystem.setDefaultCommand(new SwerveJoystickCmd(swerveSubsystem, xboxController, Constants.isFieldCentric));
 
 
-    JoyClimb = new JoystickButton(BUTTON_JOYSTICK, 1);
+   // JoyClimb = new JoystickButton(BUTTON_JOYSTICK, 1);
 
-    JoyTilt = new JoystickButton(BUTTON_JOYSTICK, 2);
+   // JoyTilt = new JoystickButton(BUTTON_JOYSTICK, 2);
 
 
     CameraServer.startAutomaticCapture(0);
@@ -106,6 +109,8 @@ public class RobotContainer {
        // Register Named Commands
       NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, swerveSubsystem, intake, feeder, carousel));
       NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
+      NamedCommands.registerCommand("MidshotShooterSpinup", new MidshotShooterSpinup(shooter, intake, feeder, carousel));
+
       NamedCommands.registerCommand("TimedIntake", new TimedIntake(intake));
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
@@ -198,7 +203,10 @@ public class RobotContainer {
               ///////////////// INTAKE COMMANDS \\\\\\\\\\\\\\\\\
 
     xboxController.leftBumper().whileTrue(new IntakeCommand(intake, Constants.Intake.speedFull));
+    xboxController.leftBumper().whileTrue(new InstantCommand(() -> Constants.isSlow = true));
+
     xboxController.leftBumper().whileFalse(new IntakeCommand(intake, 0));
+    xboxController.leftBumper().whileFalse(new InstantCommand(() -> Constants.isSlow = false));
 
     // Reverse intake speed (only ran if game pieces are stuck)
     xboxController.b().whileTrue(new IntakeCommand(intake, Constants.Intake.speedReverse));
@@ -221,13 +229,13 @@ public class RobotContainer {
    // xboxController.povLeft().onTrue(new InstantCommand(() -> Constants.isSlow = false));
 
  //   xboxController.povRight().onTrue(new InstantCommand(() -> climbtilt.setTiltPosition(Constants.Climber.FULL_TILT)));
-*/
+
 
     JoyClimb.whileTrue(new JoyClimb(climber, BUTTON_JOYSTICK));
     JoyClimb.onTrue(new InstantCommand(() -> Constants.isSlow = true));
 
     JoyTilt.whileTrue(new JoyTilt(climbtilt, BUTTON_JOYSTICK));
-
+*/
   }
 
 
