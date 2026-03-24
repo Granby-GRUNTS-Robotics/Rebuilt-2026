@@ -5,12 +5,6 @@
     "data": {
       "commands": [
         {
-          "type": "path",
-          "data": {
-            "pathName": "Start Pos Backwards"
-          }
-        },
-        {
           "type": "named",
           "data": {
             "name": "TimedShooterSpinup"
@@ -19,7 +13,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Back to Depot Straight"
+            "pathName": "Startpos to Right"
           }
         },
         {
@@ -35,22 +29,16 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "StraightInPickup"
+                  "pathName": "Right to Middle"
                 }
               }
             ]
           }
         },
         {
-          "type": "path",
-          "data": {
-            "pathName": "Depot Straight in Pickup to Center"
-          }
-        },
-        {
           "type": "named",
           "data": {
-            "name": "AutoShoot"
+            "name": "TimedIntake"
           }
         }
       ]

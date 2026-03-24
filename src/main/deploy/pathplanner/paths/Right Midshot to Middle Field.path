@@ -8,35 +8,53 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.286895513564368,
-        "y": 2.8858644910896656
+        "x": 5.291245836484203,
+        "y": 2.8487546712392726
       },
       "isLocked": false,
       "linkedName": "RightsideStartPos"
     },
     {
       "anchor": {
-        "x": 5.964253012048193,
-        "y": 2.9640843373493975
+        "x": 6.756176890156918,
+        "y": 3.4333523537803137
       },
       "prevControl": {
-        "x": 3.4071680162617817,
-        "y": 2.4042398416197313
+        "x": 5.423495007132667,
+        "y": 2.462952924393724
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Right to Middle"
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.4954356846473022,
+      "rotationDegrees": 52.927
+    }
+  ],
   "constraintZones": [
     {
       "name": "Over Ramp Limit",
-      "minWaypointRelativePos": 0.2808933002481391,
-      "maxWaypointRelativePos": 0.9280397022332525,
+      "minWaypointRelativePos": 0.14,
+      "maxWaypointRelativePos": 0.4774193548387076,
       "constraints": {
         "maxVelocity": 1.15,
         "maxAcceleration": 1.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Pre-ramp",
+      "minWaypointRelativePos": 0,
+      "maxWaypointRelativePos": 0.14,
+      "constraints": {
+        "maxVelocity": 1.55,
+        "maxAcceleration": 1.3,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
         "nominalVoltage": 12.0,
@@ -56,7 +74,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 52.927
+    "rotation": 90.0
   },
   "reversed": false,
   "folder": null,
@@ -64,5 +82,5 @@
     "velocity": 0,
     "rotation": 52.927
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6038674698795177,
-        "y": 3.958506024096385
+        "x": 3.5,
+        "y": 4.0
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.556880532114192,
-        "y": 4.851709984015949
+        "x": 1.9826230766864086,
+        "y": 5.357415999198165
       },
       "isLocked": false,
       "linkedName": "Startpos go Backwards"
@@ -20,8 +20,8 @@
         "y": 5.943452211126962
       },
       "prevControl": {
-        "x": 3.249800285306705,
-        "y": 4.222610556348074
+        "x": 2.8672597714407226,
+        "y": 4.476722316746464
       },
       "nextControl": null,
       "isLocked": false,
@@ -32,7 +32,7 @@
   "constraintZones": [
     {
       "name": "PrePickup",
-      "minWaypointRelativePos": 0.8453747467927111,
+      "minWaypointRelativePos": 0.85,
       "maxWaypointRelativePos": 1.0,
       "constraints": {
         "maxVelocity": 0.45,

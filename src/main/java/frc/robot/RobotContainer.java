@@ -4,59 +4,44 @@
 
 package frc.robot;
 
-import frc.robot.Constants;
-import frc.robot.commands.AprilTag.FaceTag;
-import frc.robot.commands.AprilTag.LimeRegAim;
 import frc.robot.commands.MatchCountdown;
 import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.Carousel;
-import frc.robot.subsystems.ClimbTilt;
-//import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.Feeder;
-//import frc.robot.subsystems.Foot;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
-//import frc.robot.commands.AprilTag.LimelightShootNote;
 import frc.robot.commands.Carousel.CarouselSpinUp;
-/*
-import frc.robot.commands.Climber.Extend;
-import frc.robot.commands.Climber.JoyClimb;
-import frc.robot.commands.Climber.JoyTilt;
-import frc.robot.commands.Climber.PullUp;
-import frc.robot.commands.Climber.Auto.AutoClimbDecend;
-import frc.robot.commands.Climber.Positions.Home;
-*/
 import frc.robot.commands.Feeder.FeederSpinUp;
 import frc.robot.commands.Intake.TimedIntake;
 import frc.robot.commands.Intake.IntakeCommand;
 import frc.robot.commands.Shooter.AutoShoot;
-import frc.robot.commands.Shooter.AutoShooterSpinup;
 import frc.robot.commands.Shooter.MidshotShooterSpinup;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
 import frc.robot.commands.Shooter.TimedShooterSpinup;
-import pabeles.concurrency.ConcurrencyOps.Reset;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 
 import edu.wpi.first.cameraserver.CameraServer;
-import edu.wpi.first.cscore.HttpCamera;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import com.pathplanner.lib.util.PathPlannerLogging;
+import com.pathplanner.lib.commands.PathPlannerAuto;
+import com.pathplanner.lib.path.PathPlannerPath;
+import edu.wpi.first.math.geometry.Pose2d;
 
+import java.util.ArrayList;
+import java.util.List;
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
  * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
@@ -71,7 +56,7 @@ public class RobotContainer {
 
   public static Shooter shooter = new Shooter();
 //  public static Climber climber = new Climber();
-  public static ClimbTilt climbtilt = new ClimbTilt();
+ // public static ClimbTilt climbtilt = new ClimbTilt();
   public static Intake intake = new Intake();
   public static Carousel carousel = new Carousel();
   public static Feeder feeder = new Feeder();
@@ -92,6 +77,8 @@ public class RobotContainer {
 
   private final SendableChooser<Command> autoChooser;
 
+  private final Field2d field = new Field2d();
+  private String lastAuto = "";
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
 
@@ -117,8 +104,10 @@ public class RobotContainer {
       autoChooser = AutoBuilder.buildAutoChooser(); // Default auto will be `Commands.none()`
 
     SmartDashboard.putData("Auto Chooser", autoChooser);
-
-  
+    SmartDashboard.putData("Field", field);
+    PathPlannerLogging.setLogActivePathCallback((poses) -> {
+      field.getObject("Active Path").setPoses(poses);
+  });
     // Configure the trigger bindings
      configureBindings();
     // start countdown
@@ -237,7 +226,30 @@ public class RobotContainer {
     JoyTilt.whileTrue(new JoyTilt(climbtilt, BUTTON_JOYSTICK));
 */
   }
+  public void updateAutoPreview() {
+    Command selected = autoChooser.getSelected();
+    if (selected == null) return;
 
+    String autoName = selected.getName();
+
+    if (autoName.equals(lastAuto)) return;
+    lastAuto = autoName;
+
+    try {
+        List<PathPlannerPath> paths =
+            PathPlannerAuto.getPathGroupFromAutoFile(autoName);
+
+        List<Pose2d> poses = new ArrayList<>();
+        for (PathPlannerPath path : paths) {
+            poses.addAll(path.getPathPoses());
+        }
+
+        field.getObject("Selected Auto").setPoses(poses);
+
+    } catch (Exception e) {
+        System.out.println("Auto preview failed: " + autoName);
+    }
+}
 
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
