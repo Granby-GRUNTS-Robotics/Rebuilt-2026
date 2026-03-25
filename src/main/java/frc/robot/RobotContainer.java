@@ -21,8 +21,12 @@ import frc.robot.commands.Shooter.MidshotShooterSpinup;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
 import frc.robot.commands.Shooter.TimedShooterSpinup;
+
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import com.pathplanner.lib.util.PathPlannerLogging;
+import com.pathplanner.lib.commands.PathPlannerAuto;
+import com.pathplanner.lib.path.PathPlannerPath;
 
 import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.wpilibj.GenericHID;
@@ -35,9 +39,6 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
-import com.pathplanner.lib.util.PathPlannerLogging;
-import com.pathplanner.lib.commands.PathPlannerAuto;
-import com.pathplanner.lib.path.PathPlannerPath;
 import edu.wpi.first.math.geometry.Pose2d;
 
 import java.util.ArrayList;
@@ -101,7 +102,7 @@ public class RobotContainer {
       NamedCommands.registerCommand("TimedIntake", new TimedIntake(intake));
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
-      autoChooser = AutoBuilder.buildAutoChooser(); // Default auto will be `Commands.none()`
+      autoChooser = AutoBuilder.buildAutoChooser("Hub Shot"); // Unless changed, robot will drive back slightly & shoot 
 
     SmartDashboard.putData("Auto Chooser", autoChooser);
     SmartDashboard.putData("Field", field);

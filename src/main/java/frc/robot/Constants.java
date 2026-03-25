@@ -157,12 +157,12 @@ public final class Constants {
         public static final double speedFull = -1;  
         public static final double speedReverse = 0.75;  
 
-        public static final double speedSlow = -0.2;   // keeps balls from going down intake when shooting
+        public static final double speedSlow = -0.22;   // keeps balls from going down intake when shooting
 
     }
 
     public static class Carousel {
-        public static final double carouselSpeed = 0.60;  
+        public static final double carouselSpeed = 0.65;  // 0.30 good (slower?) //0.60 good
         public static final double carouselReverseSpeed = -0.30;
 
     }

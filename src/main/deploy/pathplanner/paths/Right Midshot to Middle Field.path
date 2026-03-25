@@ -16,12 +16,12 @@
     },
     {
       "anchor": {
-        "x": 6.756176890156918,
-        "y": 3.4333523537803137
+        "x": 6.040746987951807,
+        "y": 3.37933734939759
       },
       "prevControl": {
-        "x": 5.423495007132667,
-        "y": 2.462952924393724
+        "x": 4.708065104927556,
+        "y": 2.408937920011
       },
       "nextControl": null,
       "isLocked": false,
@@ -74,7 +74,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 90.0
+    "rotation": 0.0
   },
   "reversed": false,
   "folder": null,

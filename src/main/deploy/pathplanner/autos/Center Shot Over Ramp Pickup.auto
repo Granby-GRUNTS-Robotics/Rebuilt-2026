@@ -17,28 +17,21 @@
           }
         },
         {
-          "type": "parallel",
+          "type": "named",
           "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "TimedIntake"
-                }
-              },
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Right to Middle"
-                }
-              }
-            ]
+            "name": "SustainedIntake"
           }
         },
         {
-          "type": "named",
+          "type": "path",
           "data": {
-            "name": "TimedIntake"
+            "pathName": "Right to Middle"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Right Ramp to Midfield Pickup"
           }
         }
       ]
