@@ -40,7 +40,7 @@ public class AutoShooterSpinup extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-     shooter.setShooterDuty(0); //// test later
+     shooter.setShooterDuty(0);
 
   }
 

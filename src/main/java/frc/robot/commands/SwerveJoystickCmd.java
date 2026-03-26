@@ -61,15 +61,16 @@ public class SwerveJoystickCmd extends Command {
   @Override
   public void execute() {
     // Set driving joystick deadzones
-      double ySpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftX(), 0.1);
-      double xSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftY(), 0.1);
+      double ySpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftX(), 0.13);
+      double xSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftY(), 0.13);
+
       double directionSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getRightX(), 0.1);
       
     // Set joystick locking deadzone
-    double lockDeadband = 0.15;
+    double lockDeadband = 0.16;
     boolean driverTryingToMove = Math.abs(xSpeed) > lockDeadband || Math.abs(ySpeed) > lockDeadband || Math.abs(directionSpeed) > lockDeadband;  
     
-    boolean shouldLockForShooting = xbox.leftTrigger(0.3).getAsBoolean();
+    boolean shouldLockForShooting = xbox.leftTrigger().getAsBoolean();
 
     boolean shootingLockActive = shouldLockForShooting && !driverTryingToMove;
 

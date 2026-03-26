@@ -42,6 +42,8 @@ public class Intake extends SubsystemBase {
 
   public void setIntakeSpeed(double speedInRPM) {
     INTAKE_CONTROLLER.setSetpoint(speedInRPM, ControlType.kDutyCycle);    
+
+    Constants.Intake.intakeActive = speedInRPM != 0;
   }
 
   public double getIntakeVelocity() {

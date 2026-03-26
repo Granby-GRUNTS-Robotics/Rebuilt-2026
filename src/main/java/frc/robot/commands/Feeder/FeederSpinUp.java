@@ -4,6 +4,7 @@
 
 package frc.robot.commands.Feeder;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Feeder;
 
@@ -12,10 +13,14 @@ public class FeederSpinUp extends Command {
   /** Creates a new IntakeSlowCommand. */
   Feeder feeder;
   double speed = 0.0;
+
+  boolean feederActive;
   public FeederSpinUp(Feeder feeder, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.feeder = feeder;
     this.speed = speed;
+
+    feederActive = false;
 
     addRequirements(feeder);
   }
@@ -23,14 +28,17 @@ public class FeederSpinUp extends Command {
   @Override
   public void initialize() {
   
-  
+      feederActive = false;
+
   }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
+
     feeder.setFeederSpeed(speed);
   }
+
 
   // Called once the command ends or is interrupted.
   @Override

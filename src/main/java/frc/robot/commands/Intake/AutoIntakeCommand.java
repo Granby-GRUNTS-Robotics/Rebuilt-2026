@@ -13,6 +13,8 @@ public class AutoIntakeCommand extends Command {
   Intake intake;
   double speed = 0.0;
   Timer timer;
+
+    boolean active;
   /** Creates a new Intake. */
   public AutoIntakeCommand(Intake intake, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
@@ -35,14 +37,17 @@ public class AutoIntakeCommand extends Command {
   @Override
   public void execute() {
     intake.setIntakeSpeed(speed);
+
   }
+  
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
     intake.setIntakeSpeed(0);
-  }
 
+  }
+  
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {

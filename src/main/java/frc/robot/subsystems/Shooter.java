@@ -63,10 +63,11 @@ public class Shooter extends SubsystemBase {
     
   }
 
-  public void setShooterDuty(double dooty) {
+  public void setShooterDuty(double percentOut) {
     //LEAD_SHOOT_CONTROLLER.setSetpoint(speedInRPM, ControlType.kVelocity);
-    LEAD_SHOOT_CONTROLLER.setSetpoint(dooty, ControlType.kDutyCycle);
+    LEAD_SHOOT_CONTROLLER.setSetpoint(percentOut, ControlType.kDutyCycle);
 
+    Constants.Shooter.shooterActive = percentOut != 0;
     
   }
 

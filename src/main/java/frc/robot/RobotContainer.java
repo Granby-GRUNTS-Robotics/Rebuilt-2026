@@ -103,6 +103,11 @@ public class RobotContainer {
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
       autoChooser = AutoBuilder.buildAutoChooser("Hub Shot"); // Unless changed, robot will drive back slightly & shoot 
+    SmartDashboard.putBoolean("Shooter Active", Constants.Shooter.shooterActive);
+    SmartDashboard.putBoolean("Feeder Active", Constants.Feeder.feederActive);
+    SmartDashboard.putBoolean("Carousel Active", Constants.Carousel.carouselActive);
+    SmartDashboard.putBoolean("Intake Active", Constants.Intake.intakeActive);
+
 
     SmartDashboard.putData("Auto Chooser", autoChooser);
     SmartDashboard.putData("Field", field);
@@ -174,7 +179,10 @@ public class RobotContainer {
 
     xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.farShot));
     xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
-
+   
+    xboxController.x().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.ladderShot));
+    xboxController.x().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
+   
     xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel));
    
 

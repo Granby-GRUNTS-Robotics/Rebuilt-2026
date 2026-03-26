@@ -14,10 +14,13 @@ public class AutoFeederSpinUp extends Command {
   Feeder feeder;
   double speed = 0.0;
   Timer timer;
+
+  boolean autonomousFeederActive = false;
   public AutoFeederSpinUp(Feeder feeder, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.feeder = feeder;
     this.speed = speed;
+    
 
     addRequirements(feeder);
   }
@@ -28,17 +31,23 @@ public class AutoFeederSpinUp extends Command {
   timer.reset();
   timer.start();
   
+
   }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
+
     feeder.setFeederSpeed(speed);
   }
 
+  public boolean autoFeederActive() {
+    return autonomousFeederActive;
+  }
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
+
     feeder.setFeederSpeed(0);
 
   }

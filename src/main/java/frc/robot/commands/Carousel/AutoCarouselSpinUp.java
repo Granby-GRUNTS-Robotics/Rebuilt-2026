@@ -21,23 +21,24 @@ public class AutoCarouselSpinUp extends Command {
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-    
     timer = new Timer();
     timer.reset();
     timer.start();
+
   }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
+
     carousel.setCarouselSpeed(speed);
+
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
     carousel.setCarouselSpeed(0);
-
   }
 
   // Returns true when the command should end.

@@ -286,8 +286,6 @@ public class SwerveSubsystem extends SubsystemBase {
             new SwerveModuleState(0.01, Rotation2d.fromDegrees(45)) // back right swerve wheel
 
         });
-        System.out.println("!!!!!!!!!!! - - - DIRECTION LOCK METHOD REACHED - - - !!!!!!!!!!!");
-
     }
 
 

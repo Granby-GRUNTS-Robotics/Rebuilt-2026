@@ -59,10 +59,10 @@ public final class Constants {
     }
 
 
-    public static final double LEFT_FRONT_OFFSET = 0.0380859375;//-0.3464; //-0.346435546875;    // Negative of raw reading
-    public static final double RIGHT_FRONT_OFFSET = -0.0546875; //-0.4599; //0.408203125;       // Negative of raw reading  
-    public static final double LEFT_BACK_OFFSET = -0.283935546875; //0.4610; //0.086181640625;      // Negative of raw reading
-    public static final double RIGHT_BACK_OFFSET = 0.296630859375; //-0.0661; //-0.46875;           // Negative of raw reading
+    public static final double LEFT_FRONT_OFFSET = 0.037109375; //0.0380859375;//-0.3464; //-0.346435546875;    // Negative of raw reading
+    public static final double RIGHT_FRONT_OFFSET = -0.05810546875; //-0.0546875; //-0.4599; //0.408203125;       // Negative of raw reading  
+    public static final double LEFT_BACK_OFFSET = -0.283447265625; //-0.283935546875; //0.4610; //0.086181640625;      // Negative of raw reading
+    public static final double RIGHT_BACK_OFFSET = 0.29736328125; //0.296630859375; //-0.0661; //-0.46875;           // Negative of raw reading
     
 // Motor Inversions (set true/false based on actual hardware)
     public static final boolean LEFT_FRONT_SPEED_REVERSED = true;
@@ -141,23 +141,29 @@ public final class Constants {
     }
 
     public static class Shooter {
-        public static final double wantedError = 0.05;
 
-        public static final double height = 162.0;
+        public static final double hubHeight = 162.0;
 
         public static final double reverseShooterSpeed = -0.30;  // 0.0 m
 
-
         public static final double hubShot = 0.50; // 0.65 too far // 0.70 too far // 0.60 works   /*  0.0 m  */
         public static final double midShot = 0.60;  // 1.7 m
-        public static final double farShot = 1.0;  // 2.1 m
+        public static final double ladderShot = 0.74;
+        public static final double farShot = 0.91; //0.95; //1.0;  // 2.1 m
+
+        public static boolean shooterActive = false;  
+
     }
 
     public static class Intake {
+
         public static final double speedFull = -1;  
         public static final double speedReverse = 0.75;  
 
         public static final double speedSlow = -0.22;   // keeps balls from going down intake when shooting
+
+        public static boolean intakeActive = false;  
+
 
     }
 
@@ -165,11 +171,19 @@ public final class Constants {
         public static final double carouselSpeed = 0.65;  // 0.30 good (slower?) //0.60 good
         public static final double carouselReverseSpeed = -0.30;
 
+        public static boolean carouselActive = false;  
+
+        
+
+
     }
 
     public static class Feeder {
         public static final double feederSpeed = 0.55;  // 0.40 good // 0.50 good // 0.60 too fast
         public static final double feederReverseSpeed = -0.30;
+
+                public static boolean feederActive = false;  
+
     }
 
     public static class Climber {

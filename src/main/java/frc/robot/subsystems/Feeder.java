@@ -41,8 +41,11 @@ public class Feeder extends SubsystemBase {
   }
 
   public void setFeederSpeed(double speedInRPM) {
-    FEEDER_CONTROLLER.setSetpoint(speedInRPM, ControlType.kDutyCycle);    
+    FEEDER_CONTROLLER.setSetpoint(speedInRPM, ControlType.kDutyCycle);  
+    
+    Constants.Feeder.feederActive = speedInRPM != 0;
   }
+  
 
   public double getFeederVelocity() {
     return FeederEncoder.getVelocity();

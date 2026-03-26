@@ -19,11 +19,13 @@ import frc.robot.Constants;
 
 public class Carousel extends SubsystemBase {
 
-   private final static SparkMax CarouselMotor = new SparkMax(Constants.Motors.CAROUSEL_MOTOR_ID_1, MotorType.kBrushless);
+  private final static SparkMax CarouselMotor = new SparkMax(Constants.Motors.CAROUSEL_MOTOR_ID_1, MotorType.kBrushless);
 
   private static final SparkClosedLoopController CAROUSEL_CONTROLLER = CarouselMotor.getClosedLoopController();
 
-    private final RelativeEncoder CarouselEncoder = CarouselMotor.getEncoder(); // built-in NEO encoder
+  private final RelativeEncoder CarouselEncoder = CarouselMotor.getEncoder(); // built-in NEO encoder
+
+  
   /** Creates a new Carousel. */
   public Carousel() {
     SparkMaxConfig config = new SparkMaxConfig();
@@ -36,17 +38,21 @@ public class Carousel extends SubsystemBase {
       .p(0.002)
       .i(0)
       .d(0);
-
+      
       CarouselMotor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
   }
 
-  public void setCarouselSpeed(double speedInRPM) {
-    CAROUSEL_CONTROLLER.setSetpoint(speedInRPM, ControlType.kDutyCycle);    
+  public void setCarouselSpeed(double percentOut) {
+    CAROUSEL_CONTROLLER.setSetpoint(percentOut, ControlType.kDutyCycle); 
+
+    Constants.Carousel.carouselActive = percentOut != 0;
   }
 
   public double getCarouselVelocity() {
     return CarouselEncoder.getVelocity();
   }
+
+
 
   @Override
   public void periodic() {
