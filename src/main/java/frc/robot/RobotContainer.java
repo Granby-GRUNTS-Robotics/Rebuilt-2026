@@ -15,6 +15,7 @@ import frc.robot.subsystems.Shooter;
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Feeder.FeederSpinUp;
 import frc.robot.commands.Intake.TimedIntake;
+import frc.robot.commands.Intake.AutoKeepIntaking;
 import frc.robot.commands.Intake.IntakeCommand;
 import frc.robot.commands.Shooter.AutoShoot;
 import frc.robot.commands.Shooter.MidshotShooterSpinup;
@@ -98,7 +99,8 @@ public class RobotContainer {
       NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, swerveSubsystem, intake, feeder, carousel));
       NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
       NamedCommands.registerCommand("MidshotShooterSpinup", new MidshotShooterSpinup(shooter, intake, feeder, carousel));
-
+      
+      NamedCommands.registerCommand("AutoKeepIntaking", new AutoKeepIntaking(intake));
       NamedCommands.registerCommand("TimedIntake", new TimedIntake(intake));
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.

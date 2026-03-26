@@ -35,7 +35,6 @@ public class ShooterSpinupCommand extends Command {
   @Override
   public void execute() {
     shooter.setShooterDuty(speed);
-    SmartDashboard.putBoolean("Shooter Active", true);
     }
   
 
@@ -43,7 +42,6 @@ public class ShooterSpinupCommand extends Command {
   @Override
   public void end(boolean interrupted) {
     // shooter.setShooterDuty(0); //// test later
-        SmartDashboard.putBoolean("Shooter Active", false);
 
 
   }
