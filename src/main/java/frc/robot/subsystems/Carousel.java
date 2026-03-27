@@ -56,7 +56,9 @@ public class Carousel extends SubsystemBase {
 
   @Override
   public void periodic() {
-        SmartDashboard.putNumber("Carousel Velocity", getCarouselVelocity());
+    SmartDashboard.putNumber("Carousel Velocity", getCarouselVelocity());
+    
+    SmartDashboard.putBoolean("Carousel Active", Constants.Carousel.carouselActive);
 
 
     // This method will be called once per scheduler run

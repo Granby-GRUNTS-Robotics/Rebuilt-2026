@@ -149,7 +149,7 @@ public final class Constants {
         public static final double hubShot = 0.50; // 0.65 too far // 0.70 too far // 0.60 works   /*  0.0 m  */
         public static final double midShot = 0.60;  // 1.7 m
         public static final double ladderShot = 0.74;
-        public static final double farShot = 0.91; //0.95; //1.0;  // 2.1 m
+        public static final double farShot = 0.94; //0.95; //1.0;  // 2.1 m
 
         public static boolean shooterActive = false;  
 
@@ -182,7 +182,7 @@ public final class Constants {
         public static final double feederSpeed = 0.55;  // 0.40 good // 0.50 good // 0.60 too fast
         public static final double feederReverseSpeed = -0.30;
 
-                public static boolean feederActive = false;  
+        public static boolean feederActive = false;  
 
     }
 

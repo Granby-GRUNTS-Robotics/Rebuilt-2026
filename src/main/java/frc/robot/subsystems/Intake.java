@@ -52,7 +52,9 @@ public class Intake extends SubsystemBase {
 
   @Override
   public void periodic() {
-        SmartDashboard.putNumber("Intake Velocity", getIntakeVelocity());
+    SmartDashboard.putNumber("Intake Velocity", getIntakeVelocity());
+
+    SmartDashboard.putBoolean("Intake Active", Constants.Intake.intakeActive);
 
 
     // This method will be called once per scheduler run

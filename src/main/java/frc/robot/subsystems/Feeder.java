@@ -55,7 +55,7 @@ public class Feeder extends SubsystemBase {
   public void periodic() {
         SmartDashboard.putNumber("Feeder Velocity", getFeederVelocity());
 
-        SmartDashboard.putNumber("Feeder Speed", FEEDER_CONTROLLER.getSetpoint());
+    SmartDashboard.putBoolean("Feeder Active", Constants.Feeder.feederActive);
 
     // This method will be called once per scheduler run
   }

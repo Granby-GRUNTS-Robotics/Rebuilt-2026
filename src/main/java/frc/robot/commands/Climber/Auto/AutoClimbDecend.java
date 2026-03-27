@@ -8,7 +8,6 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.commands.Climber.Positions.FullUp;
 import frc.robot.commands.Climber.Positions.Home;
 import frc.robot.commands.Climber.Positions.HomeTilt;
-import frc.robot.commands.Climber.Positions.MidTilt;
 import frc.robot.subsystems.ClimbTilt;
 import frc.robot.subsystems.Climber;
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more

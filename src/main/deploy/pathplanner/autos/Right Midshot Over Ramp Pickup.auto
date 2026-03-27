@@ -17,7 +17,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "TimedIntake"
+                  "name": "AutoKeepIntaking"
                 }
               },
               {
@@ -27,12 +27,6 @@
                 }
               }
             ]
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "TimedIntake"
           }
         }
       ]

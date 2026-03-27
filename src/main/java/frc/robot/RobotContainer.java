@@ -32,10 +32,10 @@ import com.pathplanner.lib.path.PathPlannerPath;
 import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.Joystick;
-import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -105,21 +105,17 @@ public class RobotContainer {
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
       autoChooser = AutoBuilder.buildAutoChooser("Hub Shot"); // Unless changed, robot will drive back slightly & shoot 
-    SmartDashboard.putBoolean("Shooter Active", Constants.Shooter.shooterActive);
-    SmartDashboard.putBoolean("Feeder Active", Constants.Feeder.feederActive);
-    SmartDashboard.putBoolean("Carousel Active", Constants.Carousel.carouselActive);
-    SmartDashboard.putBoolean("Intake Active", Constants.Intake.intakeActive);
-
 
     SmartDashboard.putData("Auto Chooser", autoChooser);
-    SmartDashboard.putData("Field", field);
+    SmartDashboard.putData("Auto Preview", field);
     PathPlannerLogging.setLogActivePathCallback((poses) -> {
       field.getObject("Active Path").setPoses(poses);
   });
     // Configure the trigger bindings
      configureBindings();
-    // start countdown
-     new MatchCountdown(hid).schedule();
+    
+     // start countdown
+     CommandScheduler.getInstance().schedule(new MatchCountdown(hid));
   }
   
   public static final class Buttons
@@ -237,7 +233,7 @@ public class RobotContainer {
     JoyTilt.whileTrue(new JoyTilt(climbtilt, BUTTON_JOYSTICK));
 */
   }
-  public void updateAutoPreview() {
+  public void updateAutoPreviewer() {
     Command selected = autoChooser.getSelected();
     if (selected == null) return;
 
