@@ -24,7 +24,7 @@ public class Carousel extends SubsystemBase {
   private static final SparkClosedLoopController CAROUSEL_CONTROLLER = CarouselMotor.getClosedLoopController();
 
   private final RelativeEncoder CarouselEncoder = CarouselMotor.getEncoder(); // built-in NEO encoder
-
+  
   
   /** Creates a new Carousel. */
   public Carousel() {
@@ -58,10 +58,10 @@ public class Carousel extends SubsystemBase {
   public void periodic() {
     SmartDashboard.putNumber("Carousel Velocity", getCarouselVelocity());
     
-    SmartDashboard.putBoolean("Carousel Active", Constants.Carousel.carouselActive);
+   // SmartDashboard.putBoolean("Carousel Active", Constants.Carousel.carouselActive);
 
     //Mr Collen's start changes to show PID on smartdashboard.  This should be commented out when not testing PID..I think that is best
-    Constants.Carousel.carouselSpeed = SmartDashboard.getNumber("Carousel Speed", 0.65);
+    //Constants.Carousel.carouselSpeed = SmartDashboard.getNumber("Carousel Speed", 0.65);
 
 
     // This method will be called once per scheduler run

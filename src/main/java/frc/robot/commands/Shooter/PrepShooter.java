@@ -19,7 +19,7 @@ import frc.robot.subsystems.Intake;
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
 public class PrepShooter extends SequentialCommandGroup {
   /** Creates a new AimShooter. */
-  public PrepShooter(Intake intake, Feeder feeder, Carousel carousel) {
+  public PrepShooter(Intake intake, Feeder feeder, Carousel carousel, double intakeSpeed, double feederSpeed, double carouselSpeed) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
@@ -44,9 +44,9 @@ public class PrepShooter extends SequentialCommandGroup {
 
       
       new ParallelCommandGroup(
-        new IntakeCommand(intake, Constants.Intake.speedSlow),
-        new FeederSpinUp(feeder, Constants.Feeder.feederSpeed),
-        new CarouselSpinUp(carousel, Constants.Carousel.carouselSpeed)
+        new IntakeCommand(intake, intakeSpeed),
+        new FeederSpinUp(feeder, feederSpeed),
+        new CarouselSpinUp(carousel, carouselSpeed)
 
       )
     );

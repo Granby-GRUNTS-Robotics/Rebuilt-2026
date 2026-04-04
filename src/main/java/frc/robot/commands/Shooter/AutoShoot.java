@@ -25,7 +25,7 @@ public class AutoShoot extends SequentialCommandGroup {
     addCommands(
       new ParallelCommandGroup(
         new ShooterSpinupCommand(shooter, swerve, Constants.Shooter.hubShot),
-        new PrepShooter(intake, feeder, carousel)
+        new PrepShooter(intake, feeder, carousel, Constants.Intake.speedSlow, Constants.Feeder.feederSpeed, Constants.Carousel.carouselSpeed)
   
       )
     );

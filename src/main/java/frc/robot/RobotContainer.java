@@ -183,8 +183,9 @@ public class RobotContainer {
     xboxController.x().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.ladderShot));
     xboxController.x().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
    
-    xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel));
-   
+    xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel, Constants.Intake.speedSlow, Constants.Feeder.feederSpeed, Constants.Carousel.carouselSpeed));
+       xboxController.rightTrigger().whileFalse(new PrepShooter(intake, feeder, carousel, 0, 0, 0));
+
 
     // Reverse shooter speed (only ran if game pieces are stuck)
     xboxController.rightBumper().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.reverseShooterSpeed));

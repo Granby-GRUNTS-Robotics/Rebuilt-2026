@@ -42,7 +42,7 @@ public class FeederSpinUp extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    feeder.setFeederSpeed(0);
+   // feeder.setFeederSpeed(0);
 
   }
 

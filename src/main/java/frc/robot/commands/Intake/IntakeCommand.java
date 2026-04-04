@@ -43,7 +43,7 @@ public class IntakeCommand extends Command {
   public void end(boolean interrupted) {
     
 
-    intake.setIntakeSpeed(0);
+//    intake.setIntakeSpeed(0);
   }
 
   // Returns true when the command should end.

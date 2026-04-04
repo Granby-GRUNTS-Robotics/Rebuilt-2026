@@ -186,7 +186,7 @@ public final class Constants {
         //Mr Collen:  Removed 'final' so carouselSpeed can be updated in periodic of Carousel subsystem for testing
         // I don't think it will hurt to leave it like this BUT comment out testing in periodic of Carousel subsystem
         //public static final double carouselSpeed = 0.65;  // 0.30 good (slower?) //0.60 good
-        public static  double carouselSpeed = 0.70;
+        public static final double carouselSpeed = 0.65;
         public static final double carouselReverseSpeed = -0.30;
 
         public static boolean carouselActive = false;  
