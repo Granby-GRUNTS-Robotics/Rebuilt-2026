@@ -1,0 +1,73 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 7.701759036144578,
+        "y": 3.4851069900142657
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.312539229671896,
+        "y": 2.3465049928673327
+      },
+      "isLocked": false,
+      "linkedName": "Right Ramp Pickup"
+    },
+    {
+      "anchor": {
+        "x": 3.67,
+        "y": 2.825235378031384
+      },
+      "prevControl": {
+        "x": 5.122819277108435,
+        "y": 2.6362530120481926
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "RightMidshotStartPos"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.5241635687732317,
+      "rotationDegrees": 50.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.67,
+      "maxWaypointRelativePos": 0.8793028322440085,
+      "constraints": {
+        "maxVelocity": 1.15,
+        "maxAcceleration": 1.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 50.0
+  },
+  "reversed": false,
+  "folder": "Mid Shot Autos",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": true
+}

@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 7.472277108433735,
+        "y": 1.1500843373493967
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.464479633729246,
+        "y": 2.1645555868145263
+      },
+      "isLocked": false,
+      "linkedName": "Right Trench to Middle"
+    },
+    {
+      "anchor": {
+        "x": 7.472277108433735,
+        "y": 3.510469879518072
+      },
+      "prevControl": {
+        "x": 7.4764231808338755,
+        "y": 3.2401403003277958
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "TrenchRightMidPickup"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.0,
+    "maxAcceleration": 2.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.5,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "No Delay Right Trench",
+  "idealStartingState": {
+    "velocity": 0.5,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": false
+}

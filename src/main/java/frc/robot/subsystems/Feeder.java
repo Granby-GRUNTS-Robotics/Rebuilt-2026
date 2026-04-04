@@ -57,6 +57,9 @@ public class Feeder extends SubsystemBase {
 
     SmartDashboard.putBoolean("Feeder Active", Constants.Feeder.feederActive);
 
+    //Mr Collen's start changes to show PID on smartdashboard.  This should be commented out when not testing PID..I think that is best
+    Constants.Feeder.feederSpeed = SmartDashboard.getNumber("Feeder Speed", 0.55);
+
     // This method will be called once per scheduler run
   }
 }

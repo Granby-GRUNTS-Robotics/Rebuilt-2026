@@ -8,37 +8,53 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.268231098430813,
-        "y": 5.658801711840229
+        "x": 3.758126261831581,
+        "y": 5.557300429786081
+      },
+      "isLocked": false,
+      "linkedName": "LeftMidshotStartPos"
+    },
+    {
+      "anchor": {
+        "x": 5.603638554216867,
+        "y": 5.542353780313838
+      },
+      "prevControl": {
+        "x": 5.373521030296485,
+        "y": 5.444650529678287
+      },
+      "nextControl": {
+        "x": 6.608987951807228,
+        "y": 5.969204819277109
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 7.480741797432238,
-        "y": 2.5794008559201154
+        "x": 7.7345421686746985,
+        "y": 6.8543493975903615
       },
       "prevControl": {
-        "x": 6.937318116975748,
-        "y": 3.70506419400856
+        "x": 5.975180722891566,
+        "y": 6.963626506024096
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Right to Middle"
+      "linkedName": "LeftMidshotPrePickup"
     }
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.4954356846473022,
-      "rotationDegrees": 52.927
+      "waypointRelativePos": 0.95,
+      "rotationDegrees": -65.298
     }
   ],
   "constraintZones": [
     {
       "name": "Over Ramp Limit",
-      "minWaypointRelativePos": 0.13676212741086963,
-      "maxWaypointRelativePos": 0.4774193548387076,
+      "minWaypointRelativePos": 0.3,
+      "maxWaypointRelativePos": 0.7,
       "constraints": {
         "maxVelocity": 1.15,
         "maxAcceleration": 1.0,
@@ -51,7 +67,7 @@
     {
       "name": "Pre-ramp",
       "minWaypointRelativePos": 0,
-      "maxWaypointRelativePos": 0.14,
+      "maxWaypointRelativePos": 0.3,
       "constraints": {
         "maxVelocity": 1.55,
         "maxAcceleration": 1.3,
@@ -74,10 +90,10 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": -90.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Mid Shot Autos",
   "idealStartingState": {
     "velocity": 0,
     "rotation": -65.298

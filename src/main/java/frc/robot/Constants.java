@@ -144,15 +144,30 @@ public final class Constants {
 
         public static final double hubHeight = 162.0;
 
-        public static final double reverseShooterSpeed = -0.30;  // 0.0 m
-
-        public static final double hubShot = 0.50; // 0.65 too far // 0.70 too far // 0.60 works   /*  0.0 m  */
-        public static final double midShot = 0.60;  // 1.7 m
-        public static final double ladderShot = 0.74;
-        public static final double farShot = 0.94; //0.95; //1.0;  // 2.1 m
-
         public static boolean shooterActive = false;  
 
+        //////////////////////////////////////////////////////// 
+        //NOTE on shooting speeds:
+        // Only one set of these can be turrned on at a time.  Depending if using kDutyCycle or kVelocity
+
+        // Speeds using kDutyCycle (Range 1.0 to -1.0)
+        public static final double reverseShooterSpeed = -0.30;  // 0.0 m
+
+        public static final double hubShot = 0.52; // 0.65 too far // 0.70 too far // 0.60 works   /*  0.0 m  */
+        public static final double midShot = 0.62;  // 1.7 m
+        public static final double ladderShot = 0.74;
+        public static final double farShot = 0.94; //0.95; //1.0;  // 2.1 m
+  
+      /*   // Speeds using kVelocity (In RPMs)
+        public static final double reverseShooterSpeed = -500;
+
+        public static final double hubShot = 700;
+        public static final double midShot = 800;  // 1.7 m
+        public static final double ladderShot = 900;
+        public static final double farShot = 1000; //0.95; //1.0;  // 2.1 m
+        //////////////////////////////////////////////////////// 
+ 
+      */
     }
 
     public static class Intake {
@@ -168,7 +183,10 @@ public final class Constants {
     }
 
     public static class Carousel {
-        public static final double carouselSpeed = 0.65;  // 0.30 good (slower?) //0.60 good
+        //Mr Collen:  Removed 'final' so carouselSpeed can be updated in periodic of Carousel subsystem for testing
+        // I don't think it will hurt to leave it like this BUT comment out testing in periodic of Carousel subsystem
+        //public static final double carouselSpeed = 0.65;  // 0.30 good (slower?) //0.60 good
+        public static  double carouselSpeed = 0.70;
         public static final double carouselReverseSpeed = -0.30;
 
         public static boolean carouselActive = false;  
@@ -179,7 +197,10 @@ public final class Constants {
     }
 
     public static class Feeder {
-        public static final double feederSpeed = 0.55;  // 0.40 good // 0.50 good // 0.60 too fast
+        //Mr Collen:  Removed 'final' so feederSpeed can be updated in periodic of Feeder subsystem for testing
+        // I don't think it will hurt to leave it like this BUT comment out testing in periodic of Feeder subsystem
+        //public static final double feederSpeed = 0.55;  // 0.40 good // 0.50 good // 0.60 too fast
+        public static  double feederSpeed = 0.75; //0.55;  
         public static final double feederReverseSpeed = -0.30;
 
         public static boolean feederActive = false;  

@@ -22,6 +22,7 @@ import frc.robot.commands.Shooter.MidshotShooterSpinup;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
 import frc.robot.commands.Shooter.TimedShooterSpinup;
+import frc.robot.commands.Shooter.TrenchShotSpinup;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -99,12 +100,13 @@ public class RobotContainer {
       NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, swerveSubsystem, intake, feeder, carousel));
       NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
       NamedCommands.registerCommand("MidshotShooterSpinup", new MidshotShooterSpinup(shooter, intake, feeder, carousel));
-      
+      NamedCommands.registerCommand("TrenchShotSpinup", new TrenchShotSpinup(shooter, intake, feeder, carousel));
+
       NamedCommands.registerCommand("AutoKeepIntaking", new AutoKeepIntaking(intake));
       NamedCommands.registerCommand("TimedIntake", new TimedIntake(intake));
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
-      autoChooser = AutoBuilder.buildAutoChooser("Hub Shot"); // Unless changed, robot will drive back slightly & shoot 
+      autoChooser = AutoBuilder.buildAutoChooser(); // Unless changed, robot will drive back slightly & shoot 
 
     SmartDashboard.putData("Auto Chooser", autoChooser);
     SmartDashboard.putData("Auto Preview", field);

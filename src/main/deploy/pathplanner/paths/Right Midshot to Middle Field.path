@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.560328102710413,
-        "y": 2.5794008559201154
+        "x": 5.909614457831326,
+        "y": 2.5925421686746986
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.9036642355231645,
-        "y": 2.5617758913654853
+        "x": 7.086704143427727,
+        "y": 2.433867329858556
       },
       "isLocked": false,
       "linkedName": "RightsideStartPos"
     },
     {
       "anchor": {
-        "x": 7.480741797432238,
-        "y": 2.5794008559201154
+        "x": 7.701759036144578,
+        "y": 1.204722891566264
       },
       "prevControl": {
-        "x": 5.139858032932747,
-        "y": 2.571724546353838
+        "x": 5.062672629557255,
+        "y": 1.5988214933353952
       },
       "nextControl": null,
       "isLocked": false,
@@ -37,8 +37,8 @@
   "constraintZones": [
     {
       "name": "Over Ramp Limit",
-      "minWaypointRelativePos": 0.10403272939801464,
-      "maxWaypointRelativePos": 0.2723553477498544,
+      "minWaypointRelativePos": 0.197545295149033,
+      "maxWaypointRelativePos": 0.5014611338398594,
       "constraints": {
         "maxVelocity": 1.15,
         "maxAcceleration": 1.0,
@@ -74,10 +74,10 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 90.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Mid Shot Autos",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 50.389

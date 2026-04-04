@@ -21,15 +21,15 @@
           "data": {
             "commands": [
               {
-                "type": "path",
-                "data": {
-                  "pathName": "Depot Pickup Across"
-                }
-              },
-              {
                 "type": "named",
                 "data": {
                   "name": "TimedIntake"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Depot Pickup Across"
                 }
               }
             ]
@@ -38,13 +38,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Depot to MidShot"
+            "pathName": "Depot to TrenchShot"
           }
         },
         {
           "type": "named",
           "data": {
-            "name": "MidshotShooterSpinup"
+            "name": "TrenchShotSpinup"
           }
         }
       ]

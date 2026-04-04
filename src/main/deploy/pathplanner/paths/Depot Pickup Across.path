@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 0.8063734939759035,
-        "y": 4.974783132530121
+        "x": 0.6750071326676175,
+        "y": 5.063623395149786
       },
       "prevControl": null,
       "nextControl": {
-        "x": 0.5987469879518074,
-        "y": 6.406313253012048
+        "x": 0.4673806266435213,
+        "y": 6.4951535156317135
       },
       "isLocked": false,
       "linkedName": "PreAcrossDepot"
@@ -59,7 +59,7 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Depot Auto",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 90.0

@@ -34,6 +34,8 @@ public class ShooterSpinupCommand extends Command {
   @Override
   public void execute() {
     shooter.setShooterDuty(speed);
+    /////shooter.setShooterSpeed(speed);
+    
     }
   
 

@@ -11,22 +11,34 @@
           }
         },
         {
+          "type": "path",
+          "data": {
+            "pathName": "Right Midshot to Mid"
+          }
+        },
+        {
           "type": "parallel",
           "data": {
             "commands": [
               {
                 "type": "named",
                 "data": {
-                  "name": "AutoKeepIntaking"
+                  "name": "TimedIntake"
                 }
               },
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Right Midshot to Middle Field"
+                  "pathName": "Pickup From Right Midshot"
                 }
               }
             ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Midshot Pickup Back to Right"
           }
         }
       ]

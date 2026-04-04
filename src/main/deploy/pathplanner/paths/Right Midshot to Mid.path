@@ -1,0 +1,89 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.67,
+        "y": 2.825235378031384
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 3.9140432783619703,
+        "y": 2.770987075879687
+      },
+      "isLocked": true,
+      "linkedName": "RightMidshotStartPos"
+    },
+    {
+      "anchor": {
+        "x": 5.876831325301204,
+        "y": 2.690891566265061
+      },
+      "prevControl": {
+        "x": 5.708663126802124,
+        "y": 2.8758765846140495
+      },
+      "nextControl": {
+        "x": 6.313939759036145,
+        "y": 2.210072289156626
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.701759036144578,
+        "y": 1.204722891566264
+      },
+      "prevControl": {
+        "x": 6.215590361445784,
+        "y": 1.1063734939759033
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Right to Middle"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.9144981412639479,
+      "rotationDegrees": 50.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Over Hump Limit",
+      "minWaypointRelativePos": 0.25,
+      "maxWaypointRelativePos": 0.7616557734204791,
+      "constraints": {
+        "maxVelocity": 1.15,
+        "maxAcceleration": 1.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "Mid Shot Autos",
+  "idealStartingState": {
+    "velocity": 0.99,
+    "rotation": 50.0
+  },
+  "useDefaultConstraints": true
+}

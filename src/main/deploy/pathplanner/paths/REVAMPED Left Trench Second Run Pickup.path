@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.497403708987161,
+        "y": 6.900912981455065
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.515427969895807,
+        "y": 5.799834305400202
+      },
+      "isLocked": false,
+      "linkedName": "LeftTrenchSecondRunPreIntake"
+    },
+    {
+      "anchor": {
+        "x": 6.497403708987161,
+        "y": 4.559015691868759
+      },
+      "prevControl": {
+        "x": 6.492042343470993,
+        "y": 4.87343508683724
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "LeftTrenchSecondRunPostPickup"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.0,
+    "maxAcceleration": 2.2,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.1,
+    "rotation": -90.0
+  },
+  "reversed": false,
+  "folder": "No Delay Left Trench",
+  "idealStartingState": {
+    "velocity": 0.5,
+    "rotation": -90.0
+  },
+  "useDefaultConstraints": false
+}

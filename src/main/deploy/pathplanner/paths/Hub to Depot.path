@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.081409409005961,
-        "y": 3.9470544995554335
+        "x": 3.0815977175463622,
+        "y": 4.054407988587732
       },
       "isLocked": false,
       "linkedName": "Startpos go Backwards"
     },
     {
       "anchor": {
-        "x": 0.8063734939759035,
-        "y": 4.974783132530121
+        "x": 0.6750071326676175,
+        "y": 5.063623395149786
       },
       "prevControl": {
-        "x": 0.19894381148159024,
-        "y": 5.244556399053998
+        "x": 0.9175427577039506,
+        "y": 5.002989488890703
       },
       "nextControl": null,
       "isLocked": false,
@@ -32,7 +32,7 @@
   "constraintZones": [
     {
       "name": "Pre Pickup",
-      "minWaypointRelativePos": 0.6725185685347707,
+      "minWaypointRelativePos": 0.7258912916423118,
       "maxWaypointRelativePos": 1.0,
       "constraints": {
         "maxVelocity": 0.65,
@@ -59,7 +59,7 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Depot Auto",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

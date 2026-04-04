@@ -101,16 +101,16 @@ public class SwerveJoystickCmd extends Command {
           directionSpeed = (directionSpeed * 2 - swerveSubsystem.getZSpeed());
   
       if (Constants.isSlow == true) {
-          xSpeed /= 2.5;
-          ySpeed /= 2.5;
+          xSpeed /= 1.3;
+          ySpeed /= 1.3;
           directionSpeed /= 2.5;
           red = 0.0;
           green = 0.7;
           blue = 0.0;
       } 
       else {
-          xSpeed *= 1.5;
-          ySpeed *= 1.5;
+          xSpeed *= 1.1;
+          ySpeed *= 1.1;
           red = 0.7;
           green = 0.0;
           blue = 0.0;

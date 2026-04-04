@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 7.701759036144578,
+        "y": 1.204722891566264
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.70141254543437,
+        "y": 1.4547226514545242
+      },
+      "isLocked": false,
+      "linkedName": "Right to Middle"
+    },
+    {
+      "anchor": {
+        "x": 7.701759036144578,
+        "y": 3.4851069900142657
+      },
+      "prevControl": {
+        "x": 7.702598327054437,
+        "y": 3.205994134394778
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Right Ramp Pickup"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "Mid Shot Autos",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": false
+}

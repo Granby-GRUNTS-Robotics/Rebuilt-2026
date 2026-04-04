@@ -60,6 +60,9 @@ public class Carousel extends SubsystemBase {
     
     SmartDashboard.putBoolean("Carousel Active", Constants.Carousel.carouselActive);
 
+    //Mr Collen's start changes to show PID on smartdashboard.  This should be commented out when not testing PID..I think that is best
+    Constants.Carousel.carouselSpeed = SmartDashboard.getNumber("Carousel Speed", 0.65);
+
 
     // This method will be called once per scheduler run
   }

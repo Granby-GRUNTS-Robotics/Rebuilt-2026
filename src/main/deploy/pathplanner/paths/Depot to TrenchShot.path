@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.4064937737424423,
-        "y": 5.858506911154748
+        "x": 4.142567760342367,
+        "y": 7.198502139800285
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.8498554216867467,
-        "y": 5.400963855421687
+        "x": 3.8449786019971466,
+        "y": 7.560784593437946
       },
       "prevControl": {
-        "x": 2.642624358872783,
-        "y": 5.540804073545784
+        "x": 3.6269470230495555,
+        "y": 7.438464396489035
       },
       "nextControl": null,
       "isLocked": false,
@@ -32,8 +32,8 @@
   "constraintZones": [
     {
       "name": "PreShot",
-      "minWaypointRelativePos": 0.7493796526054561,
-      "maxWaypointRelativePos": 1.0,
+      "minWaypointRelativePos": 0.5899782135076221,
+      "maxWaypointRelativePos": 0.935076252723318,
       "constraints": {
         "maxVelocity": 0.65,
         "maxAcceleration": 0.65,
@@ -56,10 +56,10 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -32.00538320808337
+    "rotation": -86.42366562500264
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Depot Auto",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 90.0
