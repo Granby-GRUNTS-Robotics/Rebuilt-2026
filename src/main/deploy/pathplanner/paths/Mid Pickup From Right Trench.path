@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 7.472277108433735,
-        "y": 1.1500843373493967
+        "x": 6.820870185449357,
+        "y": 1.2079029957203988
       },
       "prevControl": null,
       "nextControl": {
-        "x": 7.474697074270087,
-        "y": 1.4990126574613738
+        "x": 6.825266498682823,
+        "y": 1.6497572548336206
       },
       "isLocked": false,
       "linkedName": "Right Trench to Middle"
     },
     {
       "anchor": {
-        "x": 7.472277108433735,
-        "y": 3.510469879518072
+        "x": 6.820870185449357,
+        "y": 2.566462196861627
       },
       "prevControl": {
-        "x": 7.467725555456815,
-        "y": 3.2272906363070937
+        "x": 6.82879169587612,
+        "y": 2.307152440472693
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,8 +33,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 1.7,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 1.25,
+    "maxAcceleration": 1.75,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,

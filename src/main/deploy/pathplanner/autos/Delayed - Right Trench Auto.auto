@@ -7,13 +7,7 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Left Trench to Mid Pickup"
+            "name": "ShorterTrenchSpinup"
           }
         },
         {
@@ -29,7 +23,26 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Left Pickup From Trench"
+                  "pathName": "Right Trench to Mid Pickup"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "TimedIntake"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Mid Pickup From Right Trench"
                 }
               }
             ]
@@ -38,7 +51,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Left Mid Pickup to Trench"
+            "pathName": "Mid Pickup to Right Trench"
           }
         },
         {
@@ -50,7 +63,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Left Trench Second Run"
+            "pathName": "Right Trench Second Run"
           }
         },
         {
@@ -66,7 +79,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Left Trench Second Run Pickup"
+                  "pathName": "Right Trench Second Run Pickup"
                 }
               }
             ]
@@ -75,7 +88,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Left Trench Second Run Return"
+            "pathName": "Right Trench Second Run Return"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "TrenchShotSpinup"
           }
         }
       ]

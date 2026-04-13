@@ -21,6 +21,7 @@ import frc.robot.commands.Shooter.AutoShoot;
 import frc.robot.commands.Shooter.MidshotShooterSpinup;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
+import frc.robot.commands.Shooter.ShorterTrenchSpinup;
 import frc.robot.commands.Shooter.TimedShooterSpinup;
 import frc.robot.commands.Shooter.TrenchShotSpinup;
 
@@ -100,6 +101,8 @@ public class RobotContainer {
       NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, swerveSubsystem, intake, feeder, carousel));
       NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
       NamedCommands.registerCommand("MidshotShooterSpinup", new MidshotShooterSpinup(shooter, intake, feeder, carousel));
+      
+      NamedCommands.registerCommand("ShorterTrenchSpinup", new ShorterTrenchSpinup(shooter, intake, feeder, carousel));
       NamedCommands.registerCommand("TrenchShotSpinup", new TrenchShotSpinup(shooter, intake, feeder, carousel));
 
       NamedCommands.registerCommand("AutoKeepIntaking", new AutoKeepIntaking(intake));

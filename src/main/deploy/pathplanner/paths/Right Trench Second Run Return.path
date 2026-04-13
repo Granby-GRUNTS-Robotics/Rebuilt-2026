@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.368017118402282,
-        "y": 3.692125534950071
+        "x": 6.018673323823109,
+        "y": 2.9804992867332385
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.31626248216833,
-        "y": 0.9620684736091305
+        "x": 5.964034769606243,
+        "y": -0.06833203856796688
       },
       "isLocked": false,
       "linkedName": "Second Run Pickup End"
@@ -17,23 +17,23 @@
     {
       "anchor": {
         "x": 4.0409759036144575,
-        "y": 0.6474096385542167
+        "y": 0.680192771084337
       },
       "prevControl": {
-        "x": 6.615769056253545,
-        "y": 0.582716343261777
+        "x": 6.368578313253011,
+        "y": 0.6364819277108427
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "StartPosRightTrench"
+      "linkedName": "RightTrenchReturnEndpoint"
     }
   ],
   "rotationTargets": [],
   "constraintZones": [
     {
       "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.5455773126266054,
-      "maxWaypointRelativePos": 0.74,
+      "minWaypointRelativePos": 0.35037220843672695,
+      "maxWaypointRelativePos": 0.7017369727047168,
       "constraints": {
         "maxVelocity": 2.0,
         "maxAcceleration": 2.5,
@@ -56,7 +56,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 82.50414236027022
+    "rotation": 77.61924307119283
   },
   "reversed": false,
   "folder": "Right Trench Auto",

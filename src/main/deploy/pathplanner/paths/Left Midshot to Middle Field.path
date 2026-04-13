@@ -54,7 +54,7 @@
     {
       "name": "Over Ramp Limit",
       "minWaypointRelativePos": 0.3,
-      "maxWaypointRelativePos": 0.7,
+      "maxWaypointRelativePos": 0.6806212018906173,
       "constraints": {
         "maxVelocity": 1.15,
         "maxAcceleration": 1.0,
@@ -96,7 +96,7 @@
   "folder": "Mid Shot Autos",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -65.298
+    "rotation": -65.0
   },
   "useDefaultConstraints": false
 }

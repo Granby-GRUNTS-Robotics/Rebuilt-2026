@@ -20,8 +20,8 @@ public class TrenchShotSpinup extends ParallelCommandGroup {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
-        new AutoShooterSpinup(shooter, Constants.Shooter.farShot),
-        new AutoPrepShooter(intake, feeder, carousel)
+        new TrenchShot(shooter, Constants.Shooter.farShot),
+        new TrenchAutoPrep(intake, feeder, carousel)
 
 
     );

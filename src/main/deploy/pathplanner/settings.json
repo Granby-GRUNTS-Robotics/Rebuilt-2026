@@ -3,11 +3,11 @@
   "robotLength": 0.9,
   "holonomicMode": true,
   "pathFolders": [
-    "Left Trench Auto",
-    "Mid Shot Autos",
     "Depot Auto",
-    "No Delay Left Trench",
-    "No Delay Right Trench",
+    "Left Trench Auto",
+    "Left Trench Auto - No Delay",
+    "Mid Shot Autos",
+    "Right Trench Auto - No Delay",
     "Right Trench Auto"
   ],
   "autoFolders": [],

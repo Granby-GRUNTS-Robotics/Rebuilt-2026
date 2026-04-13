@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 7.472277108433735,
-        "y": 1.1500843373493967
+        "x": 6.820870185449357,
+        "y": 1.2079029957203988
       },
       "prevControl": null,
       "nextControl": {
-        "x": 7.464479633729246,
-        "y": 2.1645555868145263
+        "x": 6.823789977876704,
+        "y": 1.8531340820673614
       },
       "isLocked": false,
       "linkedName": "Right Trench to Middle"
     },
     {
       "anchor": {
-        "x": 7.472277108433735,
-        "y": 3.510469879518072
+        "x": 6.820870185449357,
+        "y": 2.566462196861627
       },
       "prevControl": {
-        "x": 7.4764231808338755,
-        "y": 3.2401403003277958
+        "x": 6.820275877404461,
+        "y": 2.285123989686443
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,8 +33,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 1.0,
-    "maxAcceleration": 2.5,
+    "maxVelocity": 1.25,
+    "maxAcceleration": 1.75,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -45,9 +45,9 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": "No Delay Right Trench",
+  "folder": "Right Trench Auto - No Delay",
   "idealStartingState": {
-    "velocity": 0.5,
+    "velocity": 1.0,
     "rotation": 90.0
   },
   "useDefaultConstraints": false

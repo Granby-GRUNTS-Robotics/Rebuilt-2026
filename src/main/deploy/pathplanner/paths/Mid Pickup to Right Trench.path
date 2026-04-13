@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 7.472277108433735,
-        "y": 3.510469879518072
+        "x": 6.820870185449357,
+        "y": 2.566462196861627
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.010208634824605,
-        "y": 0.3534370692470299
+        "x": 6.263556932437309,
+        "y": -0.023405273017891304
       },
       "isLocked": false,
       "linkedName": "TrenchRightMidPickup"
@@ -17,15 +17,15 @@
     {
       "anchor": {
         "x": 4.0409759036144575,
-        "y": 0.6474096385542167
+        "y": 0.680192771084337
       },
       "prevControl": {
-        "x": 6.072345375797053,
-        "y": 0.6085936613787519
+        "x": 6.543421686746986,
+        "y": 0.669265060240964
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "StartPosRightTrench"
+      "linkedName": "RightTrenchReturnEndpoint"
     }
   ],
   "rotationTargets": [],
@@ -37,19 +37,6 @@
       "constraints": {
         "maxVelocity": 2.0,
         "maxAcceleration": 2.5,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    },
-    {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 0,
-      "maxWaypointRelativePos": 0.08102633355840647,
-      "constraints": {
-        "maxVelocity": 2.0,
-        "maxAcceleration": 3.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
         "nominalVoltage": 12.0,
@@ -69,7 +56,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 82.50414236027022
+    "rotation": 77.61924307119283
   },
   "reversed": false,
   "folder": "Right Trench Auto",

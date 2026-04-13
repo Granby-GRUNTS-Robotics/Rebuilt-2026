@@ -7,13 +7,7 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Right Trench to Mid Pickup"
+            "name": "MidshotShooterSpinup"
           }
         },
         {
@@ -29,28 +23,10 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Mid Pickup From Right Trench"
+                  "pathName": "Left Midshot to Center Pickup"
                 }
               }
             ]
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Mid Pickup to Right Trench"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "TrenchShotSpinup"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Right Trench Second Run"
           }
         },
         {
@@ -66,22 +42,35 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Right Trench Second Run Pickup"
+                  "pathName": "Left Midshot Center Pickup"
                 }
               }
             ]
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "Right Trench Second Run Return"
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "TimedIntake"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Left Midshot Center Pickup Return"
+                }
+              }
+            ]
           }
         },
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "MidshotShooterSpinup"
           }
         }
       ]

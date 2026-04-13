@@ -7,13 +7,13 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "ShorterTrenchSpinup"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "REVAMPED Left Trench to Mid Pickup"
+            "pathName": "No Delay Right Trench to Midfield"
           }
         },
         {
@@ -29,7 +29,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "REVAMPED Left Pickup From Trench"
+                  "pathName": "No Delay Right Trench Midfield Pickup"
                 }
               }
             ]
@@ -38,7 +38,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "REVAMPED Left Mid Pickup to Trench"
+            "pathName": "No Delay Right Trench Midfield Return"
           }
         },
         {
@@ -50,7 +50,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "REVAMPED Left Trench Second Run"
+            "pathName": "No Delay Right Trench Second Run"
           }
         },
         {
@@ -66,7 +66,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "REVAMPED Left Trench Second Run Pickup"
+                  "pathName": "No Delay Right Trench Second Pickup"
                 }
               }
             ]
@@ -75,7 +75,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "REVAMPED Left Trench Second Run Return"
+            "pathName": "Copy of Right Trench Second Run Return"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "TrenchShotSpinup"
           }
         }
       ]

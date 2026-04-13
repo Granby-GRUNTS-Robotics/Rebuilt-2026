@@ -3,47 +3,33 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.150253012048193,
-        "y": 7.400734939759036
+        "x": 3.9207710843373498,
+        "y": 7.389807228915663
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.590076345324236,
-        "y": 7.492287644157226
+        "x": 5.811654778887304,
+        "y": 7.405520684736091
       },
       "isLocked": false,
       "linkedName": "LeftTrenchStartPos"
     },
     {
       "anchor": {
-        "x": 6.497403708987161,
-        "y": 6.900912981455065
+        "x": 6.02,
+        "y": 6.821566265060242
       },
       "prevControl": {
-        "x": 5.854975903614458,
-        "y": 7.335168674698796
+        "x": 5.653615245533895,
+        "y": 7.539281187997323
       },
       "nextControl": null,
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": "LeftTrenchSecondRunPreIntake"
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [
-    {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.7791563275434243,
-      "maxWaypointRelativePos": 0.9339950372208451,
-      "constraints": {
-        "maxVelocity": 0.75,
-        "maxAcceleration": 3.0,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    }
-  ],
+  "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
@@ -55,11 +41,11 @@
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0.5,
+    "velocity": 1.0,
     "rotation": -90.0
   },
   "reversed": false,
-  "folder": "No Delay Left Trench",
+  "folder": "Left Trench Auto - No Delay",
   "idealStartingState": {
     "velocity": 0,
     "rotation": -85.2363583092737

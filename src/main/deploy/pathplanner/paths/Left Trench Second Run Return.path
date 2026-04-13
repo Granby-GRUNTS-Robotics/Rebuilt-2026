@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.497403708987161,
-        "y": 4.559015691868759
+        "x": 6.018891566265061,
+        "y": 5.076562054208274
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.471526390870184,
-        "y": 7.094992867332382
+        "x": 6.062602409638554,
+        "y": 7.524369283123937
       },
       "isLocked": false,
       "linkedName": "LeftTrenchSecondRunPostPickup"
     },
     {
       "anchor": {
-        "x": 4.150253012048193,
-        "y": 7.400734939759036
+        "x": 3.9207710843373498,
+        "y": 7.389807228915663
       },
       "prevControl": {
-        "x": 6.349825051991132,
-        "y": 7.49130555316845
+        "x": 6.335795180722892,
+        "y": 7.433518072289157
       },
       "nextControl": null,
       "isLocked": false,
@@ -32,10 +32,10 @@
   "constraintZones": [
     {
       "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.6239027683997195,
-      "maxWaypointRelativePos": 0.8372721134368668,
+      "minWaypointRelativePos": 0.35235732009926446,
+      "maxWaypointRelativePos": 0.7612903225806491,
       "constraints": {
-        "maxVelocity": 2.0,
+        "maxVelocity": 1.9,
         "maxAcceleration": 2.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,

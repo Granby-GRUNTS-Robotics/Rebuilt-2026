@@ -1,0 +1,63 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.816614457831325,
+        "y": 4.078710843373494
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 8.018662650602408,
+        "y": 4.187987951807228
+      },
+      "isLocked": false,
+      "linkedName": "LeftMidshotCenterPickup"
+    },
+    {
+      "anchor": {
+        "x": 7.7454698795180725,
+        "y": 5.903638554216868
+      },
+      "prevControl": {
+        "x": 7.7454698795180725,
+        "y": 5.630445783132531
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "LeftMidshotCenterReturn"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.1336099585062264,
+      "rotationDegrees": 38.834722647743966
+    },
+    {
+      "waypointRelativePos": 0.3825726141078808,
+      "rotationDegrees": 80.36422509203764
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.25,
+    "maxAcceleration": 1.75,
+    "maxAngularVelocity": 600.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "Mid Shot Autos",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

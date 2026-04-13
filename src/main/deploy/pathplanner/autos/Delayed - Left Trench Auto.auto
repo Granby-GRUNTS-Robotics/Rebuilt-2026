@@ -11,9 +11,22 @@
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "REVAMPED Right Trench to Mid Pickup"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Left Trench to Mid Pickup"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TimedIntake"
+                }
+              }
+            ]
           }
         },
         {
@@ -21,15 +34,15 @@
           "data": {
             "commands": [
               {
-                "type": "named",
+                "type": "path",
                 "data": {
-                  "name": "TimedIntake"
+                  "pathName": "Left Pickup From Trench"
                 }
               },
               {
-                "type": "path",
+                "type": "named",
                 "data": {
-                  "pathName": "REVAMPED Mid Pickup From Right Trench"
+                  "name": "TimedIntake"
                 }
               }
             ]
@@ -38,7 +51,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "REVAMPED Mid Pickup to Right Trench"
+            "pathName": "Left Mid Pickup to Trench"
           }
         },
         {
@@ -50,7 +63,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "REVAMPED Right Trench Second Run"
+            "pathName": "Left Trench Second Run"
           }
         },
         {
@@ -58,15 +71,15 @@
           "data": {
             "commands": [
               {
-                "type": "named",
+                "type": "path",
                 "data": {
-                  "name": "TimedIntake"
+                  "pathName": "Left Trench Second Run Pickup"
                 }
               },
               {
-                "type": "path",
+                "type": "named",
                 "data": {
-                  "pathName": "REVAMPED Right Trench Second Run Pickup"
+                  "name": "TimedIntake"
                 }
               }
             ]
@@ -75,13 +88,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "REVAMPED Right Trench Second Run Return"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "TrenchShotSpinup"
+            "pathName": "Left Trench Second Run Return"
           }
         }
       ]

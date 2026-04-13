@@ -1,0 +1,93 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "named",
+          "data": {
+            "name": "ShorterTrenchSpinup"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "No Delay Left Trench to Midfield Pickup"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "TimedIntake"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "No Delay Left Trench Midfield Pickup"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "No Delay Left Trench Return From Midfield"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "TrenchShotSpinup"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "No Delay Left Trench To Second Pickup"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "TimedIntake"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "No Delay Left Trench Second Pickup"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "No Delay Left Trench Second Return"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "TrenchShotSpinup"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

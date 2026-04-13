@@ -4,24 +4,24 @@
     {
       "anchor": {
         "x": 4.0409759036144575,
-        "y": 0.6474096385542167
+        "y": 0.680192771084337
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.4901057181651,
-        "y": 0.7638575700806061
+        "x": 6.0844578313253015,
+        "y": 0.42885542168674645
       },
       "isLocked": false,
-      "linkedName": "StartPosRightTrench"
+      "linkedName": "RightTrenchReturnEndpoint"
     },
     {
       "anchor": {
-        "x": 6.368017118402282,
-        "y": 1.3243509272467906
+        "x": 6.018673323823109,
+        "y": 1.1949643366619125
       },
       "prevControl": {
-        "x": 6.2774465049928665,
-        "y": 0.392767475035663
+        "x": 5.953107058762869,
+        "y": 0.7141450595534784
       },
       "nextControl": null,
       "isLocked": false,
@@ -48,7 +48,7 @@
   "folder": "Right Trench Auto",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 82.50414236027022
+    "rotation": 77.61924307119283
   },
   "useDefaultConstraints": true
 }
