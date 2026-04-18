@@ -1,0 +1,89 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.605,
+        "y": 4.0
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 3.254180722891566,
+        "y": 4.373759036144579
+      },
+      "isLocked": false,
+      "linkedName": "HubShotStartpoint"
+    },
+    {
+      "anchor": {
+        "x": 3.605,
+        "y": 5.3463253012048195
+      },
+      "prevControl": {
+        "x": 3.4767396423046946,
+        "y": 5.131734339969571
+      },
+      "nextControl": {
+        "x": 3.8989156626506025,
+        "y": 5.838072289156627
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.095385542168674,
+        "y": 5.543024096385542
+      },
+      "prevControl": {
+        "x": 5.887759036144576,
+        "y": 6.275180722891567
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "PrepBehindHubLeftToRightPickup"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.6149377593361047,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 1.2208436724565768,
+      "maxWaypointRelativePos": 1.554342431761788,
+      "constraints": {
+        "maxVelocity": 1.15,
+        "maxAcceleration": 2.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 1.3,
+    "rotation": -90.0
+  },
+  "reversed": false,
+  "folder": "Midshot Paths",
+  "idealStartingState": {
+    "velocity": 0.0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}

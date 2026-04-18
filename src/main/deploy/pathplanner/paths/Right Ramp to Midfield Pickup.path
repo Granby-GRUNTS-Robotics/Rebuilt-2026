@@ -9,7 +9,7 @@
       "prevControl": null,
       "nextControl": {
         "x": 7.421797056305412,
-        "y": 1.4650234538524833
+        "y": 1.4650234538524831
       },
       "isLocked": false,
       "linkedName": "Right to Middle"
@@ -45,7 +45,7 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": "Mid Shot Autos",
+  "folder": "Midshot Paths",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 90.0

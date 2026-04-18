@@ -20,7 +20,7 @@ public class ShorterTrenchSpinup extends ParallelCommandGroup {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
-        new AutoShooterSpinup(shooter, Constants.Shooter.farShot),
+        new AutoShooterSpinup(shooter, Constants.Shooter.trenchShot),
         new AutoPrepShooter(intake, feeder, carousel)
 
 

@@ -97,19 +97,19 @@ public class RobotContainer {
     CameraServer.startAutomaticCapture(0);
 
 
-       // Register Named Commands
+       // Register Shooter Named Commands
       NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, swerveSubsystem, intake, feeder, carousel));
       NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
       NamedCommands.registerCommand("MidshotShooterSpinup", new MidshotShooterSpinup(shooter, intake, feeder, carousel));
-      
       NamedCommands.registerCommand("ShorterTrenchSpinup", new ShorterTrenchSpinup(shooter, intake, feeder, carousel));
       NamedCommands.registerCommand("TrenchShotSpinup", new TrenchShotSpinup(shooter, intake, feeder, carousel));
 
+      // Register Intake Named Commands
       NamedCommands.registerCommand("AutoKeepIntaking", new AutoKeepIntaking(intake));
       NamedCommands.registerCommand("TimedIntake", new TimedIntake(intake));
 
       // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
-      autoChooser = AutoBuilder.buildAutoChooser(); // Unless changed, robot will drive back slightly & shoot 
+      autoChooser = AutoBuilder.buildAutoChooser("Center Hub Shot"); // Defaults to driving back & shooting 
 
     SmartDashboard.putData("Auto Chooser", autoChooser);
     SmartDashboard.putData("Auto Preview", field);
@@ -180,24 +180,25 @@ public class RobotContainer {
     xboxController.y().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.midShot));
     xboxController.y().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
 
-    xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.farShot));
-    xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
-   
     xboxController.x().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.ladderShot));
     xboxController.x().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
+
+    xboxController.a().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.trenchShot));
+    xboxController.a().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
+   
    
     xboxController.rightTrigger().whileTrue(new PrepShooter(intake, feeder, carousel, Constants.Intake.speedSlow, Constants.Feeder.feederSpeed, Constants.Carousel.carouselSpeed));
-       xboxController.rightTrigger().whileFalse(new PrepShooter(intake, feeder, carousel, 0, 0, 0));
+    xboxController.rightTrigger().whileFalse(new PrepShooter(intake, feeder, carousel, 0, 0, 0));
 
 
-    // Reverse shooter speed (only ran if game pieces are stuck)
+    // Reverse shooter (only ran if game pieces are stuck)
     xboxController.rightBumper().whileTrue(new ShooterSpinupCommand(shooter, swerveSubsystem, Constants.Shooter.reverseShooterSpeed));
     xboxController.rightBumper().whileFalse(new ShooterSpinupCommand(shooter, swerveSubsystem, 0));
 
 
               ///////////////// FEEDER COMMANDS \\\\\\\\\\\\\\\\\
    
-    // Reverse feeder speed (only ran if game pieces are stuck)
+    // Reverse feeder (only ran if game pieces are stuck)
     xboxController.rightBumper().whileTrue(new FeederSpinUp(feeder, Constants.Feeder.feederReverseSpeed));
     xboxController.rightBumper().whileFalse(new FeederSpinUp(feeder, 0));
 
@@ -210,17 +211,17 @@ public class RobotContainer {
     xboxController.leftBumper().whileFalse(new IntakeCommand(intake, 0));
     xboxController.leftBumper().whileFalse(new InstantCommand(() -> Constants.isSlow = false));
 
-    // Reverse intake speed (only ran if game pieces are stuck)
+    // Reverse intake (only ran if game pieces are stuck)
     xboxController.b().whileTrue(new IntakeCommand(intake, Constants.Intake.speedReverse));
     xboxController.b().whileFalse(new IntakeCommand(intake, 0));
 
               ///////////////// CAROUSEL COMMANDS \\\\\\\\\\\\\\\\\
 
-    // Reverse carousel (only ran  if game pieces are stuck)
+    // Reverse carousel (only ran if game pieces are stuck)
     xboxController.rightBumper().whileTrue(new CarouselSpinUp(carousel, Constants.Carousel.carouselReverseSpeed));
     xboxController.rightBumper().whileFalse(new CarouselSpinUp(carousel, 0));
 
-/*            ///////////////// CLIMBER CONTROLS \\\\\\\\\\\\\\\\\
+/*            ///////////////// CLIMBER CONTROLS \\\\\\\\\\\\\\\\\ (rip)
     
    // xboxController.povUp().onTrue(new Extend(climbtilt, climber));
    // xboxController.povUp().onTrue(new InstantCommand(() -> Constants.isSlow = true));

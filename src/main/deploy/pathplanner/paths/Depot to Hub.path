@@ -3,39 +3,39 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.303,
-        "y": 0.5927710843373495
+        "x": 0.6879457917261056,
+        "y": 7.250256776034237
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.552640633862125,
-        "y": 0.5739087018544944
+        "x": 2.0739879518072284,
+        "y": 6.745072289156626
       },
       "isLocked": false,
-      "linkedName": "StartPosRightTrench"
+      "linkedName": "DepotPickupEndpoint"
     },
     {
       "anchor": {
-        "x": 6.820870185449357,
-        "y": 1.2079029957203988
+        "x": 3.5,
+        "y": 4.0
       },
       "prevControl": {
-        "x": 6.6021680923377275,
-        "y": 0.3916956725061361
+        "x": 1.4401807228915664,
+        "y": 5.007566265060241
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Right Trench to Middle"
+      "linkedName": "HubShotEndpoint"
     }
   ],
   "rotationTargets": [],
   "constraintZones": [
     {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.75,
+      "name": "PreShot",
+      "minWaypointRelativePos": 0.9459057071960305,
       "maxWaypointRelativePos": 1.0,
       "constraints": {
-        "maxVelocity": 1.8,
+        "maxVelocity": 0.8,
         "maxAcceleration": 2.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
@@ -55,14 +55,14 @@
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 1.0,
-    "rotation": 90.0
+    "velocity": 0,
+    "rotation": 0.0
   },
   "reversed": false,
-  "folder": "Right Trench Auto - No Delay",
+  "folder": "Depot Pickup Paths",
   "idealStartingState": {
-    "velocity": 0.0,
-    "rotation": 82.50414236027022
+    "velocity": 0.3,
+    "rotation": 85.92320717398924
   },
   "useDefaultConstraints": true
 }

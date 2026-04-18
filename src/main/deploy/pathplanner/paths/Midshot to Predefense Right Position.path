@@ -1,0 +1,73 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.560156626506024,
+        "y": 2.647180722891566
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 3.921970595937826,
+        "y": 2.561424127144507
+      },
+      "isLocked": false,
+      "linkedName": "RightMidshotStartPos"
+    },
+    {
+      "anchor": {
+        "x": 6.914963855421686,
+        "y": 2.6034698795180726
+      },
+      "prevControl": {
+        "x": 4.645103113197203,
+        "y": 2.7888861506483833
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "RightDefensePrep"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.7394190871369278,
+      "rotationDegrees": 40.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.25,
+      "maxWaypointRelativePos": 0.675930521091814,
+      "constraints": {
+        "maxVelocity": 1.2,
+        "maxAcceleration": 2.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 1.3,
+    "rotation": -16.26020470831191
+  },
+  "reversed": false,
+  "folder": "Park Right Midfield Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 50.0
+  },
+  "useDefaultConstraints": true
+}

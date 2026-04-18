@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.018673323823109,
-        "y": 2.9804992867332385
+        "x": 6.264507845934379,
+        "y": 3.174579172610556
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.964034769606243,
-        "y": -0.06833203856796688
+        "x": 6.209869291717512,
+        "y": 0.12574784730935074
       },
       "isLocked": false,
       "linkedName": "Second Run Pickup End"
@@ -59,7 +59,7 @@
     "rotation": 77.61924307119283
   },
   "reversed": false,
-  "folder": "Right Trench Auto",
+  "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0.0,
     "rotation": 90.0

@@ -1,0 +1,68 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.271954350927246,
+        "y": 0.6127246790299581
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.521594984789371,
+        "y": 0.593862296547103
+      },
+      "isLocked": false,
+      "linkedName": "StartPosRightTrench"
+    },
+    {
+      "anchor": {
+        "x": 6.794992867332382,
+        "y": 1.182025677603425
+      },
+      "prevControl": {
+        "x": 6.575035663338087,
+        "y": 0.5221540656205423
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Right Trench to Middle"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.75,
+      "maxWaypointRelativePos": 1.0,
+      "constraints": {
+        "maxVelocity": 1.8,
+        "maxAcceleration": 2.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 1.3,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "Right Trench Paths - No Delay",
+  "idealStartingState": {
+    "velocity": 0.0,
+    "rotation": 81.63411387596751
+  },
+  "useDefaultConstraints": true
+}

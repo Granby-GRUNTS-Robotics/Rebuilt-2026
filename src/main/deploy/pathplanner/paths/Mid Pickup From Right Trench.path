@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.820870185449357,
-        "y": 1.2079029957203988
+        "x": 6.794992867332382,
+        "y": 1.182025677603425
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.825266498682823,
-        "y": 1.6497572548336206
+        "x": 6.799389180565847,
+        "y": 1.6238799367166468
       },
       "isLocked": false,
       "linkedName": "Right Trench to Middle"
     },
     {
       "anchor": {
-        "x": 6.820870185449357,
-        "y": 2.566462196861627
+        "x": 6.794992867332382,
+        "y": 3.7309415121255354
       },
       "prevControl": {
-        "x": 6.82879169587612,
-        "y": 2.307152440472693
+        "x": 6.802914377759144,
+        "y": 3.471631755736601
       },
       "nextControl": null,
       "isLocked": false,
@@ -45,7 +45,7 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": "Right Trench Auto",
+  "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0.0,
     "rotation": 90.0

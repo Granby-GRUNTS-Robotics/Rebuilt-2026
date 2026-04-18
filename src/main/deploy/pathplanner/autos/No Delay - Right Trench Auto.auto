@@ -13,7 +13,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "No Delay Right Trench to Midfield"
+            "pathName": "No Delay - Right Trench to Midfield"
           }
         },
         {
@@ -29,7 +29,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "No Delay Right Trench Midfield Pickup"
+                  "pathName": "No Delay - Midfield Pickup Right"
                 }
               }
             ]
@@ -38,7 +38,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "No Delay Right Trench Midfield Return"
+            "pathName": "No Delay - Midfield to Right Trench"
           }
         },
         {
@@ -50,7 +50,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "No Delay Right Trench Second Run"
+            "pathName": "No Delay - Right Trench to Second Pickup"
           }
         },
         {
@@ -66,7 +66,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "No Delay Right Trench Second Pickup"
+                  "pathName": "No Delay - Second Pickup Right"
                 }
               }
             ]
@@ -75,7 +75,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Copy of Right Trench Second Run Return"
+            "pathName": "No Delay - Second to Right Trench"
           }
         },
         {

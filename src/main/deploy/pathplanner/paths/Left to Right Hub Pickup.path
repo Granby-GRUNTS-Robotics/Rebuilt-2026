@@ -1,0 +1,77 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.095385542168674,
+        "y": 5.543024096385542
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.472506024096386,
+        "y": 3.6634578313253012
+      },
+      "isLocked": false,
+      "linkedName": "PrepBehindHubLeftToRightPickup"
+    },
+    {
+      "anchor": {
+        "x": 5.975180722891566,
+        "y": 2.559759036144578
+      },
+      "prevControl": {
+        "x": 5.789409638554216,
+        "y": 2.9422289156626507
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "PostLeftToRightHubPickup"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.10539419087136669,
+      "rotationDegrees": -97.25
+    },
+    {
+      "waypointRelativePos": 0.37925311203319434,
+      "rotationDegrees": -90.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.04863523573201141,
+      "maxWaypointRelativePos": 0.5707196029776629,
+      "constraints": {
+        "maxVelocity": 1.2,
+        "maxAcceleration": 2.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.0,
+    "rotation": -83.21102542556117
+  },
+  "reversed": false,
+  "folder": "Midshot Paths",
+  "idealStartingState": {
+    "velocity": 1.3,
+    "rotation": -90.0
+  },
+  "useDefaultConstraints": true
+}

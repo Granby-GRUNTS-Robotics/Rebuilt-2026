@@ -3,29 +3,29 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.820870185449357,
-        "y": 1.2079029957203988
+        "x": 3.605,
+        "y": 4.0
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.823789977876704,
-        "y": 1.8531340820673614
+        "x": 3.855,
+        "y": 4.0
       },
       "isLocked": false,
-      "linkedName": "Right Trench to Middle"
+      "linkedName": "HubShotStartpoint"
     },
     {
       "anchor": {
-        "x": 6.820870185449357,
-        "y": 2.566462196861627
+        "x": 3.5,
+        "y": 4.0
       },
       "prevControl": {
-        "x": 6.820275877404461,
-        "y": 2.285123989686443
+        "x": 3.25,
+        "y": 4.0
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "TrenchRightMidPickup"
+      "linkedName": "HubShotEndpoint"
     }
   ],
   "rotationTargets": [],
@@ -33,22 +33,22 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 1.25,
-    "maxAcceleration": 1.75,
+    "maxVelocity": 2.8,
+    "maxAcceleration": 2.8,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0.5,
-    "rotation": 90.0
+    "velocity": 0.0,
+    "rotation": 0.0
   },
   "reversed": false,
-  "folder": "Right Trench Auto - No Delay",
+  "folder": null,
   "idealStartingState": {
-    "velocity": 1.0,
-    "rotation": 90.0
+    "velocity": 0,
+    "rotation": 0.0
   },
   "useDefaultConstraints": false
 }

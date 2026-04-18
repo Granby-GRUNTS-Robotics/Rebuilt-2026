@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.9207710843373498,
-        "y": 7.389807228915663
+        "x": 3.8333493975903608,
+        "y": 7.499084337349398
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.559927710843374,
-        "y": 7.335168674698795
+        "x": 5.4725060240963845,
+        "y": 7.44444578313253
       },
       "isLocked": false,
       "linkedName": "LeftTrenchStartPos"
@@ -59,10 +59,10 @@
     "rotation": -90.0
   },
   "reversed": false,
-  "folder": "Left Trench Auto",
+  "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -85.2363583092737
+    "rotation": -87.39743779750029
   },
   "useDefaultConstraints": true
 }

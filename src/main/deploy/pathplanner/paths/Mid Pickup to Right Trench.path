@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.820870185449357,
-        "y": 2.566462196861627
+        "x": 6.794992867332382,
+        "y": 3.7309415121255354
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.263556932437309,
-        "y": -0.023405273017891304
+        "x": 6.237679614320333,
+        "y": 1.141074042246017
       },
       "isLocked": false,
       "linkedName": "TrenchRightMidPickup"
@@ -59,7 +59,7 @@
     "rotation": 77.61924307119283
   },
   "reversed": false,
-  "folder": "Right Trench Auto",
+  "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0.0,
     "rotation": 90.0

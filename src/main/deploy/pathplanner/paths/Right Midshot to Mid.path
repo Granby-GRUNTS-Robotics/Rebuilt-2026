@@ -37,7 +37,7 @@
       },
       "prevControl": {
         "x": 6.251569186875892,
-        "y": 0.9491298145506415
+        "y": 0.9491298145506413
       },
       "nextControl": null,
       "isLocked": false,
@@ -80,7 +80,7 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": "Mid Shot Autos",
+  "folder": "Midshot Paths",
   "idealStartingState": {
     "velocity": 0.99,
     "rotation": 50.0

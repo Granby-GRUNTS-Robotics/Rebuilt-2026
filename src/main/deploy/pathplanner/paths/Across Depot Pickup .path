@@ -1,0 +1,68 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 0.7735903614457831,
+        "y": 4.952927710843373
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 0.5969156626506024,
+        "y": 6.209614457831325
+      },
+      "isLocked": false,
+      "linkedName": "PreAcrossDepot"
+    },
+    {
+      "anchor": {
+        "x": 0.688,
+        "y": 7.250256776034237
+      },
+      "prevControl": {
+        "x": 0.5878192771084336,
+        "y": 6.6904337349397585
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "DepotPickupEndpoint"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [
+    {
+      "name": "PickupPeriod",
+      "minWaypointRelativePos": 0.1,
+      "maxWaypointRelativePos": 0.4000000000000007,
+      "constraints": {
+        "maxVelocity": 0.5,
+        "maxAcceleration": 0.65,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.3,
+    "rotation": 85.92320717398924
+  },
+  "reversed": false,
+  "folder": "Depot Pickup Paths",
+  "idealStartingState": {
+    "velocity": 0.1,
+    "rotation": 96.07245640720771
+  },
+  "useDefaultConstraints": true
+}

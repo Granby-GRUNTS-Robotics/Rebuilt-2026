@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 0.6750071326676175,
-        "y": 5.063623395149786
+        "x": 6.914963855421686,
+        "y": 2.6034698795180726
       },
       "prevControl": null,
       "nextControl": {
-        "x": 0.4673806266435213,
-        "y": 6.4951535156317135
+        "x": 6.689029395698301,
+        "y": 2.4964482933333105
       },
       "isLocked": false,
-      "linkedName": "PreAcrossDepot"
+      "linkedName": "RightDefensePrep"
     },
     {
       "anchor": {
-        "x": 0.6879457917261056,
-        "y": 7.250256776034237
+        "x": 8.095156626506025,
+        "y": 2.7783132530120476
       },
       "prevControl": {
-        "x": 0.6699998268627112,
-        "y": 6.914004631632053
+        "x": 8.248144578313253,
+        "y": -0.1175301204819279
       },
       "nextControl": null,
       "isLocked": false,
@@ -31,12 +31,12 @@
   "rotationTargets": [],
   "constraintZones": [
     {
-      "name": "PickupPeriod",
-      "minWaypointRelativePos": 0.10024813895782353,
-      "maxWaypointRelativePos": 0.5508684863523495,
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.1,
+      "maxWaypointRelativePos": 0.4,
       "constraints": {
-        "maxVelocity": 0.5,
-        "maxAcceleration": 0.5,
+        "maxVelocity": 1.3,
+        "maxAcceleration": 2.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
         "nominalVoltage": 12.0,
@@ -56,13 +56,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 90.0
+    "rotation": 121.76
   },
   "reversed": false,
-  "folder": "Depot Auto",
+  "folder": "Park Right Midfield Paths",
   "idealStartingState": {
-    "velocity": 0,
-    "rotation": 90.0
+    "velocity": 1.3,
+    "rotation": -16.26020470831191
   },
   "useDefaultConstraints": true
 }

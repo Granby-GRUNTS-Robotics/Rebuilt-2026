@@ -155,8 +155,8 @@ public final class Constants {
 
         public static final double hubShot = 0.52; // 0.65 too far // 0.70 too far // 0.60 works   /*  0.0 m  */
         public static final double midShot = 0.62;  // 1.7 m
-        public static final double ladderShot = 0.74;
-        public static final double farShot = 0.94; //0.95; //1.0;  // 2.1 m
+        public static final double ladderShot = 0.90;
+        public static final double trenchShot = 1; //0.95; //1.0;  // 2.1 m
   
       /*   // Speeds using kVelocity (In RPMs)
         public static final double reverseShooterSpeed = -500;

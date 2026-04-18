@@ -8,8 +8,8 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.993169251959665,
-        "y": 6.556982065898955
+        "x": 6.01375496922097,
+        "y": 6.373788817954067
       },
       "isLocked": false,
       "linkedName": "LeftTrenchSecondRunPreIntake"
@@ -17,11 +17,11 @@
     {
       "anchor": {
         "x": 6.02,
-        "y": 5.076562054208274
+        "y": 4.85660485021398
       },
       "prevControl": {
-        "x": 6.0092418095233295,
-        "y": 6.768627510969414
+        "x": 6.005138357814157,
+        "y": 6.284004545091133
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,21 +33,21 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 1.25,
-    "maxAcceleration": 1.75,
+    "maxVelocity": 1.3,
+    "maxAcceleration": 2.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0,
+    "velocity": 0.8,
     "rotation": -90.0
   },
   "reversed": false,
-  "folder": "Left Trench Auto - No Delay",
+  "folder": "Left Trench Paths - No Delay",
   "idealStartingState": {
-    "velocity": 1.0,
+    "velocity": 1.3,
     "rotation": -90.0
   },
   "useDefaultConstraints": false

@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.264507845934379,
+        "y": 1.05
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.269860888513008,
+        "y": 1.3170726653637672
+      },
+      "isLocked": false,
+      "linkedName": "RightTrenchSecondPickup"
+    },
+    {
+      "anchor": {
+        "x": 6.264507845934379,
+        "y": 3.174579172610556
+      },
+      "prevControl": {
+        "x": 6.260970945734222,
+        "y": 2.7169002938473277
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Second Run Pickup End"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.3,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.8,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "Right Trench Paths - No Delay",
+  "idealStartingState": {
+    "velocity": 1.3,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": false
+}

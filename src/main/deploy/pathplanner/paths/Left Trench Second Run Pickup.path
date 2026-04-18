@@ -16,12 +16,12 @@
     },
     {
       "anchor": {
-        "x": 6.018891566265061,
-        "y": 5.076562054208274
+        "x": 6.02,
+        "y": 4.85660485021398
       },
       "prevControl": {
-        "x": 6.001293186756599,
-        "y": 6.611123825881485
+        "x": 6.002401620491538,
+        "y": 6.391166621887191
       },
       "nextControl": null,
       "isLocked": false,
@@ -45,7 +45,7 @@
     "rotation": -90.0
   },
   "reversed": false,
-  "folder": "Left Trench Auto",
+  "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0.0,
     "rotation": -90.0

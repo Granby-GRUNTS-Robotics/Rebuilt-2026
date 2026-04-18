@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.821022823688416,
-        "y": 5.6713016217298025
+        "x": 6.821003068458723,
+        "y": 5.857554056932489
       },
       "isLocked": false,
       "linkedName": "LeftTrenchPrePickup"
     },
     {
       "anchor": {
-        "x": 6.815,
-        "y": 5.510240963855422
+        "x": 6.817,
+        "y": 4.351997146932953
       },
       "prevControl": {
-        "x": 6.830490303524836,
-        "y": 6.322481531049763
+        "x": 6.8163133954326804,
+        "y": 4.601996204079511
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,21 +33,21 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 1.25,
-    "maxAcceleration": 1.75,
+    "maxVelocity": 1.3,
+    "maxAcceleration": 2.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0.5,
+    "velocity": 0.8,
     "rotation": -90.0
   },
   "reversed": false,
-  "folder": "Left Trench Auto - No Delay",
+  "folder": "Left Trench Paths - No Delay",
   "idealStartingState": {
-    "velocity": 1.0,
+    "velocity": 1.3,
     "rotation": -90.0
   },
   "useDefaultConstraints": false

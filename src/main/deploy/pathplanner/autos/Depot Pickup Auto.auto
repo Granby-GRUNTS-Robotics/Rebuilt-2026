@@ -7,13 +7,13 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "TimedShooterSpinup"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Left Trench to Mid Pickup"
+            "pathName": "Hub to Depot"
           }
         },
         {
@@ -29,7 +29,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Left Pickup From Trench"
+                  "pathName": "Across Depot Pickup "
                 }
               }
             ]
@@ -38,13 +38,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Left Mid Pickup to Trench"
+            "pathName": "Depot to Hub"
           }
         },
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "TimedShooterSpinup"
           }
         }
       ]

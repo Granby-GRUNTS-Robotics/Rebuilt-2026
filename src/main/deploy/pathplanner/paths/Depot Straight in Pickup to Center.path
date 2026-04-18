@@ -72,7 +72,7 @@
     "rotation": 0.0
   },
   "reversed": false,
-  "folder": "Depot Auto",
+  "folder": "Depot Pickup Paths",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 180.0
