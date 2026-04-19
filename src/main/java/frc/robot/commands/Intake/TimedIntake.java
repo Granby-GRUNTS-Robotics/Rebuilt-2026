@@ -13,11 +13,20 @@ import frc.robot.subsystems.Intake;
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
 public class TimedIntake extends SequentialCommandGroup {
   /** Creates a new AutoIntake. */
-  public TimedIntake(Intake intake) {
+  public TimedIntake(Intake intake, double wantedSpeed, double wantedDuration) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
-    new AutoIntakeCommand(intake, Constants.Intake.speedFull)
+    new AutoIntakeCommand(intake, wantedSpeed, wantedDuration)
+    
+    );
+  }
+
+    public TimedIntake(Intake intake, double wantedSpeed) {
+    // Add your commands in the addCommands() call, e.g.
+    // addCommands(new FooCommand(), new BarCommand());
+    addCommands(
+    new AutoIntakeCommand(intake, wantedSpeed)
     
     );
   }

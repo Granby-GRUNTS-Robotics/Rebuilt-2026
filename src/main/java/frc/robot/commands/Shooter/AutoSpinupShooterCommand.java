@@ -9,16 +9,32 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Shooter;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class TrenchShot extends Command {
+public class AutoSpinupShooterCommand extends Command {
   Shooter shooter;
   double speed;
   Timer timer;
+
+  double spinupDuration;
+  boolean timeDuration;
   /** Creates a new ShooterCommand. */
-  public TrenchShot(Shooter shooter, double speed) {
+  public AutoSpinupShooterCommand(Shooter shooter, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.shooter = shooter;
     this.speed = speed;
     
+    timeDuration = false;
+
+    addRequirements(shooter);
+  }
+
+    public AutoSpinupShooterCommand(Shooter shooter, double speed, double shooterSpinupDuration) {
+    // Use addRequirements() here to declare subsystem dependencies.
+    this.shooter = shooter;
+    this.speed = speed;
+    
+    timeDuration = true;
+    this.spinupDuration = shooterSpinupDuration;
+
     addRequirements(shooter);
   }
 
@@ -27,7 +43,10 @@ public class TrenchShot extends Command {
   public void initialize() {
     timer = new Timer();
     timer.reset();
-    timer.start();
+
+    if(timeDuration) {
+      timer.start();
+    }
   }
 
   // Called every time the scheduler runs while the command is scheduled.
@@ -40,13 +59,21 @@ public class TrenchShot extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-     shooter.setShooterDuty(0);
+     
+    if(timeDuration) {
+      shooter.setShooterDuty(0);
+    }
 
   }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return timer.get() > 4;
+    if(timeDuration) {
+    return timer.get() > spinupDuration;
+    }
+    else {
+      return false;
+    }
   }
 }

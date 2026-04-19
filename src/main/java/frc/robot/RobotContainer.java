@@ -4,6 +4,9 @@
 
 package frc.robot;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import frc.robot.commands.MatchCountdown;
 import frc.robot.commands.SwerveJoystickCmd;
 import frc.robot.subsystems.SwerveSubsystem;
@@ -12,18 +15,14 @@ import frc.robot.subsystems.Feeder;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.LimeLight;
 import frc.robot.subsystems.Shooter;
+
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Feeder.FeederSpinUp;
-import frc.robot.commands.Intake.TimedIntake;
-import frc.robot.commands.Intake.AutoKeepIntaking;
+import frc.robot.commands.Intake.AutoIntakeCommand;
 import frc.robot.commands.Intake.IntakeCommand;
-import frc.robot.commands.Shooter.AutoShoot;
-import frc.robot.commands.Shooter.MidshotShooterSpinup;
 import frc.robot.commands.Shooter.PrepShooter;
 import frc.robot.commands.Shooter.ShooterSpinupCommand;
-import frc.robot.commands.Shooter.ShorterTrenchSpinup;
-import frc.robot.commands.Shooter.TimedShooterSpinup;
-import frc.robot.commands.Shooter.TrenchShotSpinup;
+import frc.robot.commands.Shooter.AutoShooterSpinup;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -32,6 +31,8 @@ import com.pathplanner.lib.commands.PathPlannerAuto;
 import com.pathplanner.lib.path.PathPlannerPath;
 
 import edu.wpi.first.cameraserver.CameraServer;
+import edu.wpi.first.hal.AllianceStationID;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -44,14 +45,6 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.math.geometry.Pose2d;
 
-import java.util.ArrayList;
-import java.util.List;
-/**
- * This class is where the bulk of the robot should be declared. Since Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
- * subsystems, commands, and trigger mappings) should be declared here.
- */
 
 public class RobotContainer {
   public final SwerveSubsystem swerveSubsystem = new SwerveSubsystem(); 
@@ -59,57 +52,59 @@ public class RobotContainer {
   public static final LimeLight limeLight3g  = new LimeLight(Constants.Vision.limelightName3g);
 
   public static Shooter shooter = new Shooter();
-//  public static Climber climber = new Climber();
- // public static ClimbTilt climbtilt = new ClimbTilt();
   public static Intake intake = new Intake();
   public static Carousel carousel = new Carousel();
   public static Feeder feeder = new Feeder();
-  //public static Foot foot = new Foot(); // rip footer
 
   
-  // Xbox controller
+  // Xbox Controller Init
   private final static CommandXboxController xboxController = new CommandXboxController(0);
   private static final GenericHID hid = xboxController.getHID();
 
-  // Joystick
+  // Joystick Init
   public static final Joystick BUTTON_JOYSTICK = new Joystick(1);
 
   // Create joystick buttons
- // private static JoystickButton JoyClimb;
-//  private static JoystickButton JoyTilt;
+    // private static JoystickButton JoyClimb;
 
 
   private final SendableChooser<Command> autoChooser;
 
   private final Field2d field = new Field2d();
   private String lastAuto = "";
-  /** The container for the robot. Contains subsystems, OI devices, and commands. */
+
   public RobotContainer() {
 
     swerveSubsystem.setDefaultCommand(new SwerveJoystickCmd(swerveSubsystem, xboxController, Constants.isFieldCentric));
 
-
-   // JoyClimb = new JoystickButton(BUTTON_JOYSTICK, 1);
-
-   // JoyTilt = new JoystickButton(BUTTON_JOYSTICK, 2);
+    // Assign joystick button
+      // JoyClimb = new JoystickButton(BUTTON_JOYSTICK, 1);
 
 
     CameraServer.startAutomaticCapture(0);
 
 
-       // Register Shooter Named Commands
-      NamedCommands.registerCommand("AutoShoot", new AutoShoot(shooter, swerveSubsystem, intake, feeder, carousel));
-      NamedCommands.registerCommand("TimedShooterSpinup", new TimedShooterSpinup(shooter, intake, feeder, carousel));
-      NamedCommands.registerCommand("MidshotShooterSpinup", new MidshotShooterSpinup(shooter, intake, feeder, carousel));
-      NamedCommands.registerCommand("ShorterTrenchSpinup", new ShorterTrenchSpinup(shooter, intake, feeder, carousel));
-      NamedCommands.registerCommand("TrenchShotSpinup", new TrenchShotSpinup(shooter, intake, feeder, carousel));
+        // Register Shooter Named Commands for PathPlanner
+      NamedCommands.registerCommand("SustainedHubShot", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.hubShot));
+      NamedCommands.registerCommand("FullHopperHubShot", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.hubShot, 4));
+      NamedCommands.registerCommand("ShootHubPreload", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.hubShot, 2.7));
 
-      // Register Intake Named Commands
-      NamedCommands.registerCommand("AutoKeepIntaking", new AutoKeepIntaking(intake));
-      NamedCommands.registerCommand("TimedIntake", new TimedIntake(intake));
+      NamedCommands.registerCommand("SustainedRampShot", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.midShot));
+      NamedCommands.registerCommand("FullHopperRampShot", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.midShot, 4));
+      NamedCommands.registerCommand("ShootRampshotPreload", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.midShot, 2.7));
 
-      // This Should populate with all Autos (*.auto files) in deploy/pathplanner/autos directory. No need to populate here.
-      autoChooser = AutoBuilder.buildAutoChooser("Center Hub Shot"); // Defaults to driving back & shooting 
+      NamedCommands.registerCommand("FullHopperTrenchShot", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.trenchShot, 4));
+      NamedCommands.registerCommand("ShootTrenchShotPreload", new AutoShooterSpinup(shooter, intake, feeder, carousel, Constants.Shooter.trenchShot, 2.7));
+
+        // Register Intake Commands for PathPlanner
+      NamedCommands.registerCommand("SustainedIntake", new AutoIntakeCommand(intake, Constants.Intake.speedFull));
+      NamedCommands.registerCommand("TrenchPickup", new AutoIntakeCommand(intake, Constants.Intake.speedFull, 4.0));
+      NamedCommands.registerCommand("MidfieldPickup", new AutoIntakeCommand(intake, Constants.Intake.speedFull, 2.7));
+
+
+      // Automatically populates AutoChooser with all Autos (*.auto files) found in "deploy/pathplanner/autos" directory
+      autoChooser = AutoBuilder.buildAutoChooser(); // Defaults to Commands.none() on robot startup
+      
 
     SmartDashboard.putData("Auto Chooser", autoChooser);
     SmartDashboard.putData("Auto Preview", field);
@@ -119,7 +114,7 @@ public class RobotContainer {
     // Configure the trigger bindings
      configureBindings();
     
-     // start countdown
+     // Start Match Timer
      CommandScheduler.getInstance().schedule(new MatchCountdown(hid));
   }
   
@@ -264,6 +259,23 @@ public class RobotContainer {
         System.out.println("Auto preview failed: " + autoName);
     }
 }
+
+    public String trenchShotAutoSelect() {
+      DriverStation.getRawAllianceStation();
+
+        if((DriverStation.getRawAllianceStation().equals(AllianceStationID.Blue1) || 
+            DriverStation.getRawAllianceStation().equals(AllianceStationID.Red3))) {
+          return "No Delay - Right Trench Auto";
+      }
+      else if ((DriverStation.getRawAllianceStation().equals(AllianceStationID.Blue3) || 
+                DriverStation.getRawAllianceStation().equals(AllianceStationID.Red1))) {
+          return "No Delay - Left Trench Auto";
+      }
+
+      else {
+          return "Center Hub Shot";
+      }
+    }
 
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous

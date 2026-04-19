@@ -13,23 +13,43 @@ public class AutoIntakeCommand extends Command {
   Intake intake;
   double speed = 0.0;
   Timer timer;
+  double spinupDuration;
 
-    boolean active;
+  boolean timeIntake;
+
   /** Creates a new Intake. */
-  public AutoIntakeCommand(Intake intake, double speed) {
+  public AutoIntakeCommand(Intake intake, double intakeSpeed, double intakeDuration) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.intake = intake;
-    this.speed = speed;
+    this.speed = intakeSpeed;
     
+    timeIntake = true;
+    this.spinupDuration = intakeDuration;
+
     addRequirements(intake);
   }
+
+  public AutoIntakeCommand(Intake intake, double intakeSpeed) {
+    this.intake = intake;
+    this.speed = intakeSpeed;
+
+    timeIntake = false;
+
+    addRequirements(intake);
+
+  }
+
+
 
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
     timer = new Timer();
     timer.reset();
-    timer.start();
+
+    if(timeIntake) {
+      timer.start();
+    }
 
   }
 
@@ -44,13 +64,20 @@ public class AutoIntakeCommand extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    intake.setIntakeSpeed(0);
+    if(timeIntake) {
+      intake.setIntakeSpeed(0);
+   
+    }
 
   }
   
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return timer.get() > 2.7;
-  }
+    if(timeIntake) {
+        return timer.get() > spinupDuration;
+    }
+    else {
+      return false;
+    }  }
 }

@@ -19,14 +19,23 @@ import frc.robot.subsystems.Intake;
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
 public class AutoPrepShooter extends ParallelCommandGroup {
   /** Creates a new AimShooter. */
-  public AutoPrepShooter(Intake intake, Feeder feeder, Carousel carousel) {
-    // Add your commands in the addCommands() call, e.g.
-    // addCommands(new FooCommand(), new BarCommand());
+  public AutoPrepShooter(Intake intake, Feeder feeder, Carousel carousel, 
+                         double intakeSpeed, double feederSpeed, double carouselSpeed) {
     addCommands(
         
-        new AutoIntakeCommand(intake, Constants.Intake.speedSlow),
-        new AutoFeederSpinUp(feeder, Constants.Feeder.feederSpeed),
-        new AutoCarouselSpinUp(carousel, Constants.Carousel.carouselSpeed)
+        new AutoIntakeCommand(intake, intakeSpeed),
+        new AutoFeederSpinUp(feeder, feederSpeed),
+        new AutoCarouselSpinUp(carousel, carouselSpeed)
+
+    );
+  }
+
+    public AutoPrepShooter(Intake intake, Feeder feeder, Carousel carousel, double intakeSpeed, double feederSpeed, double carouselSpeed, double spinupDuration) {
+    addCommands(
+        
+        new AutoIntakeCommand(intake, intakeSpeed, spinupDuration),
+        new AutoFeederSpinUp(feeder, feederSpeed, spinupDuration),
+        new AutoCarouselSpinUp(carousel, carouselSpeed, spinupDuration)
 
     );
   }

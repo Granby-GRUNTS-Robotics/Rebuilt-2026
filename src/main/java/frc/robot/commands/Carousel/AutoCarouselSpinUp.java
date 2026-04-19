@@ -8,22 +8,45 @@ import frc.robot.subsystems.Carousel;
 public class AutoCarouselSpinUp extends Command {
   /** Creates a new IntakeSlowCommand. */
   Carousel carousel;
-  double speed = 0.0;
+  double speed;
   Timer timer;
 
+  double spinupDuration;
+  boolean timeDuration;
   public AutoCarouselSpinUp(Carousel carousel, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.carousel = carousel;
     this.speed = speed;
 
+
+    timeDuration = false;
+
     addRequirements(carousel);
   }
+
+    public AutoCarouselSpinUp(Carousel carousel, double speed, double spinupDuration) {
+    // Use addRequirements() here to declare subsystem dependencies.
+    this.carousel = carousel;
+    this.speed = speed;
+
+
+    timeDuration = true;
+    this.spinupDuration = spinupDuration;
+
+
+    addRequirements(carousel);
+  }
+
+
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
     timer = new Timer();
     timer.reset();
-    timer.start();
+
+    if(timeDuration) {
+      timer.start();
+    }
 
   }
 
@@ -38,12 +61,21 @@ public class AutoCarouselSpinUp extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    carousel.setCarouselSpeed(0);
+    if(timeDuration) {
+          carousel.setCarouselSpeed(0);
+
+    }
   }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return timer.get() > 2.7;
+    if(timeDuration) {
+        return timer.get() > spinupDuration;
+    }
+    
+    else {
+      return false;
+    }
   }
 }

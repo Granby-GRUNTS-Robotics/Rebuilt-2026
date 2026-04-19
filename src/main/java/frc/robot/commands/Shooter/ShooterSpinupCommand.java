@@ -17,10 +17,7 @@ public class ShooterSpinupCommand extends Command {
 
 
   /** Creates a new ShooterCommand. */
-  public ShooterSpinupCommand(
-    Shooter shooter,
-    SwerveSubsystem swerve,
-    double speed) {
+  public ShooterSpinupCommand(Shooter shooter, SwerveSubsystem swerve, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.shooter = shooter;
     this.speed = speed;

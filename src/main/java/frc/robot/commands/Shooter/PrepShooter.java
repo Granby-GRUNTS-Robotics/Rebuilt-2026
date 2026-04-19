@@ -19,30 +19,12 @@ import frc.robot.subsystems.Intake;
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
 public class PrepShooter extends SequentialCommandGroup {
   /** Creates a new AimShooter. */
-  public PrepShooter(Intake intake, Feeder feeder, Carousel carousel, double intakeSpeed, double feederSpeed, double carouselSpeed) {
+  public PrepShooter(Intake intake, Feeder feeder, Carousel carousel, 
+                     double intakeSpeed, double feederSpeed, double carouselSpeed) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
-    
-            
-/*    ParallelCommandGroup  
-        new FaceTag(swervesubsystem, limelight3g),
-      
-      new ParallelCommandGroup(
-        new LimeRegAim(shooter, limelight3g, Constants.Shooter.speed),
 
-        new SpinUpFeederDutyCycle(shooter, Constants.FeederConstants.feederSpeedDutyCycle, true)  
-      ),
-
-       value 1 = vibrate 
-       value 0 = stop vibrating
-       
-      new InstantCommand(() -> RobotContainer.hid.setRumble(GenericHID.RumbleType.kBothRumble, 1)),
-      new InstantCommand(() -> RobotContainer.hid.setRumble(GenericHID.RumbleType.kBothRumble, 0)),
-
-*/
-
-      
       new ParallelCommandGroup(
         new IntakeCommand(intake, intakeSpeed),
         new FeederSpinUp(feeder, feederSpeed),

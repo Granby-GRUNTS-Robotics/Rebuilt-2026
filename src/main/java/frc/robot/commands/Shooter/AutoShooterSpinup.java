@@ -4,49 +4,64 @@
 
 package frc.robot.commands.Shooter;
 
-import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
+
+import frc.robot.subsystems.Feeder;
+import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Shooter;
+import frc.robot.subsystems.Carousel;
+import frc.robot.Constants;
 
-/* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class AutoShooterSpinup extends Command {
-  Shooter shooter;
-  double speed;
-  Timer timer;
-  /** Creates a new ShooterCommand. */
-  public AutoShooterSpinup(Shooter shooter, double speed) {
-    // Use addRequirements() here to declare subsystem dependencies.
-    this.shooter = shooter;
-    this.speed = speed;
+public class AutoShooterSpinup extends ParallelCommandGroup {
+  /** Creates a new TimedShooterSpinup. */
+  public AutoShooterSpinup(
+      Shooter shooter,
+      Intake intake,
+      Feeder feeder,
+      Carousel carousel,
+      double shooterSpeed,
+      double spinupDuration) {
+
+    // Add your commands in the addCommands() call, e.g.
+    // addCommands(new FooCommand(), new BarCommand());
+      addCommands(
+        new AutoSpinupShooterCommand(shooter, shooterSpeed, spinupDuration),
+
+        new AutoPrepShooter(
+            intake,
+            feeder,
+            carousel,
+            Constants.Intake.speedReverse,
+            Constants.Feeder.feederSpeed,
+            Constants.Carousel.carouselSpeed,
+
+            spinupDuration
+          )
+        );
+      }
+
+  public AutoShooterSpinup(
+      Shooter shooter,
+      Intake intake,
+      Feeder feeder,
+      Carousel carousel,
+
+      double shooterSpeed
+    ) {
+
+    // Add your commands in the addCommands() call
+    addCommands(
+        new AutoSpinupShooterCommand(shooter, shooterSpeed),
+
+          new AutoPrepShooter(
+            intake,
+            feeder,
+            carousel,
+            Constants.Intake.speedReverse,
+            Constants.Feeder.feederSpeed,
+            Constants.Carousel.carouselSpeed
+          )
+    );
     
-    addRequirements(shooter);
-  }
-
-  // Called when the command is initially scheduled.
-  @Override
-  public void initialize() {
-    timer = new Timer();
-    timer.reset();
-    timer.start();
-  }
-
-  // Called every time the scheduler runs while the command is scheduled.
-  @Override
-  public void execute() {
-    shooter.setShooterDuty(speed);
-
-  }
-
-  // Called once the command ends or is interrupted.
-  @Override
-  public void end(boolean interrupted) {
-     shooter.setShooterDuty(0);
-
-  }
-
-  // Returns true when the command should end.
-  @Override
-  public boolean isFinished() {
-    return timer.get() > 2.7;
   }
 }

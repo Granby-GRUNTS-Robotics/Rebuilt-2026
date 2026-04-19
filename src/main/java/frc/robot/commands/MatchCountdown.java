@@ -13,7 +13,6 @@ public class MatchCountdown extends Command {
     this.hid = hid;
   }
 
-
   @Override
   public void initialize() {
     System.out.println("----------- Match Countdown Started -----------");
@@ -22,22 +21,25 @@ public class MatchCountdown extends Command {
   @Override
   public void execute() {
     double matchTime = DriverStation.getMatchTime();
+
     int minutes = (int) matchTime / 60;
     int seconds = (int) matchTime % 60;
 
     SmartDashboard.putNumber("Raw Match Time", matchTime);
 
     if (matchTime < 0) {
-      SmartDashboard.putString("Match Countdown", "Waiting for FMS / Practice Timer");
+      SmartDashboard.putString("Match Countdown", "| Waiting for FMS or Practice Timer |");
       SmartDashboard.putBoolean("Endgame", false);
       hid.setRumble(GenericHID.RumbleType.kBothRumble, 0);
+
       return;
     }
 
     if (DriverStation.isDisabled()) {
-      SmartDashboard.putString("Match Countdown", "Disabled");
+      SmartDashboard.putString("Match Countdown", "Robot Disabled");
       SmartDashboard.putBoolean("Endgame", false);
       hid.setRumble(GenericHID.RumbleType.kBothRumble, 0);
+
       return;
     }
 
@@ -52,19 +54,23 @@ public class MatchCountdown extends Command {
       if (matchTime <= 30) {
         SmartDashboard.putString("Match Countdown", String.format("Endgame Period: %d:%02d", minutes, seconds));
       }
+
       else {
         SmartDashboard.putString("Match Countdown", String.format("TeleOp Period: %d:%02d", minutes, seconds));
       }
 
     }
+
     else {
       SmartDashboard.putString("Match Countdown", "Test Mode Enabled");
       SmartDashboard.putBoolean("Endgame", false);
       hid.setRumble(GenericHID.RumbleType.kBothRumble, 0);
+
       return;
     }
 
     startWarningRumbles(matchTime);
+
   }
 
   @Override
@@ -76,14 +82,19 @@ public class MatchCountdown extends Command {
   public void startWarningRumbles(double timeRemaining) {
     int timeLeft = (int) Math.ceil(timeRemaining);
 
-    boolean endgameStartRumble = timeRemaining <= 30 && timeRemaining >= 25;
-    boolean endgameHalfRumble = timeLeft <= 15 && timeLeft >= 13;
-    boolean endgameEndRumble = timeLeft <= 5 && timeLeft >= 1;
+    if (DriverStation.isTeleopEnabled()) {
+      boolean endgameStartRumble = timeLeft <= 30 && timeLeft >= 27;
+      boolean endgameHalfRumble = timeLeft <= 15 && timeLeft >= 13;
+      boolean endgameEndRumble = timeLeft <= 5 && timeLeft >= 1;
 
-    boolean rumbleEnabled = endgameStartRumble || endgameHalfRumble || endgameEndRumble;
+      boolean rumbleEnabled = endgameStartRumble || endgameHalfRumble || endgameEndRumble;
+      hid.setRumble(GenericHID.RumbleType.kBothRumble, rumbleEnabled ? 1.0 : 0.0);
+    } 
+    else {
+      hid.setRumble(GenericHID.RumbleType.kBothRumble, 0.0);
+    }
 
-    hid.setRumble(GenericHID.RumbleType.kBothRumble, rumbleEnabled ? 1.0 : 0.0);
-}
+  }
 
   @Override
   public boolean isFinished() {
