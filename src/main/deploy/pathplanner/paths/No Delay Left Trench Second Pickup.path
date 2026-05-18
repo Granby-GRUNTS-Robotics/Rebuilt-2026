@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.02,
-        "y": 6.815
+        "x": 6.344986979166667,
+        "y": 6.764988642939815
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.01375496922097,
-        "y": 6.373788817954067
+        "x": 6.3387419483876375,
+        "y": 6.323777460893882
       },
       "isLocked": false,
       "linkedName": "LeftTrenchSecondRunPreIntake"
     },
     {
       "anchor": {
-        "x": 6.02,
-        "y": 4.85660485021398
+        "x": 6.344986979166667,
+        "y": 4.815043619791667
       },
       "prevControl": {
-        "x": 6.005138357814157,
-        "y": 6.284004545091133
+        "x": 6.330125336980824,
+        "y": 6.24244331466882
       },
       "nextControl": null,
       "isLocked": false,
@@ -47,7 +47,7 @@
   "reversed": false,
   "folder": "Left Trench Paths - No Delay",
   "idealStartingState": {
-    "velocity": 1.3,
+    "velocity": 1.25,
     "rotation": -90.0
   },
   "useDefaultConstraints": false

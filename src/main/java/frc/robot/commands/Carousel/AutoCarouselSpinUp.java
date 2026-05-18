@@ -10,29 +10,35 @@ public class AutoCarouselSpinUp extends Command {
   Carousel carousel;
   double speed;
   Timer timer;
-
   double spinupDuration;
   boolean timeDuration;
+
+
+/*
+  * Creates a new Feeder Command
+  * runs the feeder for a specified duration
+*/
+    public AutoCarouselSpinUp(Carousel carousel, double speed, double spinupDuration) {
+    // Use addRequirements() here to declare subsystem dependencies.
+    this.carousel = carousel;
+    this.speed = speed;
+    timeDuration = true;
+    this.spinupDuration = spinupDuration;
+
+
+    addRequirements(carousel);
+  }
+
+/*
+ * Creates a new Carousel Command
+ * runs the remaining duration of the autonomous period
+*/
   public AutoCarouselSpinUp(Carousel carousel, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.carousel = carousel;
     this.speed = speed;
 
-
     timeDuration = false;
-
-    addRequirements(carousel);
-  }
-
-    public AutoCarouselSpinUp(Carousel carousel, double speed, double spinupDuration) {
-    // Use addRequirements() here to declare subsystem dependencies.
-    this.carousel = carousel;
-    this.speed = speed;
-
-
-    timeDuration = true;
-    this.spinupDuration = spinupDuration;
-
 
     addRequirements(carousel);
   }

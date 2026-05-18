@@ -6,7 +6,6 @@ package frc.robot.commands.Shooter;
 
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 
-import frc.robot.Constants;
 import frc.robot.commands.Carousel.AutoCarouselSpinUp;
 import frc.robot.commands.Feeder.AutoFeederSpinUp;
 import frc.robot.commands.Intake.AutoIntakeCommand;
@@ -18,24 +17,33 @@ import frc.robot.subsystems.Intake;
 // information, see:
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
 public class AutoPrepShooter extends ParallelCommandGroup {
-  /** Creates a new AimShooter. */
-  public AutoPrepShooter(Intake intake, Feeder feeder, Carousel carousel, 
-                         double intakeSpeed, double feederSpeed, double carouselSpeed) {
-    addCommands(
-        
-        new AutoIntakeCommand(intake, intakeSpeed),
-        new AutoFeederSpinUp(feeder, feederSpeed),
-        new AutoCarouselSpinUp(carousel, carouselSpeed)
 
-    );
-  }
-
-    public AutoPrepShooter(Intake intake, Feeder feeder, Carousel carousel, double intakeSpeed, double feederSpeed, double carouselSpeed, double spinupDuration) {
+  /*
+    * Creates a new PrepShooter command
+    * runs the intake, feeder, and carousel for a specified duration
+  */
+    public AutoPrepShooter(Intake intake, Feeder feeder, Carousel carousel, 
+        double intakeSpeed, double feederSpeed, double carouselSpeed, double spinupDuration) {
     addCommands(
         
         new AutoIntakeCommand(intake, intakeSpeed, spinupDuration),
         new AutoFeederSpinUp(feeder, feederSpeed, spinupDuration),
         new AutoCarouselSpinUp(carousel, carouselSpeed, spinupDuration)
+
+    );
+  }
+
+  /*
+    * Creates a new PrepShooter Command
+    * runs the remaining duration of the autonomous period
+  */
+  public AutoPrepShooter(Intake intake, Feeder feeder, Carousel carousel,
+      double intakeSpeed, double feederSpeed, double carouselSpeed) {
+    addCommands(
+
+        new AutoIntakeCommand(intake, intakeSpeed),
+        new AutoFeederSpinUp(feeder, feederSpeed),
+        new AutoCarouselSpinUp(carousel, carouselSpeed)
 
     );
   }

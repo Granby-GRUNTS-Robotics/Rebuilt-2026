@@ -6,7 +6,7 @@ package frc.robot.commands;
 
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.math.kinematics.SwerveModuleState;
+import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -17,7 +17,7 @@ import frc.robot.subsystems.SwerveSubsystem;
 public class SwerveJoystickCmd extends Command {
   /** Creates a new SwerveJoystickCmd. */
   private final SwerveSubsystem swerveSubsystem;
-  private final boolean fieldOrientedFunction;
+  private boolean fieldOrientedFunction;
   ////XboxController xbox;  //TCXbox
   CommandXboxController xbox;  //TCXbox
 
@@ -37,7 +37,7 @@ public class SwerveJoystickCmd extends Command {
     // Use addRequirements() here to declare subsystem dependencies.
       
     this.swerveSubsystem = swerveSubsystem;
-    this.fieldOrientedFunction = Constants.isFieldCentric;
+    this.fieldOrientedFunction = fieldOrientedFunction;
     this.xbox = xboxController;
     this.xLimiter = new SlewRateLimiter(Constants.MAX_SPEED_MPS);
     this.yLimiter = new SlewRateLimiter(Constants.MAX_ANGULAR_SPEED_PER_SEC * .6);
@@ -64,13 +64,20 @@ public class SwerveJoystickCmd extends Command {
       double ySpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftX(), 0.13);
       double xSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getLeftY(), 0.13);
 
-      double directionSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getRightX(), 0.1);
-      
+      double directionSpeed = RobotContainer.Buttons.getWithDeadZone(-xbox.getRawAxis(2), 0.13);
+
     // Set joystick locking deadzone
     double lockDeadband = 0.16;
     boolean driverTryingToMove = Math.abs(xSpeed) > lockDeadband || Math.abs(ySpeed) > lockDeadband || Math.abs(directionSpeed) > lockDeadband;  
+   
+    boolean shouldLockForShooting;
     
-    boolean shouldLockForShooting = xbox.leftTrigger().getAsBoolean();
+    if(RobotBase.isSimulation()) {
+       shouldLockForShooting = false; 
+    }
+    else {
+      shouldLockForShooting = xbox.leftTrigger().getAsBoolean();
+    }
 
     boolean shootingLockActive = shouldLockForShooting && !driverTryingToMove;
 
@@ -98,9 +105,10 @@ public class SwerveJoystickCmd extends Command {
       directionSpeed = turnLimiter.calculate(directionSpeed) * maxAngularRPS;
   
       if (Math.abs(xSpeed) + Math.abs(ySpeed) > .01)
-          directionSpeed = (directionSpeed * 2 - swerveSubsystem.getZSpeed());
-  
+          //directionSpeed = (directionSpeed * 2 - swerveSubsystem.getZSpeed());
+          directionSpeed = turnLimiter.calculate(directionSpeed) * maxAngularRPS;
       if (Constants.isSlow == true) {
+        
           xSpeed /= 1.3;
           ySpeed /= 1.3;
           directionSpeed /= 2.5;
@@ -118,10 +126,10 @@ public class SwerveJoystickCmd extends Command {
   
       ChassisSpeeds chassisSpeeds;
 
-      SmartDashboard.putBoolean("Field Centric Enabled", Constants.isFieldCentric);
+      SmartDashboard.putBoolean("Field Centric Enabled", fieldOrientedFunction);
       SmartDashboard.putBoolean("Slow Mode Enabled", Constants.isSlow);
 
-      if (Constants.isFieldCentric) {
+      if (fieldOrientedFunction) {
           chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(xSpeed, ySpeed, directionSpeed, swerveSubsystem.getRotation2d());
   
           SmartDashboard.putNumber("xSpeed", xSpeed);
@@ -132,9 +140,7 @@ public class SwerveJoystickCmd extends Command {
           chassisSpeeds = new ChassisSpeeds(xSpeed, ySpeed, directionSpeed);
       }
   
-      SwerveModuleState[] moduleStates = Constants.DRIVE_KINEMATICS.toSwerveModuleStates(chassisSpeeds);
-  
-      swerveSubsystem.setModuleStates(moduleStates);
+      swerveSubsystem.driveRobotRelative(chassisSpeeds);
   }
 
   // Called once the command ends or is interrupted.

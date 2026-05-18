@@ -14,9 +14,13 @@ public class AutoFeederSpinUp extends Command {
   Feeder feeder;
   double speed;
   Timer timer;
-
   double spinupDuration;
   boolean timeDuration;
+
+/*
+  * Creates a new Feeder Command
+  * runs the feeder for a specified duration
+*/
   public AutoFeederSpinUp(Feeder feeder, double speed, double feederSpinupDuration) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.feeder = feeder;
@@ -28,6 +32,10 @@ public class AutoFeederSpinUp extends Command {
     addRequirements(feeder);
   }
 
+/*
+  * Creates a new Feeder Command
+  * runs the remaining duration of the autonomous period
+ */
     public AutoFeederSpinUp(Feeder feeder, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.feeder = feeder;

@@ -7,7 +7,13 @@
         {
           "type": "named",
           "data": {
-            "name": "ShorterTrenchSpinup"
+            "name": "ShootTrenchShotPreload"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Right Trench to Mid Pickup"
           }
         },
         {
@@ -17,26 +23,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "TimedIntake"
-                }
-              },
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Right Trench to Mid Pickup"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "parallel",
-          "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "TimedIntake"
+                  "name": "TrenchPickup"
                 }
               },
               {
@@ -57,7 +44,7 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "FullHopperTrenchShot"
           }
         },
         {
@@ -73,7 +60,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "TimedIntake"
+                  "name": "MidfieldPickup"
                 }
               },
               {
@@ -94,7 +81,7 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "FullHopperTrenchShot"
           }
         }
       ]

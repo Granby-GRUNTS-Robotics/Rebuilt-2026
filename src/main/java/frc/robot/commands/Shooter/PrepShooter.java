@@ -5,8 +5,6 @@
 package frc.robot.commands.Shooter;
 
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
-import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import frc.robot.Constants;
 import frc.robot.commands.Carousel.CarouselSpinUp;
 import frc.robot.commands.Feeder.FeederSpinUp;
 import frc.robot.commands.Intake.IntakeCommand;
@@ -17,20 +15,17 @@ import frc.robot.subsystems.Intake;
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more
 // information, see:
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
-public class PrepShooter extends SequentialCommandGroup {
+public class PrepShooter extends ParallelCommandGroup {
   /** Creates a new AimShooter. */
   public PrepShooter(Intake intake, Feeder feeder, Carousel carousel, 
                      double intakeSpeed, double feederSpeed, double carouselSpeed) {
     // Add your commands in the addCommands() call, e.g.
     // addCommands(new FooCommand(), new BarCommand());
     addCommands(
+      new IntakeCommand(intake, intakeSpeed),
+      new FeederSpinUp(feeder, feederSpeed),
+      new CarouselSpinUp(carousel, carouselSpeed)
 
-      new ParallelCommandGroup(
-        new IntakeCommand(intake, intakeSpeed),
-        new FeederSpinUp(feeder, feederSpeed),
-        new CarouselSpinUp(carousel, carouselSpeed)
-
-      )
-    );
+    );   
   }
 }

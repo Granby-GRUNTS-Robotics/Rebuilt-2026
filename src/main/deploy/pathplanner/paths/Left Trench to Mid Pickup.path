@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.8333493975903608,
-        "y": 7.499084337349398
+        "x": 3.941338660329434,
+        "y": 7.449383418642242
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.4725060240963845,
-        "y": 7.44444578313253
+        "x": 5.580495286835458,
+        "y": 7.394744864425374
       },
       "isLocked": false,
       "linkedName": "LeftTrenchStartPos"
     },
     {
       "anchor": {
-        "x": 6.817,
-        "y": 6.821566265060242
+        "x": 7.418703342013889,
+        "y": 6.871671368634258
       },
       "prevControl": {
-        "x": 6.740506024096386,
-        "y": 7.542795180722892
+        "x": 7.342209366110275,
+        "y": 7.592900284296908
       },
       "nextControl": null,
       "isLocked": false,
@@ -47,8 +47,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.6,
+    "maxAcceleration": 4.1,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -62,7 +62,7 @@
   "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -87.39743779750029
+    "rotation": -79.54318692574783
   },
   "useDefaultConstraints": true
 }

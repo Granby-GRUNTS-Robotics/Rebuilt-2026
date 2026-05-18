@@ -5,8 +5,6 @@
 package frc.robot.commands.Intake;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
-import frc.robot.Constants;
 import frc.robot.subsystems.Intake;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
@@ -16,7 +14,6 @@ public class IntakeCommand extends Command {
 
   /** Creates a new Intake. */
   public IntakeCommand(Intake intake, double speed) {
-    // Use addRequirements() here to declare subsystem dependencies.
     this.intake = intake;
     this.speed = speed;
     
@@ -27,7 +24,6 @@ public class IntakeCommand extends Command {
   @Override
   public void initialize() {
 
-    new InstantCommand(() -> Constants.isSlow = true);
   }
 
   // Called every time the scheduler runs while the command is scheduled.
@@ -35,7 +31,7 @@ public class IntakeCommand extends Command {
   public void execute() {
     
 
-    intake.setIntakeSpeed(speed);
+    intake.setIntakeDuty(speed);
   }
 
   // Called once the command ends or is interrupted.
