@@ -7,7 +7,7 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "ShootTrenchShotPreload"
           }
         },
         {
@@ -23,7 +23,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "TimedIntake"
+                  "name": "TrenchPickup"
                 }
               },
               {
@@ -44,7 +44,7 @@
         {
           "type": "named",
           "data": {
-            "name": "TrenchShotSpinup"
+            "name": "FullHopperTrenchShot"
           }
         }
       ]

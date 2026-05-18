@@ -12,26 +12,47 @@ import frc.robot.subsystems.Feeder;
 public class AutoFeederSpinUp extends Command {
   /** Creates a new IntakeSlowCommand. */
   Feeder feeder;
-  double speed = 0.0;
+  double speed;
   Timer timer;
+  double spinupDuration;
+  boolean timeDuration;
 
-  boolean autonomousFeederActive = false;
-  public AutoFeederSpinUp(Feeder feeder, double speed) {
+/*
+  * Creates a new Feeder Command
+  * runs the feeder for a specified duration
+*/
+  public AutoFeederSpinUp(Feeder feeder, double speed, double feederSpinupDuration) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.feeder = feeder;
     this.speed = speed;
     
+    this.spinupDuration = feederSpinupDuration;
+    timeDuration = true;
+
+    addRequirements(feeder);
+  }
+
+/*
+  * Creates a new Feeder Command
+  * runs the remaining duration of the autonomous period
+ */
+    public AutoFeederSpinUp(Feeder feeder, double speed) {
+    // Use addRequirements() here to declare subsystem dependencies.
+    this.feeder = feeder;
+    this.speed = speed;
+    
+    timeDuration = false;
 
     addRequirements(feeder);
   }
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-  timer = new Timer();
-  timer.reset();
-  timer.start();
-  
-
+   timer = new Timer();
+   timer.reset();
+    if(timeDuration) {
+      timer.start();
+    }
   }
 
   // Called every time the scheduler runs while the command is scheduled.
@@ -41,20 +62,23 @@ public class AutoFeederSpinUp extends Command {
     feeder.setFeederSpeed(speed);
   }
 
-  public boolean autoFeederActive() {
-    return autonomousFeederActive;
-  }
+
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-
-    feeder.setFeederSpeed(0);
-
+    if(timeDuration) {
+      feeder.setFeederSpeed(0);
+    }
   }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return timer.get() > 2.7;
+    if(timeDuration) {
+        return timer.get() > spinupDuration;
+    }
+    else {
+      return false;
+    }
   }
 }

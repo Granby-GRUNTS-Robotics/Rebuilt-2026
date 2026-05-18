@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.817,
-        "y": 4.351997146932953
+        "x": 7.418703342013889,
+        "y": 5.178087380695813
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.669590361445784,
-        "y": 7.1385634119931956
+        "x": 7.109470052083334,
+        "y": 8.321848986656379
       },
       "isLocked": false,
       "linkedName": "LeftTrenchPostPickup"
     },
     {
       "anchor": {
-        "x": 3.8333493975903608,
-        "y": 7.499084337349398
+        "x": 3.941338660329434,
+        "y": 7.449383418642242
       },
       "prevControl": {
-        "x": 5.931469879518072,
-        "y": 7.444445783132531
+        "x": 6.039459142257145,
+        "y": 7.394744864425375
       },
       "nextControl": null,
       "isLocked": false,
@@ -29,26 +29,12 @@
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [
-    {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.3344913151364752,
-      "maxWaypointRelativePos": 0.7533498759305214,
-      "constraints": {
-        "maxVelocity": 1.8,
-        "maxAcceleration": 2.0,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    }
-  ],
+  "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.6,
+    "maxAcceleration": 4.1,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -56,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -87.39743779750029
+    "rotation": -79.54318692574783
   },
   "reversed": false,
   "folder": "Left Trench Paths",

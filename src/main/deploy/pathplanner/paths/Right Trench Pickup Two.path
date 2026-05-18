@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.529,
+        "y": 1.533105564963055
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.551114121362589,
+        "y": 2.712528922124659
+      },
+      "isLocked": false,
+      "linkedName": "RightTrenchPrePickupTwo"
+    },
+    {
+      "anchor": {
+        "x": 6.669817291410099,
+        "y": 3.2404499884544338
+      },
+      "prevControl": {
+        "x": 6.6256438210344495,
+        "y": 2.6217249121550834
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "RightTrenchPostPickupTwo"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.6,
+    "maxAcceleration": 4.1,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": true
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 72.70454844638793
+  },
+  "reversed": false,
+  "folder": "New Folder",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 89.579
+  },
+  "useDefaultConstraints": true
+}

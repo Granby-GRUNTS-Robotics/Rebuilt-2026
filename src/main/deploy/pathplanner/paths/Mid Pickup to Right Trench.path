@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.794992867332382,
-        "y": 3.7309415121255354
+        "x": 7.571313440393519,
+        "y": 3.4659598524305557
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.237679614320333,
-        "y": 1.141074042246017
+        "x": 7.014000187381471,
+        "y": 0.8760923825510374
       },
       "isLocked": false,
       "linkedName": "TrenchRightMidPickup"
@@ -47,8 +47,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.6,
+    "maxAcceleration": 4.1,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,

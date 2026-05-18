@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.02,
-        "y": 4.85660485021398
+        "x": 6.344986979166667,
+        "y": 4.815043619791667
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.063710843373493,
-        "y": 7.3044120791296425
+        "x": 6.388697822540161,
+        "y": 7.2628508487073296
       },
       "isLocked": false,
       "linkedName": "LeftTrenchSecondRunPostPickup"
     },
     {
       "anchor": {
-        "x": 3.8333493975903608,
-        "y": 7.499084337349398
+        "x": 3.941338660329434,
+        "y": 7.449383418642242
       },
       "prevControl": {
-        "x": 6.248373493975903,
-        "y": 7.542795180722893
+        "x": 6.356362756714976,
+        "y": 7.493094262015736
       },
       "nextControl": null,
       "isLocked": false,
@@ -47,8 +47,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.6,
+    "maxAcceleration": 4.1,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -56,7 +56,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -87.39743779750029
+    "rotation": -79.54318692574783
   },
   "reversed": false,
   "folder": "Left Trench Paths",

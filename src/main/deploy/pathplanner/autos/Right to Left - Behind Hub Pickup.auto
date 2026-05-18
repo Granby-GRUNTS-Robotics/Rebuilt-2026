@@ -7,7 +7,7 @@
         {
           "type": "named",
           "data": {
-            "name": "TimedShooterSpinup"
+            "name": "ShootHubPreload"
           }
         },
         {
@@ -23,7 +23,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "TimedIntake"
+                  "name": "TrenchPickup"
                 }
               },
               {
@@ -50,7 +50,7 @@
         {
           "type": "named",
           "data": {
-            "name": "AutoShoot"
+            "name": "SustainedHubShot"
           }
         }
       ]

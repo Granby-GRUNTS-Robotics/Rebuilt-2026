@@ -10,33 +10,60 @@ import frc.robot.subsystems.Intake;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class AutoIntakeCommand extends Command {
-  Intake intake;
-  double speed = 0.0;
-  Timer timer;
+Intake intake;
+double speed;
+Timer timer; 
+double spinupDuration;
+boolean timeIntake;
 
-    boolean active;
-  /** Creates a new Intake. */
-  public AutoIntakeCommand(Intake intake, double speed) {
+
+/* 
+  * Creates a new Intake Command 
+  *runs the intake for a specified duration 
+*/
+  public AutoIntakeCommand(Intake intake, double intakeSpeed, double intakeDuration) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.intake = intake;
-    this.speed = speed;
+    this.speed = intakeSpeed;
     
+    timeIntake = true;
+    this.spinupDuration = intakeDuration;
+
     addRequirements(intake);
   }
+/* 
+  * Creates a new Intake Command
+  * runs the remaining duration of the autonomous period 
+*/
+
+  public AutoIntakeCommand(Intake intake, double intakeSpeed) {
+    this.intake = intake;
+    this.speed = intakeSpeed;
+
+    timeIntake = false;
+
+    addRequirements(intake);
+
+  } 
+
+
 
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
     timer = new Timer();
     timer.reset();
-    timer.start();
+
+    if(timeIntake) {
+      timer.start();
+    }
 
   }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    intake.setIntakeSpeed(speed);
+    intake.setIntakeDuty(speed);
 
   }
   
@@ -44,13 +71,21 @@ public class AutoIntakeCommand extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    intake.setIntakeSpeed(0);
+    if(timeIntake) {
+      intake.setIntakeDuty(0);
+   
+    }
 
   }
   
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return timer.get() > 2.7;
+    if(timeIntake) {
+        return timer.get() > spinupDuration;
+    }
+    else {
+      return false;
+    }  
   }
 }

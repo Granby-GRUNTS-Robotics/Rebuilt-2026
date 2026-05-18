@@ -3,32 +3,16 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.264507845934379,
-        "y": 3.174579172610556
+        "x": 6.299125217013889,
+        "y": 3.210931712962963
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.3938944365192585,
-        "y": 0.8844365192582018
+        "x": 5.928991213672103,
+        "y": 1.0447386803987033
       },
       "isLocked": false,
       "linkedName": "Second Run Pickup End"
-    },
-    {
-      "anchor": {
-        "x": 5.746961483594864,
-        "y": 0.7550499286733237
-      },
-      "prevControl": {
-        "x": 6.007293306491001,
-        "y": 0.8282682538628613
-      },
-      "nextControl": {
-        "x": 5.332924393723252,
-        "y": 0.6386019971469341
-      },
-      "isLocked": false,
-      "linkedName": null
     },
     {
       "anchor": {
@@ -36,8 +20,8 @@
         "y": 0.7550499286733237
       },
       "prevControl": {
-        "x": 5.138844507845934,
-        "y": 0.5350927246790309
+        "x": 6.48939576099537,
+        "y": 0.1448859230324081
       },
       "nextControl": null,
       "isLocked": false,
@@ -46,34 +30,20 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.8699360341151466,
+      "waypointRelativePos": 0.45,
       "rotationDegrees": 90.0
     },
     {
-      "waypointRelativePos": 1.85501066098081,
+      "waypointRelativePos": 0.95,
       "rotationDegrees": 80.23577846158686
     }
   ],
-  "constraintZones": [
-    {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.599594868332208,
-      "maxWaypointRelativePos": 1.6529372045914836,
-      "constraints": {
-        "maxVelocity": 1.8,
-        "maxAcceleration": 2.0,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    }
-  ],
+  "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.6,
+    "maxAcceleration": 4.1,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,

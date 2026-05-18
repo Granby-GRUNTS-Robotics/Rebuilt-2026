@@ -12,22 +12,17 @@ public class FeederSpinUp extends Command {
   /** Creates a new IntakeSlowCommand. */
   Feeder feeder;
   double speed = 0.0;
-
-  boolean feederActive;
   public FeederSpinUp(Feeder feeder, double speed) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.feeder = feeder;
     this.speed = speed;
 
-    feederActive = false;
 
     addRequirements(feeder);
   }
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-  
-      feederActive = false;
 
   }
 

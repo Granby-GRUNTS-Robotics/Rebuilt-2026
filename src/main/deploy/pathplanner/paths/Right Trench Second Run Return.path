@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.264507845934379,
-        "y": 3.174579172610556
+        "x": 6.299125217013889,
+        "y": 3.210931712962963
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.209869291717512,
-        "y": 0.12574784730935074
+        "x": 6.244486662797022,
+        "y": 0.1621003876617575
       },
       "isLocked": false,
       "linkedName": "Second Run Pickup End"
@@ -47,8 +47,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.6,
+    "maxAcceleration": 4.1,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
